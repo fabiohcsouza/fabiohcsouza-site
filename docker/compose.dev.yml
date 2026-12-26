@@ -14,5 +14,11 @@ services:
       - ../content:/srv/content:ro
       - dev-data:/data
 
+  # The mail queue, only when started by name (docs/development.md).
+  redis:
+    image: redis:8-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    profiles: [queue]
+
 volumes:
   dev-data:

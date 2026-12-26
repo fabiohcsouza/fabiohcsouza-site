@@ -25,15 +25,13 @@ Run `uv run task check` before saying a change is done (the Labs logic tests nee
 
 | Path | What |
 | --- | --- |
-| `app/main.py` | `create_app`: the Guard middleware, one sub-app per site, the daily purge |
-| `app/api/routes/` | `portfolio`, `blog`, `contact`, `newsletter`, `seo` |
-| `app/api/main.py` | the routers of each site |
-| `app/api/pages.py` | `Pages`: one `router.add(...)` gives the route, the sitemap entry, the menu link and the page test |
-| `app/api/deps.py` | settings, database, content, `render_page`, `Submit` (validation, rate limit, Turnstile for forms) |
-| `app/core/` | `config` (Settings), `db`, `security` (Guard, rate limits, Turnstile, signed links), `i18n` |
-| `app/models.py`, `app/crud.py` | tables and form input; reads, writes and data retention |
-| `app/content/` | reads `content/`: pages, `projects.py`, `posts.py` (a post with `tool:` shows a browser tool) |
-| `app/utils/` | `markdown` (and the `ladder` diagrams), `mail` (SMTP), `web` (Page, render), `schema` (JSON-LD), `og` (share images) |
+| `app/interfaces/` | what starts: `main` (`create_app`: the Guard middleware, one sub-app per site, the daily purge), `admin` (SQLAdmin: its own app and container, on localhost only, no login; never mount it on the sites), `worker` (sends the queued e-mails), `privacy` (export, delete, purge) |
+| `app/wiring/` | imports and names only: `sites` (routers per site), `tasks`, `admin` (views) |
+| `app/modules/<feature>/` | `contact`, `newsletter`, `blog`, `portfolio`, `seo`: each has only the files it needs among `routes`, `models`, `crud`, `tasks`, `admin` |
+| `app/modules/common/` | what the features share: `deps` (settings, database, content, `render_page`, `Submit`: validation, rate limit and Turnstile for forms), `pages` (`Pages`: one `router.add(...)` gives the route, the sitemap entry, the menu link and the page test), `forms`, `web` (Page, render), `schema` (JSON-LD), `errors`, `admin` |
+| `app/infrastructure/` | `config` (Settings), `db`, `queue` (Taskiq over Redis; messages carry row ids, never personal data), `mail` (SMTP), `security` (Guard, rate limits, Turnstile), `i18n` |
+| `app/content/` | reads `content/`: pages, `projects.py`, `posts.py` (a post with `tool:` shows a browser tool), `markdown.py` (and the `ladder` diagrams) |
+| `app/migrations/` | Alembic: a change in a table needs a migration (`uv run task migration "what changed"`); applied at start |
 | `app/templates/` | `layout/`, `ui/` (one macro per file, called as `ui.<name>(…)`), `portfolio/`, `blog/`, `labs/tools/<slug>.html` (a tool's form, shown by the post that names it in `tool:`), `email/` |
 | `content/` | `pages/`, `projects/`, `posts/` (series parts live inside the series folder): one folder per item, `<slug>.md` (English) + `<slug>.pt.md`, images in `assets/` |
 | `tests/` | pytest; `tests/sample/posts/` are the sample posts (production ships no fake posts); `tests/js/` are the tools' logic tests (`node --test`, run by `tests/test_labs.py`) |
@@ -46,9 +44,12 @@ Run `uv run task check` before saying a change is done (the Labs logic tests nee
 
 - **Least code.** Reuse what exists, prefer the standard library and the installed dependencies, no speculative
   options or layers. Delete before adding.
+- **Layers** ([architecture](docs/architecture.md#layers), after FastAPI-boilerplate): `interfaces` → `wiring` → `modules` →
+  `infrastructure`. A feature never imports another one; `tests/test_layers.py` checks it. What two features need goes to
+  `modules/common/`.
 - **No functions inside functions.** Routes live on module-level `APIRouter`s; helpers and dependencies at module
   level; a class with `__call__` instead of a closure.
-- **Security and privacy are not optional.** Validate input at the boundary (`app/models.py`), keep the CSP strict
+- **Security and privacy are not optional.** Validate input at the boundary (each feature's `models.py`, with `modules/common/forms.py`), keep the CSP strict
   (no inline script or style anywhere), never log message contents or addresses, never commit secrets (`.env` is
   ignored). Production refuses insecure settings: keep that check in step with new settings.
 - **Every user-facing string in both languages.** Write it in English in the code (`_("…")`, `N_("…")`, `FS.t("…")`),

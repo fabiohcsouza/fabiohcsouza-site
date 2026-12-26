@@ -2,7 +2,7 @@
 # Two targets, built from the repository root:
 #   prod (default)  the image CI publishes to ghcr.io: code and content inside, one site per container (SITE)
 #   dev             the dependencies only; docker/compose.dev.yml mounts the code and runs both sites with --reload
-# Only /data is written (the site's SQLite database). The user is not root.
+# Only /data is written (the site's SQLite database); the admin container opens both sites' volumes, at /portfolio and /blog. The user is not root.
 
 FROM ghcr.io/astral-sh/uv:0.13.7 AS uv
 
@@ -15,7 +15,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 FROM python:3.14.10-slim AS base
 RUN useradd --uid 10001 --home-dir /srv --no-create-home --shell /usr/sbin/nologin app \
- && mkdir -p /data && chown app:app /data
+ && mkdir -p /data /portfolio /blog && chown app:app /data /portfolio /blog
 WORKDIR /srv
 COPY --from=build /srv/.venv /srv/.venv
 ENV PATH=/srv/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
@@ -38,4 +38,4 @@ RUN python -m app images
 USER app
 ENV ENVIRONMENT=production
 # no access log: the newsletter links carry their tokens in the query string, and Cloudflare already counts visits
-CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header", "--no-proxy-headers", "--no-access-log"]
+CMD ["uvicorn", "app.interfaces.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header", "--no-proxy-headers", "--no-access-log"]

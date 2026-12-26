@@ -18,6 +18,33 @@ the log shows the e-mail, with the newsletter's confirm link. The local database
 With Docker, `docker compose -f docker/compose.dev.yml up --build` builds the `dev` target, mounts the code and
 reloads on changes, on the same addresses.
 
+## Mail queue
+
+Without `REDIS_URL` the site's process handles the e-mails, and there is nothing else to run. To see the queue work,
+start Redis, then the site and the worker, each in its own terminal:
+
+```bash
+docker compose -f docker/compose.dev.yml up -d redis
+```
+
+```bash
+REDIS_URL=redis://localhost:6379/0 uv run task dev
+```
+
+```bash
+REDIS_URL=redis://localhost:6379/0 uv run task worker
+```
+
+Send a message with the contact form: the worker's terminal shows the task. Stop the worker, send another one, and see it wait
+(`lag` is how many no worker took yet; in development the queue is `mail.all`):
+
+```bash
+docker compose -f docker/compose.dev.yml exec redis redis-cli xinfo groups mail.all
+```
+
+A new task is a function in the feature's `tasks.py`, named in `app/wiring/tasks.py` and queued with
+`queue.put("name", row_id)`.
+
 ## Tests and checks
 
 ```bash
@@ -37,12 +64,30 @@ that test is skipped (the CI runner ships with Node). To run only those: `node -
 | `test_blog.py` | every blog page, categories, series, related posts, tags, feeds, images, ladder diagrams, code blocks, the newsletter |
 | `test_labs.py` | every tool has its script, its test file and a post that shows it in both languages; a draft tool post stays out of sight in production; the old `/labs` redirects; the JavaScript logic tests pass |
 | `test_seo.py` | the audit of every registered page (one h1, headings, alt, canonical, JSON-LD, share image), unique titles, internal links, share images, feeds and sitemaps |
+| `test_tasks.py` | the mail queue: what it holds, waiting for Redis, rows already gone |
+| `test_layers.py` | who may import whom ([layers](architecture.md#layers)) |
 | `test_core.py` | errors, assets and caching, dates, the SMTP message |
 | `test_security.py` | headers, CSRF, limits, input validation, production settings, Turnstile |
+| `test_admin.py` | the admin reads and deletes only, on localhost only; the migrations match the models and keep an older database's rows |
 | `test_i18n.py` | the Portuguese catalog is complete and keeps placeholders and markup |
 
 The tests read `content/` plus the sample posts in `tests/sample/posts/`. CI runs `task check` and `pip-audit`, then
 builds and publishes the image.
+
+## Database
+
+The tables are in the `models.py` of each feature (the rate limits' one is in `app/infrastructure/security.py`) and reach the database through migrations (Alembic, in `app/migrations/`), applied
+when the app starts. To change a table: edit the model, then
+
+```bash
+uv run task migration "add company to lead"
+```
+
+It compares the models with the local database, which has to be up to date (start the app once). Read the file it
+writes in `app/migrations/versions/` before committing: a renamed column comes out as a drop and an add, which loses
+the data. A test fails when the models and the migrations differ.
+
+`uv run task admin` opens the [admin](deploy.md#admin) of the local database at http://localhost:8003.
 
 ## Images
 
@@ -60,7 +105,7 @@ what production serves. The copies are ignored by git; the `prod` stage of the D
 
 ## A new page
 
-One line on the site's router, `app/api/routes/portfolio.py` or `app/api/routes/blog.py`:
+One line on the site's router, `app/modules/portfolio/routes.py` or `app/modules/blog/routes.py`:
 
 ```python
 router.add("/uses", "portfolio/uses.html", menu=N_("Uses"))

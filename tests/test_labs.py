@@ -11,8 +11,8 @@ from fastapi.testclient import TestClient
 
 from app import content
 from app.content.posts import TOOLS
-from app.core.config import STATIC
-from app.main import create_app
+from app.infrastructure.config import STATIC
+from app.interfaces.main import create_app
 
 from .conftest import B_ORIGIN, P_ORIGIN, make_settings
 
@@ -42,7 +42,7 @@ def test_every_labs_file_belongs_to_a_tool():
 
 
 def test_a_page_only_carries_the_strings_of_its_own_scripts():
-    from app.core import i18n
+    from app.infrastructure import i18n
 
     assert "Sending…" in i18n.js_dict("pt") and i18n.js_dict("pt", ("labs/nope",)) == i18n.js_dict("pt")
 

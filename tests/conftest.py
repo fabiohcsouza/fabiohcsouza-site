@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.config import ROOT, Settings
-from app.main import create_app
+from app.infrastructure.config import ROOT, Settings
+from app.interfaces.main import create_app
 
 P_ORIGIN = "http://portfolio.localhost:8000"
 B_ORIGIN = "http://blog.localhost:8000"

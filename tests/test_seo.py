@@ -10,8 +10,9 @@ import pytest
 from PIL import Image
 
 from app import content
-from app.api.routes import blog, portfolio
-from app.main import create_app
+from app.interfaces.main import create_app
+from app.modules.blog import routes as blog
+from app.modules.portfolio import routes as portfolio
 
 from .conftest import make_settings
 

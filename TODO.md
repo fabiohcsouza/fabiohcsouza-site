@@ -40,7 +40,7 @@ To confirm:
 
 **Why it is out:** not used yet, and it was the only reason to keep an HTTP client and a signing secret around.
 
-**Where it goes:** `app/utils/mail.py`, called from `notify_owner` next to `send_email`.
+**Where it goes:** `app/infrastructure/mail.py`, called from `notify_owner` next to `send_email`.
 
 ```python
 import hashlib, hmac, json
@@ -61,29 +61,22 @@ async def fire_webhook(settings: Settings, event_id: str, event: str, data: dict
 
 What comes with it:
 
-- `app/core/config.py`: `webhook_url: str = ""` and `webhook_secret: str = ""`; in `_safe`, refuse a URL with a
+- `app/infrastructure/config.py`: `webhook_url: str = ""` and `webhook_secret: str = ""`; in `_safe`, refuse a URL with a
   secret shorter than 32 characters.
-- `notify_owner`: call it with `f"lead-{lead.id}"` as the id and the lead's fields as `data`, inside its own
-  `try`, so a webhook failure doesn't stop the e-mail (and the other way round).
+- `app/modules/contact/tasks.py`: a task of its own, called with the lead's id, so a webhook failure doesn't stop the e-mail (and the
+  other way round).
 - The receiver must check the signature and drop ids it has already seen.
 - Privacy page: name whoever receives the data (the n8n host, WhatsApp).
 
-## Send queue (outbox)
+## Outbox
 
-**What it was:** a table of notifications saved in the same transaction as the record, drained after the response
-and every 30 s, with retries (30 s doubling up to 6 h, 12 tries) and a `python -m app outbox [--retry]` command.
+**What there is:** the e-mails of the forms go through Redis with retries (`app/infrastructure/queue.py`).
 
-**Why it is out:** the mail server runs on the same machine and has its own queue and retries. The only gap is the
-mail server being down at the moment of a contact; then the message is still in the database.
+**What it would add:** the row is saved first and queued a moment later. If the site stops in between, or while Redis is
+away, the e-mail is never sent; the message is still in the database.
 
-**When to bring it back:** if the e-mail moves to a remote provider (an API or a relay that can be unreachable), or
-if the webhook above becomes important. The newsletter doesn't need it: `send-post` records each delivery as it
-goes and a second run continues where the first stopped.
-
-**Shape:** a table `outbox(id, event, channel, ref, status, attempts, next_at, locked_until, last_error,
-created_at)`; `enqueue()` in the route's transaction; `drain()` claims a batch in one `UPDATE … RETURNING` (so two
-workers never send the same job), runs a handler per event and records the result; a loop in the app's lifespan.
-Rows hold ids, never personal data. Retention: delivered or failed rows go after 30 days.
+**When to add it:** if the webhook above becomes important. A table `outbox(id, task, row_id, created_at)` written in the
+route's transaction, and a loop that queues its rows and deletes them.
 
 ## Observability
 

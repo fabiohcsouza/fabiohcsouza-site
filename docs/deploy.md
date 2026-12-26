@@ -8,8 +8,12 @@ this repository's `docker/compose.yml` and a `.env` at the repository root.
 | --- | --- | --- |
 | `portfolio` | fabiohcsouza.dev | `127.0.0.1:8001` |
 | `blog` | blog.fabiohcsouza.dev | `127.0.0.1:8002` |
+| `portfolio-worker`, `blog-worker` | send the e-mails each site queued | none |
+| `redis` | the mail queue | none |
+| `admin` | messages and subscribers, only when started by name | `127.0.0.1:8003` |
 
-Each has its own SQLite database in a Docker volume. The Cloudflare Tunnel on the VPS is the way in.
+Each site has its own SQLite database in a Docker volume. The Cloudflare Tunnel on the VPS is the way in to the sites;
+the [admin](#admin) is never on it.
 
 ## 1. Cloudflare
 
@@ -88,13 +92,60 @@ newsletter subscription) reaches the inbox.
 
 ## Updates
 
-Push to `main`. When CI is green:
+Push to `main`. When CI is green, on the VPS (after a `git pull` if `docker/compose.yml` changed):
 
 ```bash
 docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
 ```
 
-Back to an earlier version: `TAG=sha-<commit> docker compose -f docker/compose.yml up -d`.
+Each site brings its own database to the last migration when it starts. Before an update that has a new file in
+`app/migrations/versions/`, take a [backup](#backup-and-restore).
+
+Back to an earlier version: `TAG=sha-<commit> docker compose -f docker/compose.yml up -d`. If a migration came in
+between, restore the backup too: the earlier version doesn't know the newer database.
+
+## Mail queue
+
+`up -d` also starts `redis` and a worker per site. Together they use about 370 MB of memory, nearly all of it the workers'
+(Redis: 7 MB). What no worker took yet is the `lag` of the site's queue (`mail.portfolio` or `mail.blog`):
+
+```bash
+docker compose -f docker/compose.yml exec redis redis-cli xinfo groups mail.portfolio
+```
+
+The e-mails the mail server refused are tried again every 5 minutes for about an hour. They wait in `mail.<site>.retry`:
+
+```bash
+docker compose -f docker/compose.yml exec redis redis-cli --scan --pattern "mail.*.retry:data:*"
+```
+
+The workers' logs say why: `docker compose -f docker/compose.yml logs portfolio-worker`. The queue has no personal data
+and needs no backup.
+
+## Admin
+
+A page to read, search and delete contact messages and subscribers. It has no login: it listens on the VPS's
+`127.0.0.1` only, so SSH is the lock. Never add it to the tunnel. Start both sites once before it.
+
+On the VPS:
+
+```bash
+docker compose -f docker/compose.yml pull admin && docker compose -f docker/compose.yml up -d admin
+```
+
+On your computer, then open http://localhost:8003:
+
+```bash
+ssh -N -L 8003:127.0.0.1:8003 <user>@<vps>
+```
+
+When you finish, on the VPS:
+
+```bash
+docker compose -f docker/compose.yml stop admin
+```
+
+Deleting a message there doesn't delete the e-mail that went to your mailbox.
 
 ## Daily use
 

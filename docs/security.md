@@ -15,6 +15,8 @@ To report a problem: [SECURITY.md](../SECURITY.md).
 | Share images | `/og/<kind>/<slug>.png` draws a card only for a project or post that exists (404 otherwise, nothing of a draft in production); the slug is checked against the same pattern as `/media`, and a project's cover is read only from its own `assets/` |
 | Browser tools | the tools in blog posts process what is typed in the browser only: no request, no storage; their scripts are plain files under the same CSP (no inline script or style) |
 | Privacy | fonts on the same domain, no ads or tracking, logs without message contents or addresses, no access log in production (the newsletter links carry tokens), logs rotate |
+| Admin | a separate container on `127.0.0.1`, reached through SSH and never on the tunnel; no login; it reads and deletes, answers only to `localhost`, gets no secret and sits on its own Docker network |
+| Mail queue | Redis publishes no port and only the site and worker containers reach it, so it has no password; the messages hold row ids, no name, address or text, and are read as JSON, never as pickle |
 | Dependencies | `pip-audit` in CI (CVE-2026-137940 in Pillow's ImageMath is ignored until a fixed release exists: the site does not call it); pinned base images; Dependabot pull requests every week |
 
 ## Up to you in production

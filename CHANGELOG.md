@@ -36,9 +36,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 - SEO: generated share images (`/og.png`, `/og/<kind>/<slug>.png`), an Atom feed at `/atom.xml`, project and post
   images in the sitemap, JSON-LD for the new pages and types, and a page audit in `tests/test_seo.py`.
 - Docs: `CHANGELOG.md`, `docs/editorial/` (the backlog of posts to write) and new screenshots.
+- Admin: contact messages and newsletter subscribers, to read, search and delete, in a container of its own reached
+  through SSH only (`docker/compose.yml`, service `admin`; [deploy](docs/deploy.md#admin)).
+- Mail queue: the e-mails of the contact form and of the newsletter's confirmation go through Redis to a Taskiq worker
+  per site, which tries again for about an hour when the mail server fails (`app/infrastructure/queue.py`). New services
+  in `docker/compose.yml`: `redis`, `portfolio-worker` and `blog-worker`; new setting: `REDIS_URL`.
+- Database: migrations with Alembic, applied when the app starts. Existing databases keep their rows.
 
 ### Changed
 
+- Code layout after [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate): `interfaces/`, `modules/`
+  (one folder per feature), `infrastructure/` and `wiring/` ([layers](docs/architecture.md#layers)). The app's address is
+  now `app.interfaces.main:create_app`, for whoever starts it without `python -m app` or the Docker image.
 - The home shows the work first (featured projects, with the latest posts in a side column); the long text
   about me moved to About.
 - Design: new color tokens, type scale and layouts (`front`, `catalog`, `project`, `doc`), borders, boxes and

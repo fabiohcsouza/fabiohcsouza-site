@@ -17,8 +17,8 @@ def test_security_txt(portfolio):
 def test_dates_and_months_come_from_babel(settings):
     import datetime as dt
 
-    from app.core.i18n import js_dict
-    from app.utils.web import Page
+    from app.infrastructure.i18n import js_dict
+    from app.modules.common.web import Page
 
     en, pt = Page(settings=settings, site="blog"), Page(settings=settings, site="blog", lang="pt")
     d = dt.date(2026, 9, 8)
@@ -29,7 +29,7 @@ def test_dates_and_months_come_from_babel(settings):
 
 def test_every_css_and_js_file_is_loaded(portfolio):
     """head.html lists the CSS/JS by hand (CSS order matters): a file added or removed must be listed or unlisted."""
-    from app.core.config import STATIC
+    from app.infrastructure.config import STATIC
 
     html = portfolio.get("/").text
     for kind in ("css", "js"):
@@ -54,7 +54,7 @@ def test_touch_icon_for_ios(portfolio):
 def test_post_images_get_size_and_webp(tmp_path, monkeypatch):
     from PIL import Image
 
-    from app.utils import markdown
+    from app.content import markdown
 
     monkeypatch.setattr(markdown, "STATIC", tmp_path)
     (tmp_path / "assets").mkdir()
@@ -87,7 +87,7 @@ def test_post_cover_webp_preserves_the_original_pixels(settings, tmp_path):
 def test_analytics_only_with_a_token(settings):
     from fastapi.testclient import TestClient
 
-    from app.main import create_app
+    from app.interfaces.main import create_app
 
     r = TestClient(create_app(settings.model_copy(update={"cf_analytics_token": "abc123"})), base_url="http://portfolio.localhost:8000").get("/")
     assert "static.cloudflareinsights.com/beacon.min.js" in r.text and "cloudflareinsights.com" in r.headers["content-security-policy"]
@@ -98,7 +98,7 @@ async def test_smtp_message(settings, monkeypatch):
 
     import pytest
 
-    from app.utils import mail
+    from app.infrastructure import mail
 
     seen = {}
 
@@ -139,7 +139,7 @@ async def test_smtp_message(settings, monkeypatch):
 
 
 def test_tables_scroll_inside_a_wrapper():
-    from app.utils import markdown
+    from app.content import markdown
 
     html = markdown.render("| a | b |\n|---|--:|\n| 1 | 2 |").html
     assert html.startswith('<div class="table-wrap"><table>') and html.rstrip().endswith("</table>\n</div>")

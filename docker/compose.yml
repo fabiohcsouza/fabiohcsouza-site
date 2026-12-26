@@ -6,11 +6,20 @@ name: fabiohcsouza-site
 # the logs rotate (Docker keeps them forever by default): 3 files of 10 MB per service
 x-logging: &logging { options: { max-size: 10m, max-file: "3" } }
 
+# sends the queued e-mails of one site: the site's image, settings and database
+x-worker: &worker
+  image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
+  command: [taskiq, worker, "app.interfaces.worker:worker_broker", --workers, "1"]
+  env_file: ../.env
+  healthcheck: { disable: true }  # the image's check asks for a web page
+  restart: unless-stopped
+  logging: *logging
+
 services:
   portfolio:
     image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
     env_file: ../.env
-    environment: { SITE: portfolio }
+    environment: { SITE: portfolio, REDIS_URL: &queue "redis://redis:6379/0" }
     ports: ["127.0.0.1:8001:8000"]
     volumes: [portfolio-data:/data]
     restart: unless-stopped
@@ -19,12 +28,52 @@ services:
   blog:
     image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
     env_file: ../.env
-    environment: { SITE: blog }
+    environment: { SITE: blog, REDIS_URL: *queue }
     ports: ["127.0.0.1:8002:8000"]
     volumes: [blog-data:/data]
     restart: unless-stopped
     logging: *logging
 
+  portfolio-worker:
+    <<: *worker
+    environment: { SITE: portfolio, REDIS_URL: *queue }
+    volumes: [portfolio-data:/data]
+    depends_on: { portfolio: { condition: service_healthy } }  # the site applies the migrations
+
+  blog-worker:
+    <<: *worker
+    environment: { SITE: blog, REDIS_URL: *queue }
+    volumes: [blog-data:/data]
+    depends_on: { blog: { condition: service_healthy } }
+
+  # The queue. No port is published, only the containers above reach it, and it holds row ids, no personal data: so it
+  # has no password.
+  redis:
+    image: redis:8-alpine
+    command: [redis-server, --appendonly, "yes"]  # written to disk every second: what waits survives a restart
+    volumes: [redis-data:/data]
+    restart: unless-stopped
+    logging: *logging
+
+  # Messages and subscribers, without a login: 127.0.0.1 only, reached through SSH (docs/deploy.md). Never add it to
+  # the tunnel. No env_file (it needs no secret) and a network of its own, so the sites cannot reach it.
+  admin:
+    image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
+    command: [uvicorn, "app.interfaces.admin:create_admin", --factory, --host, 0.0.0.0, --port, "8000", --no-server-header, --no-access-log]
+    environment:
+      PORTFOLIO_DATABASE_URL: sqlite:////portfolio/app.sqlite
+      BLOG_DATABASE_URL: sqlite:////blog/app.sqlite
+    ports: ["127.0.0.1:8003:8000"]
+    networks: [admin]
+    volumes: [portfolio-data:/portfolio, blog-data:/blog]
+    profiles: [admin]  # only when asked for by name
+    restart: unless-stopped
+    logging: *logging
+
+networks:
+  admin:
+
 volumes:
   portfolio-data:
   blog-data:
+  redis-data:

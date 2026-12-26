@@ -1,4 +1,4 @@
-/* ---------- code blocks (app.utils.markdown: <figure class="code"> + Pygments classes with the "hl-" prefix) ----------
+/* ---------- code blocks (app.content.markdown: <figure class="code"> + Pygments classes with the "hl-" prefix) ----------
    Syntax colors: every one is ≥ 4.5:1 on --code-bg in light and dark (checked), none is the accent (ember), which
    means "link / current" on the rest of the site. Comments use --muted, strings --green, numbers --blue. */
 .code {

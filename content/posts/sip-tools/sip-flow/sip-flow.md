@@ -4,7 +4,7 @@ summary: Paste a SIP trace and see the call ladder.
 cover: assets/cover.png
 cover_alt: "A text ladder of a call through a proxy: INVITE, 100, 180, 200, ACK, RTP and BYE."
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-26
 status: published
 category: voice
 tags: [SIP, sngrep]
@@ -24,6 +24,8 @@ Several messages one after another, in any of these shapes:
 - Plain messages, with or without a time in front of the first line. Without addresses, the direction is inferred.
 
 It also opens a `.pcap` or `.pcapng` file directly, without going through sngrep. The file is read in the browser and becomes the same text, which stays in the box for you to edit. SIP over TLS does not show up, because it is encrypted.
+
+The `.pcap` that [Sonare](./sonare-call-quality) exports from an ended call opens here too. Its Trace tool draws the same ladder on the desktop.
 
 ## Example
 

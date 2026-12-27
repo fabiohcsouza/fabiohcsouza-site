@@ -45,7 +45,7 @@ The article is his only if he answers these from his own experience. Nothing her
 ## References to check
 
 - Compose: https://docs.docker.com/compose/
-- Repository: https://github.com/oornnery/self-hosted
+- Repository: https://github.com/fabiohcsouza/self-hosted
 
 ## Risks: what not to publish
 

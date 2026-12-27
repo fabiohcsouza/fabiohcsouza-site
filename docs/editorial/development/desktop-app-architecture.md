@@ -44,7 +44,7 @@ The article is his only if he answers these from his own experience. Nothing her
 
 ## References to check
 
-- Sonare: https://github.com/oornnery/sonare
+- Sonare: https://github.com/fabiohcsouza/sonare
 - Python `threading`, `queue` and `asyncio` documentation: https://docs.python.org/3/
 - BeeWare Briefcase: https://briefcase.readthedocs.io/
 

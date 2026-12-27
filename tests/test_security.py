@@ -2,8 +2,8 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session, select
 
-from app.core.config import Settings
-from app.utils import markdown
+from app.content import markdown
+from app.infrastructure.config import Settings
 
 from .conftest import B_ORIGIN, P_ORIGIN, make_settings
 
@@ -113,7 +113,7 @@ def test_production_config_accepted():
 def test_one_site_per_process(settings):
     from fastapi.testclient import TestClient
 
-    from app.main import create_app
+    from app.interfaces.main import create_app
 
     app = create_app(settings.model_copy(update={"site": "portfolio"}))
     assert TestClient(app, base_url=P_ORIGIN).get("/").status_code == 200
@@ -160,9 +160,9 @@ def test_malformed_bodies_never_crash(portfolio):
 def test_turnstile(tmp_path, monkeypatch, token, answer, status):
     import httpx
 
-    from app.core import security as turnstile
-    from app.main import create_app
-    from app.models import Lead
+    from app.infrastructure import security as turnstile
+    from app.interfaces.main import create_app
+    from app.modules.contact.models import Lead
 
     def cloudflare(request):
         if answer == "down":
@@ -180,7 +180,7 @@ def test_turnstile(tmp_path, monkeypatch, token, answer, status):
 
 
 def test_maintenance_blocks_pages_and_forms(tmp_path):
-    from app.main import create_app
+    from app.interfaces.main import create_app
 
     app = create_app(make_settings(database_url=f"sqlite:///{tmp_path / 'm.sqlite'}", maintenance=True))
     c = TestClient(app, base_url=P_ORIGIN)
@@ -192,7 +192,7 @@ def test_maintenance_blocks_pages_and_forms(tmp_path):
 def test_rate_limiter_forgets_idle_ips():
     import time
 
-    from app.core.security import MemoryLimiter
+    from app.infrastructure.security import MemoryLimiter
 
     limiter = MemoryLimiter(limit=5, window=0.01)
     assert limiter.hit("203.0.113.1")

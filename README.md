@@ -93,23 +93,29 @@ is under `/pt/`. To change a setting, put that line in a `.env` (`.env.example` 
 | `lint`, `types`, `sec`, `templates`, `test` | Ruff, ty, Bandit, djLint and pytest, one at a time |
 | `audit` | known vulnerabilities in the installed packages |
 | `i18n` | collect the interface strings into the Portuguese catalog |
+| `admin` | the admin of the local database, at http://localhost:8003 |
+| `worker` | send the queued e-mails, when `REDIS_URL` is set ([development](docs/development.md#mail-queue)) |
+| `migration "what changed"` | write the migration of a change in a feature's `models.py` |
 
 ## Layout
 
+The code follows the layers of [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate), with one folder
+per feature ([architecture](docs/architecture.md#layers)).
+
 ```
-app/main.py     the app: middleware, one sub-app per site, the daily purge
-app/api/        routes (portfolio, blog, contact, newsletter, seo), dependencies, the page registry
-app/core/       settings, database, security (middleware, rate limits, Turnstile), i18n
-app/models.py   tables and form input        app/crud.py   reads and writes
-app/content/    reads content/: pages, projects, posts
-app/utils/      Markdown (with the ladder diagrams), e-mail, rendering, JSON-LD, share images
-app/templates/  Jinja templates (labs/tools/ has the tools' forms); app/locales/ the Portuguese catalog
-content/        pages, projects and posts, one folder each, images in its assets/; site.yml
-app/static/     CSS, JavaScript (js/labs/ has the tools' scripts), fonts, icons
-docker/         Dockerfile, compose.yml (production), compose.dev.yml
-.env.example    every setting, with the development values
-tests/          pytest, with sample posts in tests/sample/; tests/js/ has the tools' logic tests (Node)
-docs/           the documentation; docs/editorial/ is the backlog of posts to write
+app/interfaces/      what starts: the sites (main.py), the admin, the mail worker
+app/wiring/          the lists that name each feature: routers per site, tasks, admin views
+app/modules/         one folder per feature: contact, newsletter, blog, portfolio, seo; common/ is what they share
+app/infrastructure/  settings, database, mail queue, SMTP, security (middleware, rate limits, Turnstile), i18n
+app/content/         reads content/: pages, projects, posts, Markdown (with the ladder diagrams)
+app/migrations/      changes to the tables
+app/templates/       Jinja templates (labs/tools/ has the tools' forms); app/locales/ the Portuguese catalog
+content/             pages, projects and posts, one folder each, images in its assets/; site.yml
+app/static/          CSS, JavaScript (js/labs/ has the tools' scripts), fonts, icons
+docker/              Dockerfile, compose.yml (production), compose.dev.yml
+.env.example         every setting, with the development values
+tests/               pytest, with sample posts in tests/sample/; tests/js/ has the tools' logic tests (Node)
+docs/                the documentation; docs/editorial/ is the backlog of posts to write
 ```
 
 ## Documentation
@@ -123,4 +129,4 @@ docs/           the documentation; docs/editorial/ is the backlog of posts to wr
 - [Security](docs/security.md) · [Design](docs/design.md)
 - [Editorial backlog](docs/editorial/README.md): outlines of the posts still to write
 - [Changelog](CHANGELOG.md)
-- [TODO](TODO.md): what may come later (webhook, send queue, observability)
+- [TODO](TODO.md): what may come later (webhook, outbox, observability)

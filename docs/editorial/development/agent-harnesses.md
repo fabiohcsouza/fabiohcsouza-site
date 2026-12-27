@@ -43,7 +43,7 @@ The article is his only if he answers these from his own experience. Nothing her
 
 ## References to check
 
-- Repository: https://github.com/oornnery/agents
+- Repository: https://github.com/fabiohcsouza/agents
 - Claude Code documentation: https://docs.anthropic.com/
 - Agent Skills as used by your kit (check the format's own documentation)
 

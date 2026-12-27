@@ -6,8 +6,8 @@ import pytest
 from babel.messages.extract import extract_from_dir
 from babel.messages.frontend import parse_mapping_cfg
 
-from app.core import i18n
-from app.core.config import ROOT
+from app.infrastructure import i18n
+from app.infrastructure.config import ROOT
 
 PLACEHOLDER = re.compile(r"%\((\w+)\)s")
 TAG = re.compile(r"<[^>]+>")

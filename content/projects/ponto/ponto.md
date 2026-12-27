@@ -5,7 +5,7 @@ category: ai
 updated: 2026-09-11
 summary: Unofficial command-line client for Secullum Ponto Web.
 tags: [python, cli, typer, httpx, rich]
-repo: https://github.com/oornnery/ponto
+repo: https://github.com/fabiohcsouza/ponto
 ---
 
 ponto is a command-line client for Secullum's Central do Funcionário, a Brazilian time-clock portal. The goal is to

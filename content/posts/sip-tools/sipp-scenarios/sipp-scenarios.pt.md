@@ -38,6 +38,8 @@ sipp -sf uac.xml -s 1002 -i 127.0.0.1 -p 5071 -m 1 127.0.0.1:5070
 
 Seleciono o cenário acima, baixo o XML e rodo o comando que o gerador mostra. Começo com uma chamada para uma ponta de laboratório e guardo o trace SIP para comparar o resultado depois de mudar uma configuração.
 
+Quando a chamada que quero repetir passou pelo [Sonare](./sonare-call-quality), exporto ela do histórico como cenário SIPp e edito esse XML. As credenciais e as retransmissões ficam de fora.
+
 | Cenário | O que procuro |
 | --- | --- |
 | UAC, chamada básica | INVITE, resposta final, ACK e BYE. Comparo o tempo de estabelecimento entre execuções. |

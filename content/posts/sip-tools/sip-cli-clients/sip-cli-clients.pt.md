@@ -12,8 +12,8 @@ Quando só tenho um terminal, ou quero testar de dentro do servidor, uso um clie
 | sipexer | OPTIONS, REGISTER ou INVITE com a mensagem na tela, em UDP, TCP, TLS e WebSocket |
 | baresip | Softphone de terminal, para uma chamada com áudio de verdade |
 | pjsua | O cliente de referência do PJSIP, com tudo configurável por opção |
-| [simple-phone](https://github.com/oornnery/simple-phone) | Minha ferramenta: chamada de teste com relatório e exit code, para script |
-| [sipx](https://github.com/oornnery/sipx) | Minha biblioteca: montar requisições SIP em Python |
+| [simple-phone](https://github.com/fabiohcsouza/simple-phone) | Minha ferramenta: chamada de teste com relatório e exit code, para script |
+| [sipx](https://github.com/fabiohcsouza/sipx) | Minha biblioteca: requisições e testes SIP em Python, e o comando `sipx` |
 
 ## Instalação
 
@@ -69,24 +69,37 @@ Com `answer --media echo` num host e `call --media wav --record volta.wav` em ou
 
 ## sipx
 
+```bash
+sipx options sip:pbx.lab.example
+sipx send invite.sip --to sip:pbx.lab.example
+export SIPX_PASSWORD=...
+sipx call sip:600@pbx.lab.example --aor sip:1001@pbx.lab.example --user 1001 --dtmf ',42#' --ladder
+sipx run scenarios/ --env lab
+```
+
+O `send` manda a mensagem do arquivo do jeito que escrevi, para ver como o servidor responde a uma malformada. No `--dtmf`, a vírgula espera dois segundos antes dos dígitos. O `run` roda testes escritos em Python e sai com 1 quando um falha. O `sipx bench`, instalado com `sipx[tui]`, é um editor de terminal para esses testes.
+
 ```python
 import asyncio
-from sipx import AsyncClient, AuthDigest, Settings
+import os
+
+from sipx import AsyncUserAgent
+
 
 async def main() -> None:
-    settings = Settings(from_uri="sip:1001@pbx.lab.example", timeout=10.0)
-    auth = AuthDigest(username="1001", password="...")
-    async with AsyncClient(settings=settings, auth=auth) as client:
-        response = await client.register("sip:pbx.lab.example:5060")
+    auth = ("1001", os.environ["SIPX_PASSWORD"])
+    async with AsyncUserAgent("sip:1001@pbx.lab.example", auth=auth) as ua:
+        response = await ua.request("OPTIONS", "sip:1002@pbx.lab.example", headers={"X-Test": "route-a"})
         print(response.status_code, response.reason)
+
 
 asyncio.run(main())
 ```
 
-Uso quando preciso de uma requisição que nenhum cliente monta do jeito que quero: um header a mais, um método incomum, uma sequência fora do padrão. O `response.history` guarda os 1xx e o 401 que vieram antes da resposta final.
+Uso a biblioteca quando preciso de uma requisição que nenhum cliente monta do jeito que quero: um header a mais, um método incomum, uma sequência fora do padrão. O `response.history` guarda os 1xx e o 401 que vieram antes da resposta final. Precisa do Python 3.14.
 
 ## Referências
 
 - [sipsak](https://github.com/nils-ohlmeier/sipsak), [sipexer](https://github.com/miconda/sipexer), [baresip](https://github.com/baresip/baresip) e [pjsua](https://docs.pjsip.org/en/latest/pjsua/index.html)
-- [simple-phone, a linha de comando](https://github.com/oornnery/simple-phone/blob/main/docs/cli.md)
-- [sipx](https://github.com/oornnery/sipx)
+- [simple-phone, a linha de comando](https://github.com/fabiohcsouza/simple-phone/blob/main/docs/cli.md)
+- [sipx](https://github.com/fabiohcsouza/sipx)

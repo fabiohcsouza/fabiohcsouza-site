@@ -5,7 +5,7 @@ category: software
 updated: 2025-12-22
 summary: Desktop point of sale for a small shop, in Python and Flet.
 tags: [python, flet, sqlmodel, sqlite]
-repo: https://github.com/oornnery/Store-POS
+repo: https://github.com/fabiohcsouza/Store-POS
 ---
 
 Store POS is a point of sale for a small shop, written in Python with Flet. The goal is to run on a single computer,

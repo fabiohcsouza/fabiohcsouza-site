@@ -21,7 +21,7 @@ modelo, um `update` e uma `view`, só com a biblioteca padrão.
 - Layout, formulários, listas, tabelas e árvores, Markdown, gráficos, canvas, imagens e diagramas
 - Editor modal no estilo do Vim e editor de nós
 - Diálogos, jobs em segundo plano com progresso e cancelamento, mouse e 13 temas
-- Um `Tester` que roda o app sem terminal e uma galeria com 63 páginas: `uvx tuitela`
+- Um `Tester` que roda o app sem terminal e uma galeria com 64 páginas: `uvx tuitela`
 
 ## Arquitetura
 

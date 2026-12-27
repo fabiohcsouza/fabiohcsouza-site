@@ -1,6 +1,6 @@
 {#- The newsletter's pages, one per `state`: form | sent (/subscribe), confirm | confirmed (/subscribe/confirm),
     unsubscribe | unsubscribed (/unsubscribe), invalid (a link that doesn't verify). A GET only shows a button:
-    mail scanners open every link, so only the POST confirms or unsubscribes (app.api.routes.newsletter). -#}
+    mail scanners open every link, so only the POST confirms or unsubscribes (app.modules.newsletter.routes). -#}
 {% extends "layout/base.html" %}
 {% set title = _("Newsletter") %}
 {% set description = _("Get new posts by e-mail.") %}

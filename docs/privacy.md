@@ -33,6 +33,7 @@ international transfer (LGPD art. 33); check that each one's data processing ter
 | monthly, by hand | delete the contact e-mails older than 2 years from the mailbox the messages go to (`OWNER_EMAIL`) |
 | backups | keep the database copies for 30 days at most, so a deleted person doesn't live on in an old copy |
 | a person asks for their data | `portfolio export <email>` and `blog export <email>` ([deploy](deploy.md#daily-use)), and search the mailbox; answer within 15 days |
+| reading or deleting one record by hand | the [admin](deploy.md#admin); a deleted message still has its copy in the mailbox |
 | a person asks to be deleted | `portfolio forget <email>`, `blog forget <email>`, and delete their e-mails from the mailbox; answer within 15 days |
 
 ## Incident

@@ -53,7 +53,7 @@ Duration=160
 
 Comparo o INFO e sua resposta nas duas legs. Um `200 OK` ao INFO confirma que a requisição SIP foi aceita. Depois olho o log da URA para ver se ela usou o dígito.
 
-No DTMF in-band, sigo o áudio decodificado no sentido e horário certos. Os tons fazem parte do áudio. Codecs de voz de taxa baixa podem deformar o par de frequências, por isso confiro se as duas pontas usam o mesmo modo de DTMF. No [Sonare](./sonare-call-quality) consigo escolher o modo de DTMF por conta e acompanhar os eventos locais em **Logs → DTMF**.
+No DTMF in-band, sigo o áudio decodificado no sentido e horário certos. Os tons fazem parte do áudio. Codecs de voz de taxa baixa podem deformar o par de frequências, por isso confiro se as duas pontas usam o mesmo modo de DTMF. No [Sonare](./sonare-call-quality) escolho o modo de DTMF por conta, e o ladder da chamada mostra cada dígito enviado e recebido, com o método e a duração.
 
 ## Referências
 

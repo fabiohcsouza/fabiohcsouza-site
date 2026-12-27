@@ -141,7 +141,7 @@ Colors come from the tokens; red is for the errors of a tool (see Color).
 
 ## Share images and icons
 
-- **Open Graph:** 1200×630, drawn by `app/utils/og.py` in the dark theme from the site's own fonts: the site's card at
+- **Open Graph:** 1200×630, drawn by `app/modules/seo/og.py` in the dark theme from the site's own fonts: the site's card at
   `/og.png` (name and role; the blog: its name and tagline) and one per project and post at
   `/og/<kind>/<slug>.png` (label, title, summary, domain; a project's cover as an image on the right). They come
   in the language of the page. A post with `image: assets/cover.png` (1200×630) is shared with that image instead.

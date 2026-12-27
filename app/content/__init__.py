@@ -17,9 +17,8 @@ from pathlib import Path
 import frontmatter
 import yaml
 
-from ..core.config import Settings
-from ..utils import markdown
-from . import posts, projects
+from ..infrastructure.config import Settings
+from . import markdown, posts, projects
 from .projects import Project
 
 
@@ -43,7 +42,7 @@ class Content:
 
     def page(self, name: str, lang: str, url: Callable[..., str]) -> tuple[dict[str, str], str]:
         """(fields, body) of content/pages/<name> as HTML in `lang` (falls back to English). `url` is
-        app.utils.web.Page.url: (/x) links go to the portfolio, (blog:/x) to the blog, right in every language and mode."""
+        app.modules.common.web.Page.url: (/x) links go to the portfolio, (blog:/x) to the blog, right in every language and mode."""
         texts = self.pages[name]
         return render_page(texts.get(lang) or texts["en"], url)
 

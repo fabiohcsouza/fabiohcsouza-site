@@ -27,15 +27,19 @@ import httpx
 from sqlalchemy import Engine
 from sqlmodel import Session
 
-from . import content, crud
+from . import content
+from .content.markdown import WIDTHS
 from .content.posts import Post
 from .content.projects import GITHUB, folders, set_updated
-from .core import i18n as lang_catalog
-from .core import security
-from .core.config import ROOT, Settings, get_settings
-from .core.db import make_engine
-from .models import Subscriber
-from .utils import mail
+from .infrastructure import i18n as lang_catalog
+from .infrastructure import mail
+from .infrastructure.config import ROOT, Settings, get_settings
+from .infrastructure.db import make_engine
+from .interfaces import privacy
+from .modules.contact import crud as contact
+from .modules.newsletter import crud as newsletter
+from .modules.newsletter.links import link
+from .modules.newsletter.models import Subscriber
 
 UNSUBSCRIBE_HEADERS = {"List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
 
@@ -43,13 +47,13 @@ UNSUBSCRIBE_HEADERS = {"List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
 def serve(settings: Settings, args: argparse.Namespace) -> int:
     import uvicorn
 
-    uvicorn.run("app.main:create_app", factory=True, host=settings.host, port=settings.port, reload=args.reload,
+    uvicorn.run("app.interfaces.main:create_app", factory=True, host=settings.host, port=settings.port, reload=args.reload,
                 proxy_headers=False, server_header=False, reload_dirs=["app", "content"] if args.reload else None)
     return 0
 
 
 def purge(settings: Settings, _args: argparse.Namespace, engine: Engine) -> int:
-    print(f"{crud.purge(engine, settings.sites)} rows removed")
+    print(f"{privacy.purge(engine, settings.sites)} rows removed")
     return 0
 
 
@@ -57,7 +61,7 @@ def purge(settings: Settings, _args: argparse.Namespace, engine: Engine) -> int:
 
 def leads(_settings: Settings, args: argparse.Namespace, engine: Engine) -> int:
     with Session(engine) as s:
-        for lead in crud.latest_leads(s, args.last):
+        for lead in contact.latest_leads(s, args.last):
             print(f"#{lead.id} {lead.created_at} [{lead.lang}] {lead.name} <{lead.email}> {lead.phone or ''}")
             print(f"   {lead.subject}\n   {lead.message[:300].replace(chr(10), ' ')}\n")
     return 0
@@ -65,7 +69,7 @@ def leads(_settings: Settings, args: argparse.Namespace, engine: Engine) -> int:
 
 def stats(settings: Settings, _args: argparse.Namespace, engine: Engine) -> int:
     with Session(engine) as s:
-        print(f"leads        {crud.count_leads(s)}")
+        print(f"leads        {contact.count_leads(s)}")
     print(f"e-mail       {settings.mail_provider or 'off (only logged)'}")
     return 0
 
@@ -74,13 +78,13 @@ def stats(settings: Settings, _args: argparse.Namespace, engine: Engine) -> int:
 
 def export(_settings: Settings, args: argparse.Namespace, engine: Engine) -> int:
     with Session(engine) as s:
-        print(json.dumps(crud.person(s, args.email), ensure_ascii=False, indent=2))
+        print(json.dumps(privacy.person(s, args.email), ensure_ascii=False, indent=2))
     return 0
 
 
 def forget(_settings: Settings, args: argparse.Namespace, engine: Engine) -> int:
     with Session(engine) as s:
-        print(f"{crud.forget(s, args.email)} rows removed")
+        print(f"{privacy.forget(s, args.email)} rows removed")
     return 0
 
 
@@ -88,7 +92,7 @@ def forget(_settings: Settings, args: argparse.Namespace, engine: Engine) -> int
 
 def subscribers(_settings: Settings, _args: argparse.Namespace, engine: Engine) -> int:
     with Session(engine) as s:
-        confirmed, unconfirmed = crud.subscriber_counts(s)
+        confirmed, unconfirmed = newsletter.subscriber_counts(s)
     print(f"confirmed    {confirmed}\nunconfirmed  {unconfirmed}")
     return 0
 
@@ -98,14 +102,14 @@ def post_message(settings: Settings, post: Post, sub: Subscriber) -> tuple[str, 
     v, lang = post.v(sub.lang), sub.lang if post.translated(sub.lang) else post.source
     return mail.compose("post", sub.lang, title=v.title, summary=v.summary or v.title, blog=settings.site_host("blog"),
                         url=f"{settings.blog_url}{lang_catalog.prefix(lang)}/posts/{post.slug}",
-                        unsub=security.link(settings, "/unsubscribe", "unsubscribe", sub))
+                        unsub=link(settings, "/unsubscribe", "unsubscribe", sub))
 
 
 async def deliver(settings: Settings, engine: Engine, post: Post, todo: list[Subscriber]) -> int:
     """One e-mail per subscriber, each recorded as it goes out; stops at the first refusal.
     shortcut: one SMTP connection per message, fine for hundreds; batch them on one connection beyond that."""
     for n, sub in enumerate(todo, 1):
-        unsub = security.link(settings, "/unsubscribe", "unsubscribe", sub)
+        unsub = link(settings, "/unsubscribe", "unsubscribe", sub)
         try:
             await mail.send_email(settings, sub.email, *post_message(settings, post, sub),
                                   headers={"List-Unsubscribe": f"<{unsub}>", **UNSUBSCRIBE_HEADERS})
@@ -113,7 +117,7 @@ async def deliver(settings: Settings, engine: Engine, post: Post, todo: list[Sub
             print(f"stopped after {n - 1} of {len(todo)}: {e}. Run it again to continue.")
             return 1
         with Session(engine) as s:
-            crud.record_delivery(s, post.slug, sub)
+            newsletter.record_delivery(s, post.slug, sub)
     print(f"sent {post.slug!r} to {len(todo)} subscriber(s)")
     return 0
 
@@ -125,7 +129,7 @@ def send_post(settings: Settings, args: argparse.Namespace, engine: Engine) -> i
         print(f"{args.slug!r} is not a published post")
         return 1
     with Session(engine) as s:
-        todo = crud.waiting_for(s, post.slug)
+        todo = newsletter.waiting_for(s, post.slug)
     if args.send:
         return asyncio.run(deliver(settings, engine, post, todo))
     print(f"{len(todo)} subscriber(s) would get {post.slug!r}. Add --send to send.")
@@ -186,8 +190,6 @@ def images(settings: Settings, _args: argparse.Namespace) -> int:
     (<name>.640.webp, <name>.1280.webp). Originals stay (share images must be PNG/JPEG); the copies are not in git:
     the production image writes them when it is built."""
     from PIL import Image
-
-    from .utils.markdown import WIDTHS
 
     root = settings.content_dir
     for src in sorted(p for p in root.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg")):

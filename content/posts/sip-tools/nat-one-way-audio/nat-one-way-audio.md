@@ -4,6 +4,7 @@ summary: Where I look when the call connects and audio flows in one direction on
 cover: assets/cover.png
 cover_alt: "The SDP advertises a private address while the capture sees a translated RTP endpoint."
 created: 2026-12-22
+updated: 2026-12-26
 status: published
 category: voice
 tags: [SIP, RTP, NAT, SDP]
@@ -18,6 +19,8 @@ When a call connects but audio is missing in one direction, I first check where 
 1. The `c=` line and the port of `m=` in the offer and the answer, in the [SDP Inspector](./sdp-inspector). With a private address in `c=`, the other side sends RTP to an address that does not exist on the internet.
 2. The capture on both sides. Under **Telephony → RTP → RTP Streams** in [Wireshark](./sip-capture), a good call has two streams. With only one, I see which direction is missing and compare the source and destination of the packets with the SDP.
 3. The firewall. The server's RTP port range has to be open on UDP, not only 5060.
+
+When I made the call in [Sonare](./sonare-call-quality), the call's **Log** tab already warns about two causes: a private address in the SDP sent to a public peer, and SIP rewritten on the way by a SIP ALG.
 
 ## What fixes it
 

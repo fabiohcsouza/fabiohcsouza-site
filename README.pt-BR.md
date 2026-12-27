@@ -93,23 +93,29 @@ português fica em `/pt/`. Para mudar uma configuração, ponha essa linha num `
 | `lint`, `types`, `sec`, `templates`, `test` | Ruff, ty, Bandit, djLint e pytest, um por vez |
 | `audit` | vulnerabilidades conhecidas nos pacotes instalados |
 | `i18n` | junta os textos da interface no catálogo em português |
+| `admin` | o admin do banco local, em http://localhost:8003 |
+| `worker` | envia os e-mails da fila, quando `REDIS_URL` está definida ([desenvolvimento](docs/development.md#mail-queue)) |
+| `migration "o que mudou"` | escreve a migration de uma mudança no `models.py` de uma funcionalidade |
 
 ## Estrutura
 
+O código segue as camadas do [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate), com uma pasta por
+funcionalidade ([arquitetura](docs/architecture.md#layers)).
+
 ```
-app/main.py     o app: middleware, um sub-app por site, a limpeza diária
-app/api/        rotas (portfolio, blog, contact, newsletter, seo), dependências, o registro de páginas
-app/core/       configuração, banco, segurança (middleware, limites, Turnstile), i18n
-app/models.py   tabelas e entrada dos formulários        app/crud.py   leituras e gravações
-app/content/    lê o content/: páginas, projetos, posts
-app/utils/      Markdown (com os diagramas ladder), e-mail, renderização, JSON-LD, imagens de compartilhamento
-app/templates/  templates Jinja (labs/tools/ tem os formulários das ferramentas); app/locales/ o catálogo em português
-content/        páginas, projetos e posts, uma pasta cada, imagens no assets/; site.yml
-app/static/     CSS, JavaScript (js/labs/ tem os scripts das ferramentas), fontes, ícones
-docker/         Dockerfile, compose.yml (produção), compose.dev.yml
-.env.example    todas as configurações, com os valores de desenvolvimento
-tests/          pytest, com posts de exemplo em tests/sample/; tests/js/ tem os testes de lógica das ferramentas (Node)
-docs/           a documentação; docs/editorial/ é o backlog de posts a escrever
+app/interfaces/      o que inicia: os sites (main.py), o admin, o worker de e-mail
+app/wiring/          as listas com o nome de cada funcionalidade: rotas por site, tarefas, telas do admin
+app/modules/         uma pasta por funcionalidade: contact, newsletter, blog, portfolio, seo; common/ é o que elas dividem
+app/infrastructure/  configuração, banco, fila de e-mail, SMTP, segurança (middleware, limites, Turnstile), i18n
+app/content/         lê o content/: páginas, projetos, posts, Markdown (com os diagramas ladder)
+app/migrations/      mudanças nas tabelas
+app/templates/       templates Jinja (labs/tools/ tem os formulários das ferramentas); app/locales/ o catálogo em português
+content/             páginas, projetos e posts, uma pasta cada, imagens no assets/; site.yml
+app/static/          CSS, JavaScript (js/labs/ tem os scripts das ferramentas), fontes, ícones
+docker/              Dockerfile, compose.yml (produção), compose.dev.yml
+.env.example         todas as configurações, com os valores de desenvolvimento
+tests/               pytest, com posts de exemplo em tests/sample/; tests/js/ tem os testes de lógica das ferramentas (Node)
+docs/                a documentação; docs/editorial/ é o backlog de posts a escrever
 ```
 
 ## Documentação

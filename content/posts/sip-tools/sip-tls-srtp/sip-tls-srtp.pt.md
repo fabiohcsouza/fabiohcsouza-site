@@ -25,6 +25,8 @@ Leio a última linha da saída:
 | `18` ou `19 (self-signed…)` | Autoassinado, ou a CA não está instalada no cliente |
 | `62 (hostname mismatch)` | O nome do certificado não é o que o cliente usa |
 
+No [Sonare](./sonare-call-quality), **Ferramentas → Rede → Testar TLS** mostra o certificado, ou por que ele foi recusado, sem linha de comando.
+
 Dois casos que confiro no handshake e no log do servidor: aparelho antigo que só fala TLS 1.0 ou 1.1 contra um servidor que já desligou essas versões, e servidor que exige certificado do cliente (mTLS). Nos dois o handshake falha e o telefone só diz que não registrou.
 
 ## SRTP

@@ -2,7 +2,6 @@
 title: Grade Livre
 kind: open_source
 category: web
-updated: 2026-12-13
 summary: Catalog of free YouTube courses, organized into study tracks.
 tags: [python, fastapi, astro, javascript, d3]
 featured: true
@@ -17,7 +16,8 @@ gallery:
   - image: assets/phone-review.png
     alt: The review page on a phone, listing card decks for Calculus I, data structures and economics.
 site: https://gradelivre.dev
-repo: https://github.com/oornnery/grade-livre
+repo: https://github.com/fabiohcsouza/grade-livre
+updated: 2026-12-23
 ---
 
 Grade Livre is a curation of open courses on YouTube, from USP, Unicamp, Univesp, UFMG, MIT, Stanford and others. The

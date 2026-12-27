@@ -7,12 +7,12 @@ import pytest
 from sqlmodel import Session, select
 
 from app import content
-from app.api.routes import blog as routes
-from app.models import Delivery, Subscriber
+from app.modules.blog import routes
+from app.modules.newsletter.models import Delivery, Subscriber
 
 from .conftest import B_ORIGIN, make_settings
 
-# every registered page (app.api.pages), posts included: a new page is tested without touching this file
+# every registered page (app.modules.common.pages), posts included: a new page is tested without touching this file
 _c = content.get(make_settings())
 PAGES = [path for _, path, _ in routes.router.urls(_c)]
 
@@ -76,7 +76,7 @@ def test_post_in_one_language_has_one_canonical_url_and_its_share_image(settings
 
     from fastapi.testclient import TestClient
 
-    from app.main import create_app
+    from app.interfaces.main import create_app
 
     root = tmp_path / "content"
     shutil.copytree(settings.content_dir, root)
@@ -119,7 +119,7 @@ def test_series_part_shows_its_series(blog):
 # ---- newsletter
 
 def _outbox(monkeypatch) -> list[tuple[str, str, str, dict]]:
-    from app.utils import mail
+    from app.infrastructure import mail
 
     sent = []
 
@@ -202,8 +202,8 @@ def test_send_post_then_one_click_unsubscribe(app, blog, engine, settings, monke
 def test_unconfirmed_addresses_are_deleted_after_7_days(engine):
     from datetime import timedelta
 
-    from app.core.db import now
-    from app.crud import purge
+    from app.infrastructure.db import now
+    from app.interfaces.privacy import purge
 
     with Session(engine) as s:
         s.add(Subscriber(email="old@x.dev", created_at=now(timedelta(days=8))))
@@ -226,8 +226,8 @@ def test_subscribing_again_resends_only_after_10_minutes(engine):
 
     from sqlmodel import Session
 
-    from app import crud
-    from app.core.db import now
+    from app.infrastructure.db import now
+    from app.modules.newsletter import crud
 
     with Session(engine) as s:
         assert crud.subscribe(s, "a@x.dev", "en")  # new: send the link
@@ -247,7 +247,7 @@ def test_subscribing_again_resends_only_after_10_minutes(engine):
 def test_a_double_submit_saves_one_address(engine, monkeypatch):
     from sqlmodel import Session
 
-    from app import crud
+    from app.modules.newsletter import crud
 
     class NotSavedYet:  # what the second request saw: the address wasn't there when it looked
         def first(self):
@@ -266,7 +266,7 @@ def test_draft_post_images_stay_private_in_production(settings, tmp_path):
     from fastapi.testclient import TestClient
     from PIL import Image
 
-    from app.main import create_app
+    from app.interfaces.main import create_app
 
     root = tmp_path / "content"
     shutil.copytree(settings.content_dir, root)
@@ -295,7 +295,7 @@ def test_post_cover_shows_under_the_title_with_its_alt_per_language(settings, tm
     from PIL import Image
 
     from app.content import posts
-    from app.main import create_app
+    from app.interfaces.main import create_app
 
     root = tmp_path / "content"
     shutil.copytree(settings.content_dir, root)
@@ -319,7 +319,7 @@ def test_post_cover_shows_under_the_title_with_its_alt_per_language(settings, tm
 def test_newsletter_can_be_turned_off(settings, engine):
     from fastapi.testclient import TestClient
 
-    from app.main import create_app
+    from app.interfaces.main import create_app
 
     off = TestClient(create_app(settings.model_copy(update={"newsletter": False})), base_url=B_ORIGIN)
     assert "/api/subscribe" not in off.get("/").text and "/subscribe" not in off.get("/posts/link-or-button").text
@@ -378,7 +378,7 @@ LADDER = "UA Alice | Proxy | UA Bob\nAlice -> Proxy: INVITE <b>\nBob -x Proxy: 4
 
 
 def test_ladder_fence_renders_an_accessible_svg_without_inline_styles():
-    from app.utils.markdown import render
+    from app.content.markdown import render
 
     html = render(f"```ladder\n{LADDER}\n```").html
     assert '<figure class="ladder">' in html and 'role="img"' in html and "<title>UA Alice ↔ Proxy ↔ UA Bob</title>" in html
@@ -389,14 +389,14 @@ def test_ladder_fence_renders_an_accessible_svg_without_inline_styles():
 
 @pytest.mark.parametrize("source", ["", "A\nA -> A: x", "A | B\nA -> C: x", "A | B\nnot a step", "A | B", "A | B\nA -> B: " + "x" * 200])
 def test_invalid_ladder_is_a_plain_code_block(source):
-    from app.utils.markdown import render
+    from app.content.markdown import render
 
     html = render(f"```ladder\n{source}\n```").html
     assert '<figure class="code">' in html and "<svg" not in html
 
 
 def test_code_blocks_and_captioned_images():
-    from app.utils.markdown import render
+    from app.content.markdown import render
 
     html = render('```python run.py\nx = 1\n```\n\n![alt](/assets/img/og-blog.png "A <caption>")\n').html
     caption = '<figcaption class="code-name"><span class="code-file">run.py</span><span class="code-lang">python</span></figcaption>'
@@ -414,7 +414,7 @@ def test_post_links_the_tools_it_uses(settings, tmp_path):
 
     from fastapi.testclient import TestClient
 
-    from app.main import create_app
+    from app.interfaces.main import create_app
 
     root = tmp_path / "content"
     shutil.copytree(settings.content_dir, root)

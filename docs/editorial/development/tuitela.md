@@ -44,7 +44,7 @@ The article is his only if he answers these from his own experience. Nothing her
 ## References to check
 
 - PyPI: https://pypi.org/project/tuitela/
-- Repository: https://github.com/oornnery/tuitela
+- Repository: https://github.com/fabiohcsouza/tuitela
 - The Elm architecture: https://guide.elm-lang.org/architecture/
 
 ## Risks: what not to publish

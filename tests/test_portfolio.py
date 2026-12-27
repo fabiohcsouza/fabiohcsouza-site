@@ -4,12 +4,12 @@ import pytest
 from sqlmodel import Session, select
 
 from app import content
-from app.api.routes import portfolio as routes
-from app.models import Lead
+from app.modules.contact.models import Lead
+from app.modules.portfolio import routes
 
 from .conftest import P_ORIGIN, make_settings
 
-# every registered page (app.api.pages): a new page is tested without touching this file
+# every registered page (app.modules.common.pages): a new page is tested without touching this file
 PAGES = [path for _, path, _ in routes.router.urls(content.get(make_settings()))]
 GOOD = {"subject": "Hello there", "name": "Ana", "email": "Ana@Example.com", "message": "I have a project for you."}
 
@@ -24,7 +24,7 @@ def test_portfolio_pages(portfolio, path, lang):
 
 
 def test_contact_is_saved_then_e_mailed(portfolio, engine, monkeypatch):
-    from app.utils import mail
+    from app.infrastructure import mail
 
     sent = []
 
@@ -55,7 +55,7 @@ def test_honeypot_looks_accepted_but_stores_nothing(portfolio, engine):
 
 
 def test_lead_e_mail_is_in_english_for_the_owner():
-    from app.utils.mail import compose as email
+    from app.infrastructure.mail import compose as email
 
     subject, body = email("lead", lead=Lead(subject="Hi", name="Ana", email="a@x.dev", message="hello there", lang="pt"))
     assert subject == "Contact: Hi" and "Ana <a@x.dev>" in body
@@ -65,8 +65,8 @@ def test_lead_e_mail_is_in_english_for_the_owner():
 def test_old_contacts_are_deleted_after_two_years(engine):
     from datetime import timedelta
 
-    from app.core.db import now
-    from app.crud import purge
+    from app.infrastructure.db import now
+    from app.interfaces.privacy import purge
 
     with Session(engine) as s:
         s.add(Lead(**GOOD, created_at=now(timedelta(days=731))))
@@ -86,7 +86,7 @@ def test_robots_and_sitemap(portfolio):
 def test_no_blog_links_until_blog_is_on(settings):
     from fastapi.testclient import TestClient
 
-    from app.main import create_app
+    from app.interfaces.main import create_app
 
     client = TestClient(create_app(settings.model_copy(update={"blog": False})), base_url=P_ORIGIN)
     for path in ("/", "/projects", "/about", "/contact", "/privacy"):
@@ -147,7 +147,7 @@ def test_export_then_forget_a_person(engine, settings, capsys):
     from argparse import Namespace
 
     from app.__main__ import export, forget
-    from app.models import Delivery, Subscriber
+    from app.modules.newsletter.models import Delivery, Subscriber
 
     with Session(engine) as s:  # stored as the forms store them: lowercase
         s.add(Lead(**{**GOOD, "email": "ana@example.com"}))

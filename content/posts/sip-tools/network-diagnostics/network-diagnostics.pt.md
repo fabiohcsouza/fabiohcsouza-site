@@ -75,7 +75,7 @@ No TLS olho três coisas: o nome no certificado (`subject` ou SAN) igual ao nome
 
 ## NAT e SIP ALG
 
-Comparo a origem e o destino do RTP com o SDP em cada lado do NAT. Se os endereços divergem ou um sentido some, sigo o [guia de áudio unilateral](./nat-one-way-audio).
+Comparo a origem e o destino do RTP com o SDP em cada lado do NAT. Se os endereços divergem ou um sentido some, sigo o [guia de áudio unilateral](./nat-one-way-audio). Para saber com qual endereço minha máquina aparece na internet, uso o **Testar NAT** do [Sonare](./sonare-call-quality), que pergunta a um servidor STUN.
 
 ## MTU e fragmentação
 

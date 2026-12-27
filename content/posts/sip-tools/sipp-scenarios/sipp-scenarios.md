@@ -4,7 +4,7 @@ summary: Eight SIPp scenarios, each with its command.
 cover: assets/cover.png
 cover_alt: "Two sipp commands: one answers on port 5070, the other places one call to 1002."
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-26
 status: published
 category: voice
 tags: [SIP, SIPp]
@@ -45,6 +45,8 @@ sipp -sf uac.xml -s 1002 -i 127.0.0.1 -p 5071 -m 1 127.0.0.1:5070
 ## Pick the scenario by symptom
 
 I select the scenario above, download the XML and run the command the generator prints. I start with one call to a lab endpoint and keep the SIP trace so I can compare the result after changing one setting.
+
+When the call I want to repeat went through [Sonare](./sonare-call-quality), I export it from the history as a SIPp scenario and edit that XML. It leaves out the credentials and the retransmissions.
 
 | Scenario | What I look for |
 | --- | --- |

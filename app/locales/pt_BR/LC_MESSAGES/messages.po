@@ -1,100 +1,32 @@
-#: app/api/routes/blog.py:78 app/api/routes/portfolio.py:50
-#: app/templates/ui/wordmark.html:3 app/utils/schema.py:78
-msgid "Home"
-msgstr "Início"
-
-#: app/api/routes/blog.py:79 app/templates/blog/post.html:21
-#: app/templates/blog/posts.html:2 app/templates/blog/posts.html:6
-#: app/templates/portfolio/home.html:44 app/templates/portfolio/home.html:45
-#: app/templates/portfolio/project.html:59 app/utils/schema.py:188
-msgid "Posts"
-msgstr "Posts"
-
-#: app/api/routes/blog.py:82 app/templates/blog/home.html:37
-#: app/templates/blog/tags.html:5 app/templates/portfolio/project.html:48
-#: app/utils/schema.py:165 app/utils/schema.py:166
-msgid "Tags"
-msgstr "Tags"
-
-#: app/api/routes/blog.py:84 app/templates/blog/home.html:42
-#: app/templates/blog/timeline.html:2 app/templates/blog/timeline.html:6
-msgid "Archive"
-msgstr "Arquivo"
-
-#: app/api/routes/blog.py:85 app/templates/layout/footer.html:8
-msgid "Portfolio"
-msgstr "Portfólio"
-
-#: app/api/routes/blog.py:90 app/templates/blog/home.html:24
-#: app/templates/blog/newsletter.html:5 app/templates/blog/newsletter.html:9
-msgid "Newsletter"
-msgstr "Newsletter"
-
-#: app/api/routes/portfolio.py:51 app/templates/portfolio/home.html:27
-#: app/templates/portfolio/project.html:13
-#: app/templates/portfolio/projects.html:5
-#: app/templates/portfolio/projects.html:15 app/utils/schema.py:142
-msgid "Projects"
-msgstr "Projetos"
-
-#: app/api/routes/portfolio.py:55
-msgid "Blog"
-msgstr "Blog"
-
-#: app/api/routes/portfolio.py:56 app/templates/portfolio/about.html:5
-#: app/templates/portfolio/about.html:6 app/utils/schema.py:88
-#: app/utils/schema.py:89
-msgid "About"
-msgstr "Sobre"
-
-#: app/api/routes/portfolio.py:57
-msgid "Privacy"
-msgstr "Privacidade"
-
-#: app/api/routes/portfolio.py:58 app/static/assets/js/labs/sip-flow.js:671
-#: app/templates/portfolio/contact.html:2
-#: app/templates/portfolio/contact.html:8 app/templates/portfolio/home.html:21
-#: app/utils/schema.py:93 app/utils/schema.py:94
-msgid "Contact"
-msgstr "Contato"
-
-#: app/api/routes/seo.py:124 app/templates/blog/post.html:34
-msgid "Project"
-msgstr "Projeto"
-
-#: app/api/routes/seo.py:127
-msgid "Post"
-msgstr "Post"
-
-#: app/content/posts.py:34
+#: app/content/posts.py:35
 msgid "Voice & SIP"
 msgstr "Voz e SIP"
 
-#: app/content/posts.py:35
+#: app/content/posts.py:36
 msgid "Networks"
 msgstr "Redes"
 
-#: app/content/posts.py:36
+#: app/content/posts.py:37
 msgid "Automation"
 msgstr "Automação"
 
-#: app/content/posts.py:37
+#: app/content/posts.py:38
 msgid "Observability"
 msgstr "Observabilidade"
 
-#: app/content/posts.py:38
+#: app/content/posts.py:39
 msgid "Security"
 msgstr "Segurança"
 
-#: app/content/posts.py:39
+#: app/content/posts.py:40
 msgid "Web & Systems"
 msgstr "Web e sistemas"
 
-#: app/content/posts.py:40
+#: app/content/posts.py:41
 msgid "Artificial Intelligence"
 msgstr "Inteligência artificial"
 
-#: app/content/posts.py:41
+#: app/content/posts.py:42
 msgid "TIL"
 msgstr "TIL"
 
@@ -137,6 +69,78 @@ msgstr "Experimental"
 #: app/content/projects.py:35
 msgid "Archived"
 msgstr "Arquivado"
+
+#: app/modules/blog/routes.py:77 app/modules/common/schema.py:78
+#: app/modules/portfolio/routes.py:50 app/templates/ui/wordmark.html:3
+msgid "Home"
+msgstr "Início"
+
+#: app/modules/blog/routes.py:78 app/modules/common/schema.py:188
+#: app/templates/blog/post.html:21 app/templates/blog/posts.html:2
+#: app/templates/blog/posts.html:6 app/templates/portfolio/home.html:44
+#: app/templates/portfolio/home.html:45 app/templates/portfolio/project.html:59
+msgid "Posts"
+msgstr "Posts"
+
+#: app/modules/blog/routes.py:81 app/modules/common/schema.py:165
+#: app/modules/common/schema.py:166 app/templates/blog/home.html:37
+#: app/templates/blog/tags.html:5 app/templates/portfolio/project.html:48
+msgid "Tags"
+msgstr "Tags"
+
+#: app/modules/blog/routes.py:83 app/templates/blog/home.html:42
+#: app/templates/blog/timeline.html:2 app/templates/blog/timeline.html:6
+msgid "Archive"
+msgstr "Arquivo"
+
+#: app/modules/blog/routes.py:84 app/templates/layout/footer.html:8
+msgid "Portfolio"
+msgstr "Portfólio"
+
+#: app/modules/blog/routes.py:89 app/templates/blog/home.html:24
+#: app/templates/blog/newsletter.html:5 app/templates/blog/newsletter.html:9
+msgid "Newsletter"
+msgstr "Newsletter"
+
+#: app/modules/common/schema.py:19 app/templates/blog/home.html:7
+msgid "Writing on VoIP, networks, automation, development and AI."
+msgstr "Textos sobre VoIP, redes, automação, desenvolvimento e IA."
+
+#: app/modules/common/schema.py:88 app/modules/common/schema.py:89
+#: app/modules/portfolio/routes.py:56 app/templates/portfolio/about.html:5
+#: app/templates/portfolio/about.html:6
+msgid "About"
+msgstr "Sobre"
+
+#: app/modules/common/schema.py:93 app/modules/common/schema.py:94
+#: app/modules/portfolio/routes.py:58 app/static/assets/js/labs/sip-flow.js:671
+#: app/templates/portfolio/contact.html:2
+#: app/templates/portfolio/contact.html:8 app/templates/portfolio/home.html:21
+msgid "Contact"
+msgstr "Contato"
+
+#: app/modules/common/schema.py:142 app/modules/portfolio/routes.py:51
+#: app/templates/portfolio/home.html:27 app/templates/portfolio/project.html:13
+#: app/templates/portfolio/projects.html:5
+#: app/templates/portfolio/projects.html:15
+msgid "Projects"
+msgstr "Projetos"
+
+#: app/modules/portfolio/routes.py:55
+msgid "Blog"
+msgstr "Blog"
+
+#: app/modules/portfolio/routes.py:57
+msgid "Privacy"
+msgstr "Privacidade"
+
+#: app/modules/seo/routes.py:124 app/templates/blog/post.html:34
+msgid "Project"
+msgstr "Projeto"
+
+#: app/modules/seo/routes.py:127
+msgid "Post"
+msgstr "Post"
 
 #: app/static/assets/js/code.js:21 app/static/assets/js/code.js:28
 msgid "Copy"
@@ -2241,10 +2245,6 @@ msgstr "resultados"
 #, python-format
 msgid "Posts filed under %(category)s."
 msgstr "Posts em %(category)s."
-
-#: app/templates/blog/home.html:7 app/utils/schema.py:19
-msgid "Writing on VoIP, networks, automation, development and AI."
-msgstr "Textos sobre VoIP, redes, automação, desenvolvimento e IA."
 
 #: app/templates/blog/home.html:8
 msgid "Latest"

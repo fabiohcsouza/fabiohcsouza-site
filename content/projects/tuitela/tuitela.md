@@ -3,7 +3,6 @@ title: tuitela
 kind: open_source
 category: libraries
 state: experimental
-updated: 2026-11-28
 summary: Terminal UI library in pure Python.
 tags: [python, tui, terminal, elm-architecture]
 featured: true
@@ -19,8 +18,9 @@ gallery:
     alt: The pipeline example, a node editor with Number, Add, Negate, Multiply and Result boxes wired into a dataflow.
   - image: assets/stress.png
     alt: The stress example running a 100,000-row table, a log at 5,000 lines per second, charts and a Markdown panel, with the frame meter at the top.
-repo: https://github.com/oornnery/tuitela
+repo: https://github.com/fabiohcsouza/tuitela
 pypi: https://pypi.org/project/tuitela/
+updated: 2026-12-23
 ---
 
 tuitela is a Python library for terminal interfaces. The goal is to write a terminal app with a model, an `update`
@@ -31,7 +31,7 @@ and a `view`, on the standard library alone.
 - Layout, forms, lists, tables and trees, Markdown, charts, canvas, images and diagrams
 - A modal editor in the style of Vim and a node editor
 - Dialogs, background jobs with progress and cancel, mouse and 13 themes
-- A `Tester` that runs the app without a terminal and a gallery with 63 pages: `uvx tuitela`
+- A `Tester` that runs the app without a terminal and a gallery with 64 pages: `uvx tuitela`
 
 ## Architecture
 

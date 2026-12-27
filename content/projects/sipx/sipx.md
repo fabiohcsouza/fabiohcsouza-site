@@ -2,34 +2,38 @@
 title: sipx
 kind: open_source
 category: voip
-updated: 2026-06-14
-summary: Async SIP client for Python, with an httpx-style API.
-tags: [python, sip, sdp, rtp, asyncio]
+state: experimental
+summary: SIP library and command line for Python, with no dependencies.
+tags: [python, sip, sdp, rtp, asyncio, cli]
 featured: true
 priority: 80
-repo: https://github.com/oornnery/sipx
+repo: https://github.com/fabiohcsouza/sipx
 pypi: https://pypi.org/project/sipx/
 labs: [sip-message-parser, sip-uri-parser]
 cover: assets/code.png
-cover_alt: A Python example with sipx, registering extension 1001 on a PBX with digest authentication and printing the status of the response.
+cover_alt: A Python example with sipx, calling 700 as extension 1001, sending the DTMF digits 42# and printing the status and the setup time of the call.
+updated: 2026-12-26
 ---
 
-sipx is a SIP client in Python shaped like httpx: an `AsyncClient`, a `Settings` object and Digest authentication.
-The goal is to send SIP from a script in a few lines. It has no runtime dependencies.
+sipx is a SIP library for Python with a command line on top. The goal is to send SIP from a script in a few lines and
+to write SIP tests as Python code. It has no runtime dependencies.
 
 ## What it delivers
 
-- REGISTER, OPTIONS, MESSAGE, INVITE, SUBSCRIBE, ACK, BYE and CANCEL, and `request()` for any other method
-- The `history` of each response, with the provisionals and the authentication challenges
-- Digest with MD5 and SHA-256, over UDP, TCP and TLS
-- A SIP parser, an SDP model and RTP code with G.711 and DTMF, with no I/O
+- `AsyncUserAgent`, client and server on the same socket: registration, calls, transfer, messages, presence and BLF
+- RTP with G.711, RTCP and DTMF, and a report of each call
+- Digest authentication, over UDP, TCP and TLS
+- On the command line, `sipx call` with the ladder of the call, `sipx answer`, and `sipx send`, which sends a SIP message from a file exactly as written
+- SIP tests in Python with `sipx run`, and `sipx bench`, a terminal editor to write and run them
 
 ## Architecture
 
-In layers: parser and serializer, then transactions, dialogs and authentication, then the transports and finally the
-client. The lower layers do no I/O and are tested on their own.
+The protocol core does no I/O: messages, SDP, transactions, dialogs, authentication and RTP. Around it are the UDP, TCP
+and TLS transports and the asyncio agent. The core is tested without a network, and a lab with Asterisk and SIPp in
+Docker runs the examples.
 
 ## Challenges
 
-Following RFC 3261 where a real network needs it: UDP retransmission with T1/T2 backoff, the automatic ACK of a
-non-2xx response, rport and PRACK. G.711 is written in Python because `audioop` left the standard library in 3.13.
+Following RFC 3261 and its extensions where a real network needs it: UDP retransmission with T1/T2 backoff, the
+automatic ACK of a non-2xx response, rport and PRACK. G.711 is written in Python because `audioop` left the standard
+library in 3.13. Version 5 is a rewrite, and its API is not the one of version 4.

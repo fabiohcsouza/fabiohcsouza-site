@@ -45,7 +45,7 @@ The article is his only if he answers these from his own experience. Nothing her
 ## References to check
 
 - PyPI: https://pypi.org/project/sipx/
-- Repository: https://github.com/oornnery/sipx
+- Repository: https://github.com/fabiohcsouza/sipx
 - RFC 3261 §17, §22; RFC 3262; RFC 3581; RFC 8760
 RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 

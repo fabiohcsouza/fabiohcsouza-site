@@ -4,6 +4,7 @@ summary: Check whether a digit travelled as an RTP event, SIP INFO or audio.
 cover: assets/cover.png
 cover_alt: Wireshark showing six RTP packets for DTMF digit 5.
 created: 2026-12-22
+updated: 2026-12-26
 status: published
 category: voice
 tags: [SIP, RTP, DTMF]
@@ -61,7 +62,7 @@ Duration=160
 
 I compare the INFO and its response on both legs. A `200 OK` to INFO shows that SIP accepted the request. I then check the IVR log to see whether it used the digit.
 
-With in-band DTMF, I follow the decoded audio for the right direction and time. The tones are part of the audio. Low-bit-rate speech codecs can distort the frequency pair, so I check whether both ends use the same DTMF mode. In [Sonare](./sonare-call-quality) I can set the DTMF mode per account and see the local events under **Logs → DTMF**.
+With in-band DTMF, I follow the decoded audio for the right direction and time. The tones are part of the audio. Low-bit-rate speech codecs can distort the frequency pair, so I check whether both ends use the same DTMF mode. In [Sonare](./sonare-call-quality) I set the DTMF mode per account, and the ladder of the call shows each digit sent and received, with the method and how long it lasted.
 
 ## References
 

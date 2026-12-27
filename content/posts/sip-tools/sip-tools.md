@@ -2,7 +2,7 @@
 title: SIP tools
 summary: Tools and guides for troubleshooting SIP, VoIP and networks.
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-26
 status: published
 tags: [SIP, VoIP, IPv4, IPv6]
 ---
@@ -27,6 +27,8 @@ I start with the network, make a test call and work through the capture before e
 - Hold, transfer or ringback: [hold, transfer and early media](./hold-transfer-early-media).
 
 ## Tools
+
+Most of them are also in [Sonare](./sonare-call-quality), my desktop softphone, with the tests a browser cannot run: OPTIONS, DNS, TCP, TLS and STUN.
 
 - SIP: [URI](./sip-uri-parser), [message](./sip-message-parser), [SDP](./sdp-inspector), [call flow](./sip-flow), [codes](./sip-response-codes), [digest](./digest-calculator), [timers](./sip-timers).
 - Numbers and routes: [dial plan](./dialplan-tester), [E.164](./e164-normalizer).

@@ -12,6 +12,8 @@ Quando a chamada completa e falta áudio em um sentido, começo conferindo para 
 2. A captura dos dois lados. Em **Telephony → RTP → RTP Streams** do [Wireshark](./sip-capture), uma chamada boa tem dois streams. Com um só, vejo qual sentido falta e comparo a origem e o destino dos pacotes com o SDP.
 3. O firewall. A faixa de portas RTP do servidor precisa estar liberada em UDP, e não só a 5060.
 
+Quando fiz a chamada no [Sonare](./sonare-call-quality), a aba **Log** dela já avisa de duas causas: endereço privado no SDP enviado a um destino público e SIP reescrito no caminho por um SIP ALG.
+
 ## O que resolve
 
 - No servidor, RTP simétrico: mandar o áudio para o endereço de onde o RTP do cliente chegou e ignorar o que o SDP disse. No PJSIP do Asterisk é `rtp_symmetric=yes`, junto com `force_rport=yes`, `rewrite_contact=yes` e `direct_media=no`.

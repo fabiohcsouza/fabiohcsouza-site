@@ -2,7 +2,6 @@
 title: fabiohcsouza.dev
 kind: open_source
 category: web
-updated: 2026-12-21
 summary: This site and the blog, in FastAPI.
 tags: [python, fastapi, jinja, sqlite, docker, cloudflare]
 cover: assets/home-light.png
@@ -14,8 +13,9 @@ gallery:
     alt: The subnet calculator, a tool inside a blog post, after typing 192.0.2.0/24, with the network, mask, broadcast and host range below the field.
   - image: assets/blog-post.png
     alt: A blog post with a captioned code block and its copy button, and the start of a SIP ladder diagram.
-repo: https://github.com/oornnery/fabiohcsouza-site
+repo: https://github.com/fabiohcsouza/fabiohcsouza-site
 site: https://fabiohcsouza.dev
+updated: 2026-12-22
 ---
 
 This site and the blog. The goal is to have the portfolio and the blog in the same code, in Portuguese and English.
@@ -30,8 +30,8 @@ The code is open.
 ## Architecture
 
 FastAPI with Jinja2, with the pages rendered on the server. The content is Markdown with front matter validated by
-Pydantic. The data lives in SQLite. CSS and JavaScript are plain files, with no build step. It runs in Docker on a
-VPS, behind a Cloudflare Tunnel.
+Pydantic. The data lives in SQLite, and a Taskiq worker sends the e-mails from a queue in Redis. CSS and JavaScript
+are plain files, with no build step. It runs in Docker on a VPS, behind a Cloudflare Tunnel.
 
 ## Challenges
 

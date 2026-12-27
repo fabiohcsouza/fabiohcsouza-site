@@ -22,4 +22,4 @@ print('Olá, mundo!')
 ```
 
 Oi, eu sou o Fabio Souza. Aqui ficam minhas notas sobre VoIP, redes, automação, laboratórios, desenvolvimento e IA.
-O código deste site está no [GitHub](https://github.com/oornnery/fabiohcsouza-site).
+O código deste site está no [GitHub](https://github.com/fabiohcsouza/fabiohcsouza-site).

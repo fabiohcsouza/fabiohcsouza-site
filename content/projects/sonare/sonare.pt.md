@@ -1,8 +1,10 @@
 ---
 title: Sonare
-summary: Softphone SIP desktop em Python, com o SIP ladder e o relatório de RTP de cada chamada.
-cover_alt: "A página de histórico do Sonare com uma chamada encerrada aberta: codec, MOS, jitter, RTT e perda numa linha, e o SIP ladder da chamada, do INVITE ao ACK. Uma chamada local de teste entre contas de exemplo."
+summary: Softphone SIP desktop em Python, com o SIP ladder e o relatório de RTP de cada chamada e as ferramentas para achar o que deu errado.
+cover_alt: "A página de histórico do Sonare com uma chamada encerrada aberta: codec, MOS, jitter, RTT e perda numa linha, e o SIP ladder da chamada, com o INVITE, o 200 OK e o RTP enviado e recebido. As chamadas e as contas são de exemplo."
 gallery:
+  - image: assets/tools.png
+    alt: "A página de ferramentas com o Trace aberto: um trace colado, a linha The call was refused with 503 Service Unavailable e o ladder da chamada. O menu ao lado lista as outras ferramentas e as calculadoras."
   - image: assets/home.png
     alt: A página inicial no tema escuro, com as chamadas do dia, a taxa de sucesso e o MOS médio dos últimos 7 dias, um gráfico em anel dos códigos SIP finais, os modos de chamada e cinco contas de exemplo.
   - image: assets/scripts.png
@@ -11,15 +13,27 @@ gallery:
     alt: A página de contas com o destaque em laranja e cinco contas de exemplo em UDP, cada uma com um botão de teste e uma chave.
 ---
 
-O Sonare é um softphone SIP para desktop, escrito em Python. O objetivo é realizar ou receber uma chamada e
-ler ali mesmo o que aconteceu nela.
+O Sonare é um softphone SIP para desktop, escrito em Python, para Windows, macOS e Linux. O objetivo é realizar ou
+receber uma chamada e ler ali mesmo o que aconteceu nela.
 
 ## O que entrega
 
 - Chamadas em várias contas ao mesmo tempo: com registro, por IP ou local
-- De cada chamada, o SIP ladder, o log e o relatório de RTP, com perda, jitter e MOS
+- De cada chamada, o SIP ladder, o log, o SDP dos dois lados e o relatório de RTP, com perda, jitter e MOS
+- O que chama atenção no log: retransmissão, endereço privado no SDP, roteador com SIP ALG, senha recusada
+- Duas chamadas comparadas, e cada uma exportada em `.pcap`, em cenário SIPp ou num `.zip` com tudo
 - Scripts de chamadas de teste, com agendamento e resumo em CSV
-- Ferramentas para SIP, SDP, dial plan e DNS
+
+## Ferramentas
+
+Funcionam sem fazer uma chamada:
+
+- Contra o servidor: OPTIONS, DNS, TCP, o certificado TLS e o NAT por STUN
+- Para ler: URI, SDP, mensagem SIP, códigos de resposta e o que vira um número digitado nas regras de discagem da conta
+- Trace: abre um `.pcap`, ou o texto colado do sngrep, do ngrep ou do log do Asterisk, desenha o ladder e diz por que a chamada falhou
+- Para calcular: banda, troncos, MOS, timers SIP, digest e sub-redes
+
+Fiz a maioria delas também para o navegador: são as ferramentas relacionadas desta página.
 
 ## Arquitetura
 

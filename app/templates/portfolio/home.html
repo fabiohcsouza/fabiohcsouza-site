@@ -39,7 +39,7 @@
 {% endif %}
       <p class="list-end"><a class="show-more" href="{{ p.url('/projects') }}">{{ _("All %(n)s projects", n=c.projects | length) }}</a></p>
     </section>
-{% if posts %}{#- BLOG=true (app.core.config) -#}
+{% if posts %}{#- BLOG=true (app.infrastructure.config) -#}
 
     <aside class="side prose" aria-label="{{ _('Posts') }}">
       {{ ui.section_head(p, "posts", _("Posts"), p.url("/posts", site="blog")) }}

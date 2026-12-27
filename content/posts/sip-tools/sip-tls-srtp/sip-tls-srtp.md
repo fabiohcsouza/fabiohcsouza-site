@@ -4,6 +4,7 @@ summary: What I check in the certificate and the SDP when an encrypted call does
 cover: assets/cover.png
 cover_alt: "Signaling protected by TLS and media protected separately by SRTP."
 created: 2026-12-22
+updated: 2026-12-26
 status: published
 category: voice
 tags: [SIP, TLS, SRTP, SDP]
@@ -31,6 +32,8 @@ I read the last line of the output:
 | `21 (unable to verify the first certificate)` | The client could not build a trusted chain. I check the intermediates and the local trust store |
 | `18` or `19 (self-signed…)` | Self-signed, or the CA is not installed on the client |
 | `62 (hostname mismatch)` | The name in the certificate is not the one the client uses |
+
+In [Sonare](./sonare-call-quality), **Tools → Network → Test TLS** shows the certificate, or why it was refused, without the command line.
 
 Two cases I check in the handshake and server logs: an old device that only speaks TLS 1.0 or 1.1 against a server that turned those off, and a server that requires a client certificate (mTLS). In both the handshake fails and the phone only says it did not register.
 

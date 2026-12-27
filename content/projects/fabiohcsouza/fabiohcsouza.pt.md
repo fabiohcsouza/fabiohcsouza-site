@@ -22,8 +22,8 @@ Este site e o blog. O objetivo é ter o portfólio e o blog no mesmo código, em
 ## Arquitetura
 
 FastAPI com Jinja2, com as páginas renderizadas no servidor. O conteúdo é Markdown com front matter validado pelo
-Pydantic. Os dados ficam em SQLite. CSS e JavaScript são arquivos simples, sem etapa de build. Roda em Docker numa
-VPS, atrás de um Cloudflare Tunnel.
+Pydantic. Os dados ficam em SQLite, e um worker do Taskiq envia os e-mails de uma fila no Redis. CSS e JavaScript são
+arquivos simples, sem etapa de build. Roda em Docker numa VPS, atrás de um Cloudflare Tunnel.
 
 ## Desafios
 

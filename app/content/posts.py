@@ -23,10 +23,10 @@ from typing import Literal
 import frontmatter
 from pydantic import BaseModel, ConfigDict, Field
 
-from ..core.config import APP, STATIC
-from ..core.i18n import LANGS, N_
-from ..utils import markdown
-from ..utils.markdown import SLUG, Picture, Translation, tag
+from ..infrastructure.config import APP, STATIC
+from ..infrastructure.i18n import LANGS, N_
+from . import markdown
+from .markdown import SLUG, Picture, Translation, tag
 from .projects import Project
 
 # category -> its English label (translated where shown); the order of the blog's category list

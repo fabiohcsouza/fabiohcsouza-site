@@ -104,7 +104,7 @@ a [arquitetura](docs/architecture.md#layers) diz onde fica cada coisa.
 - [Content](docs/content.md): como escrever páginas, projetos e posts (ferramentas do navegador incluídas), com imagens
 - [Deploy](docs/deploy.md): produção, um site ou os dois, atualizações, backup
 - [Development](docs/development.md): testes (Node para as ferramentas), tradução, banco de dados, depuração
-- [Architecture](docs/architecture.md): como uma requisição é atendida e onde fica cada parte do código
+- [Architecture](docs/architecture.md): os containers de produção, como uma requisição é atendida e onde fica cada parte do código
 - [Rules](docs/business-rules.md): contato, newsletter, retenção de dados, limites
 - [Privacy](docs/privacy.md): o registro da LGPD, pedidos de titulares, incidentes
 - [Security](docs/security.md) · [Design](docs/design.md)

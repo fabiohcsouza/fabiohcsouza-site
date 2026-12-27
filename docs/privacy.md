@@ -22,6 +22,19 @@ Updated on 2026-12-21.
 | Browser tools (blog posts) | what is typed or pasted into a tool | none: processed in the browser, never sent | the visitor's browser only | the visit |
 | Preferences | `theme` cookie; liked posts (localStorage); logo typed (sessionStorage) | needed for what the visitor chose | the visitor's browser only | 1 year / until cleared / the visit |
 
+The same register as a diagram:
+
+```mermaid
+flowchart LR
+  visitor([visitor]) -->|contact form, subscribe, likes| site[sites on the VPS]
+  visitor -->|Turnstile, Web Analytics| cloudflare["Cloudflare, United States"]
+  site --> portfolio[("portfolio SQLite: messages, counters")]
+  site --> blog[("blog SQLite: subscribers, likes")]
+  site -->|the message| mailbox[("owner's mailbox")]
+  site -->|confirmation and posts| inbox([subscribers' inboxes])
+  visitor -.->|theme, liked posts, what is typed in a browser tool| browser["the visitor's browser only"]
+```
+
 No ads, no tracking across sites. Web Analytics runs only when its token is set.
 
 Processors: Contabo (hosting) and Cloudflare (delivery, Turnstile, analytics). Both are outside Brazil, so this is an

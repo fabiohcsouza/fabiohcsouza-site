@@ -55,15 +55,18 @@ services:
     restart: unless-stopped
     logging: *logging
 
-  # Messages and subscribers, without a login: 127.0.0.1 only, reached through SSH (docs/deploy.md). Never add it to
-  # the tunnel. No env_file (it needs no secret) and a network of its own, so the sites cannot reach it.
+  # Messages and subscribers, without a login of its own: 127.0.0.1 only, reached through SSH, or through the tunnel once
+  # Cloudflare Access asks for the login (docs/deploy.md). No env_file (it needs no secret) and a network of its own, so
+  # the sites cannot reach it.
   admin:
     image: ghcr.io/fabiohcsouza/fabiohcsouza-site:${TAG:-latest}
     command: [uvicorn, "app.interfaces.admin:create_admin", --factory, --host, 0.0.0.0, --port, "8000", --no-server-header, --no-access-log]
     environment:
       PORTFOLIO_DATABASE_URL: sqlite:////portfolio/app.sqlite
       BLOG_DATABASE_URL: sqlite:////blog/app.sqlite
-    ports: ["127.0.0.1:8003:8000"]
+      ADMIN_HOST: admin.fabiohcsouza.dev  # its domain behind Access; besides it, only localhost answers
+      FORWARDED_ALLOW_IPS: "*"  # the tunnel says the visitor came by https: the links follow. Only this machine gets here
+    ports: ["127.0.0.1:8004:8000"]
     networks: [admin]
     volumes: [portfolio-data:/portfolio, blog-data:/blog]
     profiles: [admin]  # only when asked for by name

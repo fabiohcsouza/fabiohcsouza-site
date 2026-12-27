@@ -68,7 +68,7 @@ that test is skipped (the CI runner ships with Node). To run only those: `node -
 | `test_layers.py` | who may import whom ([layers](architecture.md#layers)) |
 | `test_core.py` | errors, assets and caching, dates, the SMTP message |
 | `test_security.py` | headers, CSRF, limits, input validation, production settings, Turnstile |
-| `test_admin.py` | the admin reads and deletes only, on localhost only; the migrations match the models and keep an older database's rows |
+| `test_admin.py` | the admin reads and deletes only, on localhost or its own domain; the migrations match the models and keep an older database's rows |
 | `test_i18n.py` | the Portuguese catalog is complete and keeps placeholders and markup |
 
 The tests read `content/` plus the sample posts in `tests/sample/posts/`. CI runs `task check` and `pip-audit`, then
@@ -87,7 +87,7 @@ It compares the models with the local database, which has to be up to date (star
 writes in `app/migrations/versions/` before committing: a renamed column comes out as a drop and an add, which loses
 the data. A test fails when the models and the migrations differ.
 
-`uv run task admin` opens the [admin](deploy.md#admin) of the local database at http://localhost:8003.
+`uv run task admin` opens the [admin](deploy.md#admin) of the local database at http://localhost:8004.
 
 ## Images
 

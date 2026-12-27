@@ -10,10 +10,10 @@ this repository's `docker/compose.yml` and a `.env` at the repository root.
 | `blog` | blog.fabiohcsouza.dev | `127.0.0.1:8002` |
 | `portfolio-worker`, `blog-worker` | send the e-mails each site queued | none |
 | `redis` | the mail queue | none |
-| `admin` | messages and subscribers, only when started by name | `127.0.0.1:8003` |
+| `admin` | messages and subscribers, only when started by name | `127.0.0.1:8004` |
 
 Each site has its own SQLite database in a Docker volume. The Cloudflare Tunnel on the VPS is the way in to the sites;
-the [admin](#admin) is never on it.
+the [admin](#admin) goes on it only behind Cloudflare Access.
 
 ## 1. Cloudflare
 
@@ -98,6 +98,8 @@ Push to `main`. When CI is green, on the VPS (after a `git pull` if `docker/comp
 docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
 ```
 
+This leaves the admin out: if it is running, update it with the command that [starts it](#through-ssh).
+
 Each site brings its own database to the last migration when it starts. Before an update that has a new file in
 `app/migrations/versions/`, take a [backup](#backup-and-restore).
 
@@ -124,8 +126,10 @@ and needs no backup.
 
 ## Admin
 
-A page to read, search and delete contact messages and subscribers. It has no login: it listens on the VPS's
-`127.0.0.1` only, so SSH is the lock. Never add it to the tunnel. Start both sites once before it.
+A page to read, search and delete contact messages and subscribers. It has no login of its own: it listens on the VPS's
+`127.0.0.1` only, and SSH or Cloudflare Access is the lock. Start both sites once before it.
+
+### Through SSH
 
 On the VPS:
 
@@ -133,10 +137,10 @@ On the VPS:
 docker compose -f docker/compose.yml pull admin && docker compose -f docker/compose.yml up -d admin
 ```
 
-On your computer, then open http://localhost:8003:
+On your computer, then open http://localhost:8004:
 
 ```bash
-ssh -N -L 8003:127.0.0.1:8003 <user>@<vps>
+ssh -N -L 8004:127.0.0.1:8004 <user>@<vps>
 ```
 
 When you finish, on the VPS:
@@ -145,7 +149,23 @@ When you finish, on the VPS:
 docker compose -f docker/compose.yml stop admin
 ```
 
-Deleting a message there doesn't delete the e-mail that went to your mailbox.
+### On a domain, behind Cloudflare Access
+
+In this order, so that the admin is never open to everyone. In the Cloudflare dashboard:
+
+1. Zero Trust > Access controls > Applications > Create new application > Self-hosted and private: the public hostname
+   (`admin.fabiohcsouza.dev`) and one *Allow* policy with your e-mail. Everyone else is refused.
+2. In its advanced settings, cookies: `HttpOnly` on and `SameSite` *Lax*.
+3. Networking > Tunnels > your tunnel > Routes > Add route > Published application: the same hostname to
+   `http://localhost:8004`, with **Protect with Access** on. The tunnel then checks the login of every request itself, and
+   refuses what did not come through Access.
+
+Start the admin as [above](#through-ssh). It answers only to `localhost` and to `ADMIN_HOST`, in `docker/compose.yml`:
+change it there for another domain.
+
+Check in a private window: the Cloudflare login must come before the admin.
+
+Deleting a message in the admin doesn't delete the e-mail that went to your mailbox.
 
 ## Daily use
 

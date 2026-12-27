@@ -93,7 +93,7 @@ is under `/pt/`. To change a setting, put that line in a `.env` (`.env.example` 
 | `lint`, `types`, `sec`, `templates`, `test` | Ruff, ty, Bandit, djLint and pytest, one at a time |
 | `audit` | known vulnerabilities in the installed packages |
 | `i18n` | collect the interface strings into the Portuguese catalog |
-| `admin` | the admin of the local database, at http://localhost:8003 |
+| `admin` | the admin of the local database, at http://localhost:8004 |
 | `worker` | send the queued e-mails, when `REDIS_URL` is set ([development](docs/development.md#mail-queue)) |
 | `migration "what changed"` | write the migration of a change in a feature's `models.py` |
 

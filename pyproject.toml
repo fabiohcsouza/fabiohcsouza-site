@@ -1,6 +1,6 @@
 [project]
 name = "fabiohcsouza-site"
-version = "1.21.34"
+version = "1.21.35"
 description = "fabiohcsouza.dev (portfolio) and blog.fabiohcsouza.dev: FastAPI + Jinja2, SQLite, vanilla CSS/JS"
 requires-python = ">=3.14"
 dependencies = [
@@ -78,7 +78,7 @@ sec = { cmd = "bandit -c pyproject.toml -r app -q", help = "security patterns" }
 templates = { cmd = "djlint app/templates --lint", help = "template lint" }
 audit = { cmd = "pip-audit --strict --progress-spinner off", help = "known vulnerabilities in the installed packages" }
 check = { cmd = "task lint && task types && task sec && task templates && task test", help = "everything CI checks" }
-admin = { cmd = "uvicorn app.interfaces.admin:create_admin --factory --port 8003 --no-access-log", help = "the admin of the local database: http://localhost:8003" }
+admin = { cmd = "uvicorn app.interfaces.admin:create_admin --factory --port 8004 --no-access-log", help = "the admin of the local database: http://localhost:8004" }
 worker = { cmd = "taskiq worker app.interfaces.worker:worker_broker --workers 1", help = "send the queued e-mails (needs REDIS_URL)" }
 migration = { cmd = "alembic revision --autogenerate -m", help = "write a migration from the changes in the models.py files: task migration \"add x\"" }
 i18n = { cmd = "python -m app i18n", help = "collect the interface strings into the Portuguese catalog" }

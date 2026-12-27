@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Automated SIP tests with SIPp |
-| Working title (PT) | Testes automatizados de SIP com SIPp |
-| Slug | `sipp-automated-tests` |
-| Category | `voice` (Voice & SIP) |
-| Tags | sipp, testing, sip, load-test |
-| Series | `voip-test-tools`, part 1 |
-| Project | none |
-| Labs tools | `sipp-scenarios` |
-| State | outline |
+Tags: sipp, testing, sip, load-test
 
 ## Reader and outcome
 
 Someone who needs repeatable SIP tests: after reading, they write a scenario, run it at a set rate against a PBX and read the pass/fail result and the statistics.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: What did you test with SIPp that a softphone could not (rate, retransmission, malformed messages)?
 - Question: What happened when you took a PBX to its limit, and which metric showed it first?
@@ -34,7 +22,7 @@ The article is his only if he answers these from his own experience. Nothing her
 1. Media: `-rtp_echo` and playing a pcap file in a scenario action.
 1. Reading the output: call rate, response times, retransmissions, failed calls and why.
 1. Scenarios worth having: registration, basic call, call with DTMF, OPTIONS check, 486 busy, call under load.
-1. Compare with `simple-phone` (one real call with audio checks) and `sipx` (programmatic).: 
+1. Compare with `simple-phone` (one real call with audio checks) and `sipx` (programmatic).
 
 ## Material to collect
 
@@ -46,11 +34,8 @@ The article is his only if he answers these from his own experience. Nothing her
 
 - SIPp documentation: https://sipp.readthedocs.io/
 - RFC 3261 §17 for the timers SIPp reproduces
-RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 
 ## Ladder sketch
-
-A sketch of the flow to reproduce with a real capture, in the blog's `ladder` syntax (see the README). Replace it with what the lab shows.
 
 ```ladder
 UA SIPp | PBX
@@ -65,5 +50,4 @@ SIPp <- PBX: 200 OK
 
 ## Risks: what not to publish
 
-- Real IPs, hostnames, extensions or numbers from any production or employer system. Use only the lab, with documentation addresses.
 - Load tests against any system you do not own: say it plainly.

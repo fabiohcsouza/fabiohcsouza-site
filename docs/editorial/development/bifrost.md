@@ -2,26 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Bifrost (scope to be defined) |
-| Working title (PT) | Bifrost (escopo a definir) |
-| Slug | `bifrost` |
-| Category | `ai` (Artificial Intelligence) |
-| Tags | bifrost |
-| Series | `ai-agents`, part 4 |
-| Project | none |
-| Labs tools | none |
-| State | outline |
-| Blocked by | needs Fabio: scope |
+Tags: bifrost
 
 ## Reader and outcome
 
 To be defined once Fabio says what Bifrost is in this context.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: What is Bifrost here: an LLM gateway, a project of yours, a tool you use, something else?
 - Question: Who is the reader and what should they do after reading?

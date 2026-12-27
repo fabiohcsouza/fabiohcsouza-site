@@ -7,14 +7,16 @@ of this site.
 
 ## Layers
 
-| Folder in `app/` | Holds | May import |
-| --- | --- | --- |
-| `interfaces/` | what starts: the sites, the admin, the worker; and the operations on a person's data across the features | everything below |
-| `wiring/` | the lists that name each feature: the routers of each site, the tasks, the admin's views | `modules/` |
-| `modules/<feature>/` | one feature, whole: its routes, tables, queries, tasks and admin view | `modules/common/`, `content/`, `infrastructure/` |
-| `modules/common/` | what the features share: dependencies, the page registry, form rules, rendering | `content/`, `infrastructure/` |
-| `content/` | reads the Markdown of the repository's `content/` | `infrastructure/` |
-| `infrastructure/` | settings, database, mail queue, SMTP, security, languages | nothing else in `app/` |
+| Folder in `app/` | May import |
+| --- | --- |
+| `interfaces/` | everything below |
+| `wiring/` | `modules/` |
+| `modules/<feature>/` | `modules/common/`, `content/`, `infrastructure/` |
+| `modules/common/` | `content/`, `infrastructure/` |
+| `content/` | `infrastructure/` |
+| `infrastructure/` | nothing else in `app/` |
+
+What each folder holds is in [Code](#code).
 
 A feature never imports another one, and `infrastructure/` knows no feature. `tests/test_layers.py` fails when an import
 breaks the table. `app/__main__.py` (the command line) sits on top of the layers, and `migrations/env.py` reads the tables
@@ -37,7 +39,7 @@ visitor → Cloudflare → Tunnel → the site's container → Guard (infrastruc
 
 | Site | Features (`app/modules/`) |
 | --- | --- |
-| portfolio | `portfolio` (pages, redirects, the old `/labs` addresses), `contact` (`/api/contact`), `seo` (sitemap, robots, share images, /media) |
+| portfolio | `portfolio` (pages, redirects), `contact` (`/api/contact`), `seo` (sitemap, robots, share images, /media) |
 | blog | `blog` (pages, `/api/posts/<slug>/like`), `newsletter` (`/api/subscribe`, confirm, unsubscribe), `seo` (+ rss.xml, atom.xml) |
 
 - One image, one container per site (`SITE=portfolio` or `blog`); in development one process serves both. The
@@ -60,7 +62,7 @@ app/
     worker.py        worker_broker(): sends the queued e-mails, and queues again the ones that failed
     privacy.py       export, delete and purge personal data, across the features
   wiring/            sites.py (routers), tasks.py, admin.py (views)
-  modules/
+  modules/           one folder per feature, whole
     common/          deps (settings, database, content, render_page, Submit: the gate every form post goes through),
                      pages (the page registry: route + sitemap + menu), forms (the rules of every field), web (Page, render),
                      schema (JSON-LD), errors (JSON under /api, the error page elsewhere), admin (read and delete only)
@@ -79,8 +81,16 @@ app/
 
 Routes are plain `def` functions at module level that take what they need from FastAPI dependencies.
 
-Outside `app/`: `content/` (the sources), `tests/` (pytest; `tests/js/` holds the tools' logic tests, run by
-`tests/test_labs.py` through `node --test`) and `docs/`.
+Outside `app/`:
+
+```text
+content/             pages, projects and posts, one folder each, images in its assets/; site.yml
+tests/               pytest, with sample posts in tests/sample/; tests/js/ has the tools' logic tests,
+                     run by tests/test_labs.py through `node --test`
+docker/              Dockerfile, compose.yml (production), compose.dev.yml
+docs/                the documentation; docs/editorial/ is the backlog of posts to write
+.env.example         every setting, with the development values
+```
 
 ## Pages
 
@@ -91,25 +101,17 @@ router.add("/projects/{slug}", "portfolio/project.html", nav="/projects", contex
 ```
 
 That gives the GET route, the sitemap entry with its hreflang links (and the image of a project's cover or a post), the
-menu link (with `menu=`) and the test that opens every page in both languages. `tests/test_seo.py` audits all of them: one h1, no skipped heading level, alt text, canonical, unique title and description, share
-image, valid JSON-LD and internal links that resolve.
+menu link (with `menu=`) and the test that opens every page in both languages. `tests/test_seo.py` audits all of them:
+one h1, no skipped heading level, alt text, canonical, unique title and description, share image, valid JSON-LD and
+internal links that resolve.
+
+A new page is one such line in `app/modules/portfolio/routes.py` or `app/modules/blog/routes.py`, such as
+`router.add("/uses", "portfolio/uses.html", menu=N_("Uses"))`, and its template, extending `layout/base.html`.
 
 ## Browser tools
 
-A tool (the series `sip-tools` on the blog) is a post that names it with `tool: <slug>`; the post shows the tool under its
-header and its documentation as the body. Four files carry the slug:
-
-| File | What |
-| --- | --- |
-| `content/posts/sip-tools/<slug>/<slug>.md`, `.pt.md` | the post: `tool: <slug>`, `part:`, and the documentation |
-| `app/templates/labs/tools/<slug>.html` | its form and result markup, included by `blog/post.html` |
-| `app/static/assets/js/labs/<slug>.js` | its logic and its binding to the form; loaded on that post only (`page_js`) |
-| `tests/js/<slug>.test.js` | its logic tests (the script exports its pure functions for them) |
-
-`css/labs/kit.css` is the shared kit; a tool adds `css/labs/<slug>.css` only when the kit is not enough. A post naming
-a tool without its form or script stops the app at start. The tool runs in the browser; the server only serves the
-page and the files. The portfolio's old `/labs` and `/labs/<slug>` redirect to the blog's series post and tool post
-while that post is published, and answer 404 before.
+A tool is a blog post with `tool: <slug>`: the post shows the tool under its header and runs it in the browser, and the
+server only serves the files. The files and how to add one: [content](content.md#browser-tools).
 
 ## Images
 
@@ -118,10 +120,11 @@ a WebP copy and the 640 and 1280 px widths next to each PNG or JPEG (`app/conten
 then use the WebP with a `srcset`. The copies are not in git: the Docker `prod` stage runs the command while building.
 A project's cover and gallery are `Picture`s (`src`, size, `srcset`, alt per language).
 
-Share images are drawn on request with Pillow (`app/modules/seo/og.py`): `/og.png` for the site and `/og/<kind>/<slug>.png`
-(1200×630; `kind` is `projects` or `posts`) in the language of the request, with the project's cover when it
-has one. Each distinct card is cached in memory; the route answers with an ETag. A post's own `image:` takes
-precedence in `og:image`.
+Share images are drawn on request with Pillow (`app/modules/seo/og.py`), 1200×630, in the dark theme from the site's own
+fonts: `/og.png` for the site (name and role; the blog: its name and tagline) and `/og/<kind>/<slug>.png` for each
+project and post (`kind` is `projects` or `posts`: label, title, summary, domain, and a project's cover on the right), in
+the language of the request. Each distinct card is cached in memory; the route answers with an ETag. A post's own
+`image:` takes precedence in `og:image`.
 
 ## Templates and translation
 

@@ -13,10 +13,9 @@ content/
 ```
 
 The folder name is the slug: the address of the page (`/projects/sipx`, `/posts/link-or-button`).
-Use `a-z`, `0-9` and `-`. A broken front matter stops the app at start, and the error names the file.
+Use `a-z`, `0-9` and `-`. A broken front matter stops the app at start.
 
-Writing rules: short sentences, first person, each one adds a fact; Portuguese is written, not translated word for
-word (see [design](design.md#copy)).
+Writing rules: [design](design.md#copy).
 
 ## Images
 
@@ -31,8 +30,9 @@ WebP copy and 640 and 1280 px widths next to each PNG or JPEG. Pages offer a sma
 is lighter than the full-size image. A post can have an `assets/thumbnail.png` in a 16:10 aspect ratio for lists,
 where it takes the place of the cropped cover. Post covers and thumbnails named `cover.png` and `thumbnail.png`
 use lossless WebP to keep text and code sharp. Keep the
-PNG or JPEG in git; the copies are ignored and the production image builds them. The images of a draft post stay
-private in production.
+PNG or JPEG in git; the copies are ignored and the production image builds them. Pages use the originals when there is
+no copy, so in development the command only shows what production serves. The images of a draft post stay private in
+production.
 
 An image alone in a paragraph with a title becomes a figure with a caption:
 
@@ -64,7 +64,7 @@ gallery:                     # optional: screenshots on its page, zoomable
   - image: assets/ladder.png
     alt: What this one shows.
 repo: https://github.com/fabiohcsouza/sonare
-site:                        # optional links: site, demo, docs, pypi, post (a blog post slug)
+site: https://fabiohcsouza.github.io/sonare/   # optional links: site, demo, docs, pypi, post (a blog post slug)
 labs: [sip-message-parser]   # optional: the browser tools it relates to; their posts are listed while published
 aliases: [old-slug]          # optional: /projects/old-slug redirects here
 status: draft                # optional: a draft shows only in development
@@ -75,7 +75,7 @@ The full description, shown on /projects/sonare. Markdown, with images.
 
 - `category` picks the section of `/projects` and the filter; `kind: work` is marked with the word "Work" in the meta
   line. Lists order by `priority`, then `updated`.
-- With a `cover`, the home and the catalog show a card (16:10 crop of the image); without one, a row. Use a
+- With a `cover`, the home and the catalog show a card (the image fitted whole in a 16:10 box); without one, a row. Use a
   screenshot at least 1280 px wide, with fictitious data and nothing that identifies a client or an employer. The
   cover and the gallery images open in the lightbox, where the `alt` text is the caption; each gallery image needs one.
 - The links show in this order: site, demo, docs, repo, PyPI, post. `labs` lists the posts of the tools it relates
@@ -109,9 +109,8 @@ post that shows the tool under its header, with the documentation as the body; t
    ```
 
    Then `my-tool.pt.md` with `title`, `summary` and the Portuguese text.
-2. `app/templates/labs/tools/my-tool.html`: the form and the result markup, using the kit classes (`lab-form`,
-   `lab-field`, `lab-out`, `lab-kv`, `lab-table`, `lab-error`, see [design](design.md#labs-kit)). Labels in `_("…")`.
-   Fields the script fills carry `data-f="name"`.
+2. `app/templates/labs/tools/my-tool.html`: the form and the result markup, using the [kit classes](design.md#labs-kit).
+   Labels in `_("…")`. Fields the script fills carry `data-f="name"`.
 3. `app/static/assets/js/labs/my-tool.js`: a pure function that turns the input into the result, exported for
    Node, and the binding that runs in the browser:
 
@@ -135,10 +134,10 @@ post that shows the tool under its header, with the documentation as the body; t
 5. Only if the kit is not enough: `app/static/assets/css/labs/my-tool.css`, using the tokens.
 6. `uv run task i18n`, translate the new strings, `uv run task check` (it runs the JavaScript tests with Node).
 
-The post loads `labs/kit` and the tool's own CSS and script; other pages don't. A post naming a tool without its form
-or script stops the app at start, and a test fails while a form has no post that shows it in both languages. Projects
-and posts point at a tool with `labs: [my-tool]`: the link goes to its post, and only once that post is published.
-The portfolio's old `/labs/my-tool` redirects to the post on the same condition.
+The post loads `labs/kit` and the tool's own CSS and script; other pages don't. A tool needs JavaScript; without it the
+post shows the documentation and a note. A post naming a tool without its form or script stops the app at start, and a
+test fails while a form has no post that shows it in both languages. Projects and posts point at a tool with
+`labs: [my-tool]`: the link goes to its post, and only once that post is published.
 
 ## Posts
 
@@ -217,7 +216,4 @@ links to the portfolio and `(blog:/posts)` to the blog, right in both languages.
 
 ## Interface text
 
-Menus, buttons and messages are written in English in the templates (`{{ _("Posts") }}`) and translated in
-`app/locales/pt_BR/LC_MESSAGES/messages.po`. After changing one, run `python -m app i18n`, fill in the empty
-`msgstr` lines and restart the server. A test fails while a string has no translation. A string cannot contain a
-literal `%`.
+Menus, buttons and messages are not content: see [translations](development.md#translations).

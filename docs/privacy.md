@@ -22,6 +22,8 @@ Updated on 2026-12-21.
 | Browser tools (blog posts) | what is typed or pasted into a tool | none: processed in the browser, never sent | the visitor's browser only | the visit |
 | Preferences | `theme` cookie; liked posts (localStorage); logo typed (sessionStorage) | needed for what the visitor chose | the visitor's browser only | 1 year / until cleared / the visit |
 
+No ads, no tracking across sites. Web Analytics runs only when its token is set.
+
 Processors: Contabo (hosting) and Cloudflare (delivery, Turnstile, analytics). Both are outside Brazil, so this is an
 international transfer (LGPD art. 33); check that each one's data processing terms cover it.
 
@@ -29,7 +31,7 @@ international transfer (LGPD art. 33); check that each one's data processing ter
 
 | When | What |
 | --- | --- |
-| daily, automatic | `purge`: contact messages after 2 years, unconfirmed addresses after 7 days, expired rate-limit counters |
+| at start and daily, automatic (`python -m app purge` applies it now) | `purge`: contact messages after 2 years, unconfirmed addresses after 7 days, expired rate-limit counters |
 | monthly, by hand | delete the contact e-mails older than 2 years from the mailbox the messages go to (`OWNER_EMAIL`) |
 | backups | keep the database copies for 30 days at most, so a deleted person doesn't live on in an old copy |
 | a person asks for their data | `portfolio export <email>` and `blog export <email>` ([deploy](deploy.md#daily-use)), and search the mailbox; answer within 15 days |
@@ -41,8 +43,8 @@ international transfer (LGPD art. 33); check that each one's data processing ter
 An incident is anyone else reading or changing the data: the server, the databases, a backup, the mailbox, or a leaked
 `SECRET_KEY` or SMTP password.
 
-1. Stop it: take the sites down (`MAINTENANCE=true`, or `docker compose stop`), change the passwords involved, and
-   rotate `SECRET_KEY` (the links in e-mails already sent stop working; subscribers stay).
+1. Stop it: take the sites down (`MAINTENANCE=true`, or `docker compose stop` in the stack's folder), change the passwords
+   involved, and rotate `SECRET_KEY` (the links in e-mails already sent stop working; subscribers stay).
 2. Write down what happened, when it was noticed, which data and how many people. Keep this record for 5 years, even
    when nothing is reported.
 3. If it can cause relevant risk or harm to people, tell the ANPD (through its website) and the people affected

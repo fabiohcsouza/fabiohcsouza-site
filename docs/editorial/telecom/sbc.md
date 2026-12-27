@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | SBC: what a session border controller does |
-| Working title (PT) | SBC: o que um session border controller faz |
-| Slug | `sbc` |
-| Category | `voice` (Voice & SIP) |
-| Tags | sbc, b2bua, kamailio, security |
-| Series | `carrier-interconnect`, part 2 |
-| Project | none |
-| Labs tools | `sip-message-parser`, `sdp-inspector` |
-| State | outline |
+Tags: sbc, b2bua, kamailio, security
 
 ## Reader and outcome
 
 Someone placing an SBC between a PBX and carriers: after reading, they know which problems an SBC solves, what it changes in the messages, and what to check in a capture across it.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Which SBC problems have you debugged (header manipulation, media anchoring, transcoding)? Without naming a vendor or employer.
 - Question: Open source (Kamailio + RTPengine, OpenSIPS, FreeSWITCH) or a commercial one in your lab?
@@ -46,11 +34,8 @@ The article is his only if he answers these from his own experience. Nothing her
 - RFC 5853 (SBC requirements in SIP deployments), RFC 3261 §6 (definitions)
 - Kamailio docs: https://www.kamailio.org/docs/
 - RTPengine: https://github.com/sipwise/rtpengine
-RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 
 ## Ladder sketch
-
-A sketch of the flow to reproduce with a real capture, in the blog's `ladder` syntax (see the README). Replace it with what the lab shows.
 
 ```ladder
 UA PBX | SBC | Carrier
@@ -64,4 +49,3 @@ PBX <- SBC: 200 OK
 ## Risks: what not to publish
 
 - Any vendor or employer SBC configuration, names, licensing or topologies.
-- Real IPs, hostnames, extensions or numbers from any production or employer system. Use only the lab, with documentation addresses.

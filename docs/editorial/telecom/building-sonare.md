@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Building Sonare, a softphone with call diagnostics |
-| Working title (PT) | Construindo o Sonare, um softphone com diagnóstico de chamadas |
-| Slug | `building-sonare` |
-| Category | `voice` (Voice & SIP) |
-| Tags | sonare, softphone, python, diagnostics |
-| Series | `building-sonare`, part 4 |
-| Project | `sonare` |
-| Labs tools | `sip-flow`, `sdp-inspector`, `voip-quality` |
-| State | outline |
+Tags: sonare, softphone, python, diagnostics
 
 ## Reader and outcome
 
 Someone who builds or tests telephony: after reading, they see how the softphone is split (engine, state, UI), why diagnostics are first-class, and what is verified and what is not.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: What problem made you start Sonare (what could not you see in other softphones)?
 - Question: Which design decision would you undo?
@@ -33,7 +21,7 @@ The article is his only if he answers these from his own experience. Nothing her
 1. The diagnostics view: ladder from the stored messages, PDD, RTP report (MOS, jitter, loss), exports with secrets masked.
 1. Test scripts: step types, triggers, webhooks signed with HMAC.
 1. Decisions recorded as ADRs: anchor account, no registration side effects, GPL licence.
-1. What is verified and what is not (use the project's own feature matrix as the source).: 
+1. What is verified and what is not (use the project's own feature matrix as the source).
 
 ## Material to collect
 
@@ -42,7 +30,7 @@ The article is his only if he answers these from his own experience. Nothing her
 
 ## References to check
 
-- Sonare: https://github.com/fabiohcsouza/sonare
+- Sonare: https://github.com/fabiohcsouza/sonare, website https://fabiohcsouza.github.io/sonare/
 - simple-phone: https://pypi.org/project/simple-phone/
 - pyardor: https://pypi.org/project/pyardor/
 

@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Inbound and outbound routes in Issabel |
-| Working title (PT) | Rotas de entrada e saída no Issabel |
-| Slug | `issabel-routes` |
-| Category | `voice` (Voice & SIP) |
-| Tags | issabel, asterisk, dialplan, routing |
-| Series | `issabel-lab`, part 3 |
-| Project | none |
-| Labs tools | `sip-response-codes` |
-| State | outline |
+Tags: issabel, asterisk, dialplan, routing
 
 ## Reader and outcome
 
 Someone who can already register extensions: after reading, they route a DID to a destination, build outbound patterns with a trunk order and trace one call through the dialplan.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: What route mistake produced a call that went to the wrong trunk, or nowhere?
 - Question: How do you normalise numbers (national, international, `+`)? Which rules do you keep in the outbound pattern and which in the trunk?
@@ -46,9 +34,7 @@ The article is his only if he answers these from his own experience. Nothing her
 
 - Asterisk dialplan pattern matching: https://docs.asterisk.org/
 - RFC 3966 (tel URI); ITU-T E.164 (number format)
-RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 
 ## Risks: what not to publish
 
-- Real IPs, hostnames, extensions or numbers from any production or employer system. Use only the lab, with documentation addresses.
 - Real DIDs, area-code plans or carrier route tables.

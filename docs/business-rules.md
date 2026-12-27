@@ -25,36 +25,25 @@
 - A heart under each post and the total. Only the total is stored (`post_like`), nothing about who liked it.
 - The browser remembers it liked the post (localStorage) and shows the heart filled and red; a second tap takes the
   like back (DELETE). Without JavaScript the button is a plain form POST that comes back to the post.
-- 20 likes per 10 minutes per IP; the CSRF check applies as for the forms. The server can't tell who liked, so anyone
+- The CSRF check applies as for the forms, and there is a [limit](#limits). The server can't tell who liked, so anyone
   can also take likes back within that limit: the total is an indication, not a count to trust.
 
 ## Browser tools (blog)
 
-- A tool is shown by a blog post (`tool:`); the posts are parts of the series `labs`. The portfolio's old `/labs` and
-  `/labs/<slug>` redirect to the series post and the tool's post while that post is published, and answer 404 before.
-- Every tool runs in the visitor's browser. What is typed or pasted (SIP traces, SDP, addresses) is never sent to the
-  server, stored or logged: the scripts make no request and use no cookie or storage.
-- A tool needs JavaScript; without it the post shows the documentation and a note.
+- A tool is shown by a blog post (`tool:`), a part of the series `sip-tools`, and runs in the visitor's browser: what is
+  typed or pasted (SIP traces, SDP, addresses) is never sent, stored or logged. More in
+  [content](content.md#browser-tools).
+- With `BLOG=true`, the portfolio's old `/labs` and `/labs/<slug>` redirect to the series post and the tool's post while
+  that post is published; otherwise they answer 404.
 
 ## Data retention
 
-Applied at start and once a day (`python -m app purge` applies it now).
-
-| Data | Kept |
-| --- | --- |
-| contact messages | 2 years |
-| newsletter addresses never confirmed | 7 days |
-| newsletter addresses confirmed | until unsubscribed |
-| rate-limit counters (by IP) | until their window ends (SQLite: removed by the daily purge; memory: within two minutes) |
-
-No ads, no tracking across sites. Cloudflare Web Analytics counts visits without cookies when its token is set. One
-cookie, `theme`, keeps the light or dark choice; the browser keeps the liked posts (localStorage) and whether the logo
-already typed itself (sessionStorage). The privacy page (`content/pages/privacy/`) says this to visitors: change both
-together. The register, the routines (mailbox, backups, requests) and the incident plan: [privacy](privacy.md).
+How long each kind of data is kept, and what the browser stores: [privacy](privacy.md#register). The privacy page
+(`content/pages/privacy/`) says it to visitors: change both together.
 
 ## Limits
 
-- Any request: 240 a minute per IP.
+- Any request except `/assets`: 240 a minute per IP.
 - Each form: 5 per 10 minutes per IP, plus a honeypot and, when configured, Cloudflare Turnstile. If Turnstile can't
   be reached, the form is refused and the visitor is asked to try again.
 - Likes: 20 per 10 minutes per IP.

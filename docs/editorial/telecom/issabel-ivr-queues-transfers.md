@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | IVR, queues and transfers in Issabel |
-| Working title (PT) | URA, filas e transferências no Issabel |
-| Slug | `issabel-ivr-queues-transfers` |
-| Category | `voice` (Voice & SIP) |
-| Tags | issabel, asterisk, ivr, queues, transfer |
-| Series | `issabel-lab`, part 4 |
-| Project | none |
-| Labs tools | `sip-flow`, `sdp-inspector` |
-| State | outline |
+Tags: issabel, asterisk, ivr, queues, transfer
 
 ## Reader and outcome
 
 Someone with routes working: after reading, they build an IVR with timeouts, an agent queue with a strategy, and know what blind and attended transfers send on the wire.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Which IVR design mistakes do users hit (timeout, invalid-digit loops, DTMF not detected)?
 - Question: Which queue strategy do you pick for which case, and what did you see go wrong?
@@ -47,11 +35,8 @@ The article is his only if he answers these from his own experience. Nothing her
 
 - RFC 3515 (REFER), RFC 3891 (Replaces), RFC 3420 (message/sipfrag), RFC 5359 (service examples with transfer flows)
 - Asterisk documentation (Queue application and queues.conf): https://docs.asterisk.org/
-RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 
 ## Ladder sketch
-
-A sketch of the flow to reproduce with a real capture, in the blog's `ladder` syntax (see the README). Replace it with what the lab shows.
 
 ```ladder
 UA Alice | PBX | UA Bob | UA Carol
@@ -65,5 +50,4 @@ Alice -> PBX: BYE
 
 ## Risks: what not to publish
 
-- Real IPs, hostnames, extensions or numbers from any production or employer system. Use only the lab, with documentation addresses.
 - Prompts or menus copied from a real company IVR.

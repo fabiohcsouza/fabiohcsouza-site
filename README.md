@@ -21,13 +21,11 @@ My portfolio and blog posts.
 </p>
 <p>
   <img src="docs/screenshots/blog-home-dark.png" alt="The blog home, with the newsletter and categories" width="49%">
-  <img src="docs/screenshots/blog-post-light.png" alt="A post with a code block and a SIP ladder diagram" width="49%">
+  <img src="docs/screenshots/blog-post-light.png" alt="The SIP call flow tool in a post" width="49%">
 </p>
 <p>
   <img src="docs/screenshots/home-mobile.png" alt="The home on a phone" width="24%">
 </p>
-
-The blog screenshots use the sample posts from `tests/sample/`.
 
 ## What is on the sites
 
@@ -41,13 +39,12 @@ The blog screenshots use the sample posts from `tests/sample/`.
 | --- | --- |
 | `/`, `/posts` | the latest posts; every post, filterable by month |
 | `/category/<key>`, `/tags`, `/timeline` | by category, by tag, and the archive by year |
-| `/posts/<slug>` | a post: table of contents, code with a copy button, SIP ladder diagrams, related posts, likes; the series `sip-tools` has seventeen interactive tools and twelve guides for diagnosing SIP, VoIP and network problems |
+| `/posts/<slug>` | a post: table of contents, code with a copy button, SIP ladder diagrams, related posts, likes; the series `sip-tools` has interactive tools and guides for diagnosing SIP, VoIP and network problems |
 | `/subscribe`, `/rss.xml`, `/atom.xml` | newsletter and feeds |
 
 Both sites also serve `/sitemap.xml` (with hreflang and images), `/robots.txt` and generated share images
 (`/og.png`, `/og/<kind>/<slug>.png`). Portuguese is under `/pt/`. The Portuguese names `/projetos`, `/sobre`,
-`/servicos` and `/contato`, and the old slug of a project (`/projects/ba-manager`), redirect to the current page; the portfolio's old `/labs`
-addresses redirect to the tools' posts once they are published.
+`/servicos` and `/contato`, and the old slug of a project (`/projects/ba-manager`), redirect to the current page.
 
 Python 3.14 and FastAPI render every page on the server with Jinja2. Pages, projects and posts are
 Markdown folders in `content/`. SQLite keeps the contact messages and the newsletter, and e-mail goes out over SMTP.
@@ -89,7 +86,7 @@ is under `/pt/`. To change a setting, put that line in a `.env` (`.env.example` 
 | Task | What it does |
 | --- | --- |
 | `dev` | run both sites with reload |
-| `check` | everything CI checks: `lint`, `types`, `sec`, `templates`, `test` (the tools' logic tests need Node.js) |
+| `check` | what CI runs except `audit`: `lint`, `types`, `sec`, `templates`, `test` (the tools' logic tests need Node.js) |
 | `lint`, `types`, `sec`, `templates`, `test` | Ruff, ty, Bandit, djLint and pytest, one at a time |
 | `audit` | known vulnerabilities in the installed packages |
 | `i18n` | collect the interface strings into the Portuguese catalog |
@@ -99,30 +96,14 @@ is under `/pt/`. To change a setting, put that line in a `.env` (`.env.example` 
 
 ## Layout
 
-The code follows the layers of [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate), with one folder
-per feature ([architecture](docs/architecture.md#layers)).
-
-```
-app/interfaces/      what starts: the sites (main.py), the admin, the mail worker
-app/wiring/          the lists that name each feature: routers per site, tasks, admin views
-app/modules/         one folder per feature: contact, newsletter, blog, portfolio, seo; common/ is what they share
-app/infrastructure/  settings, database, mail queue, SMTP, security (middleware, rate limits, Turnstile), i18n
-app/content/         reads content/: pages, projects, posts, Markdown (with the ladder diagrams)
-app/migrations/      changes to the tables
-app/templates/       Jinja templates (labs/tools/ has the tools' forms); app/locales/ the Portuguese catalog
-content/             pages, projects and posts, one folder each, images in its assets/; site.yml
-app/static/          CSS, JavaScript (js/labs/ has the tools' scripts), fonts, icons
-docker/              Dockerfile, compose.yml (production), compose.dev.yml
-.env.example         every setting, with the development values
-tests/               pytest, with sample posts in tests/sample/; tests/js/ has the tools' logic tests (Node)
-docs/                the documentation; docs/editorial/ is the backlog of posts to write
-```
+One folder per feature, in the layers of [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate);
+[architecture](docs/architecture.md#layers) says where everything is.
 
 ## Documentation
 
 - [Content](docs/content.md): writing pages, projects and posts (browser tools included), with images
 - [Deploy](docs/deploy.md): production, one site or both, updates, backups
-- [Development](docs/development.md): tests (Node for the tools), translations, images, debugging
+- [Development](docs/development.md): tests (Node for the tools), translations, database, debugging
 - [Architecture](docs/architecture.md): how a request is served and where the code is
 - [Rules](docs/business-rules.md): contact, newsletter, data retention, limits
 - [Privacy](docs/privacy.md): the LGPD register, data requests, incidents

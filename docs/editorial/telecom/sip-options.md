@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Understanding SIP OPTIONS |
-| Working title (PT) | Entendendo o SIP OPTIONS |
-| Slug | `sip-options` |
-| Category | `voice` (Voice & SIP) |
-| Tags | sip, options, monitoring, asterisk, nat |
-| Series | `sip-from-the-wire`, part 3 |
-| Project | `simple-phone` |
-| Labs tools | `sip-message-parser`, `sip-response-codes`, `sip-flow` |
-| State | outline |
+Tags: sip, options, monitoring, asterisk, nat
 
 ## Reader and outcome
 
 Someone who monitors trunks or phones: after reading, they know what an OPTIONS answer proves, how to read 200, 404 and 405, and how to configure `qualify` without breaking NAT.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: How do you monitor a trunk today, and what has a green OPTIONS check missed (audio down, one-way)?
 - Question: Which carrier or PBX behaviours with OPTIONS surprised you (answers 404 to anything, ignores it, rate-limits)?
@@ -47,11 +35,8 @@ The article is his only if he answers these from his own experience. Nothing her
 - RFC 3261 §11, §8.1.1.4, §16.3 (check the OPTIONS rule for Max-Forwards 0), §21
 - RFC 5626 §3.5.1 (keepalive, check number)
 - Asterisk docs: https://docs.asterisk.org/
-RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 
 ## Ladder sketch
-
-A sketch of the flow to reproduce with a real capture, in the blog's `ladder` syntax (see the README). Replace it with what the lab shows.
 
 ```ladder
 UA Monitor | PBX
@@ -64,5 +49,4 @@ note: no answer after Timer F: unreachable
 
 ## Risks: what not to publish
 
-- Real IPs, hostnames, extensions or numbers from any production or employer system. Use only the lab, with documentation addresses.
 - Names of real carriers and the exact way their edge answers.

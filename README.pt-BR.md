@@ -9,22 +9,22 @@ Meu portfólio e posts do blog.
 | Portfólio | [fabiohcsouza.dev](https://fabiohcsouza.dev) |
 | Blog: textos sobre VoIP, redes, automação, desenvolvimento e IA | [blog.fabiohcsouza.dev](https://blog.fabiohcsouza.dev) |
 
-![A home do portfólio](docs/screenshots/home-light.png)
+![A home do portfólio](docs/assets/images/home-light.png)
 
 <p>
-  <img src="docs/screenshots/home-dark.png" alt="A home no tema escuro" width="49%">
-  <img src="docs/screenshots/projects.png" alt="O catálogo de projetos, filtrado por categoria" width="49%">
+  <img src="docs/assets/images/home-dark.png" alt="A home no tema escuro" width="49%">
+  <img src="docs/assets/images/projects.png" alt="O catálogo de projetos, filtrado por categoria" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/project-light.png" alt="A página de um projeto, com a capa" width="49%">
-  <img src="docs/screenshots/lab.png" alt="Uma ferramenta do navegador com o resultado" width="49%">
+  <img src="docs/assets/images/project-light.png" alt="A página de um projeto, com a capa" width="49%">
+  <img src="docs/assets/images/lab.png" alt="Uma ferramenta do navegador com o resultado" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/blog-home-dark.png" alt="A home do blog, com a newsletter e as categorias" width="49%">
-  <img src="docs/screenshots/blog-post-light.png" alt="A ferramenta de fluxo de chamada SIP em um post" width="49%">
+  <img src="docs/assets/images/blog-home-dark.png" alt="A home do blog, com a newsletter e as categorias" width="49%">
+  <img src="docs/assets/images/blog-post-light.png" alt="A ferramenta de fluxo de chamada SIP em um post" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/home-mobile.png" alt="A home no celular" width="24%">
+  <img src="docs/assets/images/home-mobile.png" alt="A home no celular" width="24%">
 </p>
 
 ## O que tem nos sites

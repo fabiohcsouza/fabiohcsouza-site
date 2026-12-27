@@ -9,22 +9,22 @@ My portfolio and blog posts.
 | Portfolio | [fabiohcsouza.dev](https://fabiohcsouza.dev) |
 | Blog: writing on VoIP, networks, automation, development and AI | [blog.fabiohcsouza.dev](https://blog.fabiohcsouza.dev) |
 
-![The portfolio home](docs/screenshots/home-light.png)
+![The portfolio home](docs/assets/images/home-light.png)
 
 <p>
-  <img src="docs/screenshots/home-dark.png" alt="The home in the dark theme" width="49%">
-  <img src="docs/screenshots/projects.png" alt="The projects catalog, filtered by category" width="49%">
+  <img src="docs/assets/images/home-dark.png" alt="The home in the dark theme" width="49%">
+  <img src="docs/assets/images/projects.png" alt="The projects catalog, filtered by category" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/project-light.png" alt="A project's page, with its cover" width="49%">
-  <img src="docs/screenshots/lab.png" alt="A browser tool with its result" width="49%">
+  <img src="docs/assets/images/project-light.png" alt="A project's page, with its cover" width="49%">
+  <img src="docs/assets/images/lab.png" alt="A browser tool with its result" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/blog-home-dark.png" alt="The blog home, with the newsletter and categories" width="49%">
-  <img src="docs/screenshots/blog-post-light.png" alt="The SIP call flow tool in a post" width="49%">
+  <img src="docs/assets/images/blog-home-dark.png" alt="The blog home, with the newsletter and categories" width="49%">
+  <img src="docs/assets/images/blog-post-light.png" alt="The SIP call flow tool in a post" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/home-mobile.png" alt="The home on a phone" width="24%">
+  <img src="docs/assets/images/home-mobile.png" alt="The home on a phone" width="24%">
 </p>
 
 ## What is on the sites

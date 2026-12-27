@@ -69,6 +69,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
   release v0.0.6 and the MIT license, with the screenshots of the guides.
 - About: the page links the code of this site on GitHub.
 - Docs: a diagram of the containers in the architecture guide and a data flow diagram in the privacy register.
+- Docs: the README screenshots moved from `docs/screenshots/` to `docs/assets/images/`.
 
 ### Removed
 

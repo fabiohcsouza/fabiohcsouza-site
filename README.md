@@ -104,7 +104,7 @@ One folder per feature, in the layers of [FastAPI-boilerplate](https://github.co
 - [Content](docs/content.md): writing pages, projects and posts (browser tools included), with images
 - [Deploy](docs/deploy.md): production, one site or both, updates, backups
 - [Development](docs/development.md): tests (Node for the tools), translations, database, debugging
-- [Architecture](docs/architecture.md): how a request is served and where the code is
+- [Architecture](docs/architecture.md): the containers of production, how a request is served and where the code is
 - [Rules](docs/business-rules.md): contact, newsletter, data retention, limits
 - [Privacy](docs/privacy.md): the LGPD register, data requests, incidents
 - [Security](docs/security.md) · [Design](docs/design.md)

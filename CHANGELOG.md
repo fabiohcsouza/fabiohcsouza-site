@@ -67,6 +67,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 - sipx: the project page and its picture describe version 5.
 - dotfiles: the project page describes the docs, the Infra and Cloudflare guides among them, the latest
   release v0.0.6 and the MIT license, with the screenshots of the guides.
+- About: the page links the code of this site on GitHub.
+- Docs: a diagram of the containers in the architecture guide and a data flow diagram in the privacy register.
 
 ### Removed
 

@@ -24,6 +24,8 @@ architecture to deploy and monitoring.
 I build Python libraries for SIP, a softphone and command-line tools. I also build web and desktop applications
 and, more recently, LLM agents with RAG and MCP servers connected to these systems. See more in [Projects](/projects).
 
+The code of this site is on [GitHub](https://github.com/fabiohcsouza/fabiohcsouza-site).
+
 ## Tools I use
 
 - Voice: SIP, SDP, RTP, DTMF, SS7, SBCs, Aligera, Asterisk, Issabel, PJSIP

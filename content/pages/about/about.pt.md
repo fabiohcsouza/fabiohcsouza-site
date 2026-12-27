@@ -24,6 +24,8 @@ ao deploy e ao monitoramento.
 Construo bibliotecas em Python para SIP, um softphone e ferramentas de linha de comando. Também faço aplicações web
 e desktop e, mais recentemente, agentes de LLM com RAG e servidores MCP ligados a esses sistemas. Veja mais em [Projetos](/projects).
 
+O código deste site está no [GitHub](https://github.com/fabiohcsouza/fabiohcsouza-site).
+
 ## Ferramentas que eu uso
 
 - Voz: SIP, SDP, RTP, DTMF, SS7, SBCs, Aligera, Asterisk, Issabel, PJSIP

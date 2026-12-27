@@ -14,7 +14,7 @@ anything: it needs one folder with this repository's `docker/compose.yml` and a 
 | `admin` | messages and subscribers | `127.0.0.1:8004` |
 
 Each site has its own SQLite database in a Docker volume. The Cloudflare Tunnel on the VPS is the way in to the sites;
-the [admin](#admin) goes on it only behind Cloudflare Access.
+the [admin](#admin) goes on it only behind Cloudflare Access. How the containers connect: [architecture](architecture.md#containers).
 
 ## 1. Cloudflare
 

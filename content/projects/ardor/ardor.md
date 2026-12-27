@@ -3,7 +3,6 @@ title: Ardor
 kind: open_source
 category: libraries
 state: experimental
-updated: 2026-12-21
 summary: Python library for desktop apps with the shadcn look.
 tags: [python, pywebview, javascript, desktop, shadcn]
 featured: true
@@ -23,6 +22,7 @@ gallery:
     alt: The Panel example in the dark compact mode, with request, response, error and latency counters and a list of five servers on private addresses with their status.
 repo: https://github.com/fabiohcsouza/ardor
 pypi: https://pypi.org/project/pyardor/
+updated: 2026-12-26
 ---
 
 Ardor is a Python library for desktop apps. The goal is to write the whole app in Python, as a `State` and a `view`

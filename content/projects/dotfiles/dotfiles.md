@@ -2,10 +2,10 @@
 title: dotfiles
 kind: open_source
 category: libraries
-updated: 2026-12-21
 summary: My Arch Linux with Hyprland, as GNU Stow packages.
 tags: [shell, linux, hyprland, stow, lua]
 repo: https://github.com/fabiohcsouza/dotfiles
+updated: 2026-12-23
 ---
 
 The configuration of my machine: Arch Linux with Hyprland, zsh, Helix, Neovim, Zellij and Alacritty. The goal is to

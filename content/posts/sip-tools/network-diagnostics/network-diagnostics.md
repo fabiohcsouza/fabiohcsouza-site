@@ -4,6 +4,7 @@ summary: DNS, route, sockets, port, TLS, NAT, MTU and DSCP before debugging sign
 cover: assets/cover.png
 cover_alt: Wireshark showing a DNS SRV query and an answer for the SIP server in the lab.
 created: 2026-12-22
+updated: 2026-12-26
 status: published
 category: networks
 tags: [SIP, DNS, TCPdump, Routing, NAT, TLS]
@@ -82,7 +83,7 @@ On TLS I look at three things: the name in the certificate (`subject` or SAN) eq
 
 ## NAT and SIP ALG
 
-I compare the RTP source and destination with the SDP on each side of the NAT. If addresses differ or one direction goes missing, I follow the [one-way audio guide](./nat-one-way-audio).
+I compare the RTP source and destination with the SDP on each side of the NAT. If addresses differ or one direction goes missing, I follow the [one-way audio guide](./nat-one-way-audio). To know which address the internet sees for my machine, I use **Test NAT** in [Sonare](./sonare-call-quality), which asks a STUN server.
 
 ## MTU and fragmentation
 

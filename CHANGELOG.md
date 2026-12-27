@@ -59,6 +59,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 - `ba-manager` is now `abr-system`.
 - The strings JavaScript needs reach a page scoped to the scripts it loads (`js_dict(lang, scripts)`).
 - Screenshots in `docs/screenshots/` and in the `fabiohcsouza` project retaken.
+- Sonare: the project page and the call quality post describe version 0.0.39 (network, TLS and NAT tests, trace, call
+  findings, exports), with new screenshots, and the page links the related browser tools; the SIP guides say where
+  Sonare does the same job.
+- sipx: the project page and its picture describe version 5.
 
 ### Removed
 
@@ -69,3 +73,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 
 - The `theme-color` set by `theme-init.js` matches the page background in both themes.
 - Searching on `/projects` hides the sections left empty and ignores rows hidden by a filter.
+- The sipx example in the command-line clients guide runs with the published version (the API changed in 5.0.0).

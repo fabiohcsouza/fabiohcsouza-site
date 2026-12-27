@@ -73,8 +73,8 @@
   --mark-height: 4.4cqw;
 }
 .prose figure:has(img[src^="/media/posts/sonare-call-quality/cover."])::after {
-  --mark-top: 11.2cqw;
-  --mark-left: 48.4%;
+  --mark-top: 17.2cqw;
+  --mark-left: 48%;
   --mark-width: 4.6%;
   --mark-height: 3.4cqw;
   --mark-radius: 50%;

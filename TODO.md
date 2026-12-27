@@ -9,8 +9,6 @@ Content only the owner can supply or confirm; the redesign leaves these open.
 
 Screenshots (1440×900, light theme, fictitious data only):
 
-- Sonare: the main window with two registered accounts and a call, the SIP ladder of an ended call, its RTP report,
-  the script editor.
 - ABR System: screenshots with fictitious data (see docs/content.md, project gallery).
 - store-pos: the sale screen with sample data. ponto: a terminal running `adjust --dry-run` on made-up data.
 - dotfiles: the theme picker and the launcher with a neutral wallpaper.
@@ -22,7 +20,7 @@ To confirm:
 - Education, certifications and jobs between 2018 and 2020 have no source and are left out of About.
 - Whether "I built this application" is right on the ABR System page; whether the third-party faces and the channel
   label in the lohanapaz images are cleared; whether grade-livre's login and assistant are live.
-- The release year of ardor and sipx; the test counts quoted for tuitela and Sonare; the Dashboard link of Sonare.
+- The release year of ardor and sipx.
 - Labs: the Ie/Bpl values for G.726, GSM-FR, iLBC and G.729 without VAD, the sentence about G.729 patents, the
   "how I use it" texts and the practical notes of the SIP table, and the Portuguese terms (post-dial delay, caller
   and callee, trunk).

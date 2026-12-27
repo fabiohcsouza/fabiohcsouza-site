@@ -3,7 +3,6 @@ title: simple-phone
 kind: open_source
 category: voip
 state: active
-updated: 2026-12-21
 summary: SIP phone for the terminal and for Python tests.
 tags: [python, sip, pjsip, rtp, asyncio]
 featured: true
@@ -13,6 +12,7 @@ pypi: https://pypi.org/project/simple-phone/
 labs: [voip-quality, sip-message-parser]
 cover: assets/code.png
 cover_alt: A Python example with simple-phone, calling 1002, sending the DTMF digits 1234# and printing the SIP flow of the call and its MOS.
+updated: 2026-12-26
 ---
 
 simple-phone places and answers SIP calls from the terminal or from Python code. The goal is to test a PBX, a SIP

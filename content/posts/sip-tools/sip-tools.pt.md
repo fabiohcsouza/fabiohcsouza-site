@@ -24,6 +24,8 @@ Começo pela rede, faço uma chamada de teste e leio a captura antes de estimar 
 
 ## Ferramentas
 
+A maioria também está no [Sonare](./sonare-call-quality), meu softphone para desktop, junto com os testes que o navegador não faz: OPTIONS, DNS, TCP, TLS e STUN.
+
 - SIP: [URI](./sip-uri-parser), [mensagem](./sip-message-parser), [SDP](./sdp-inspector), [fluxo de chamada](./sip-flow), [códigos](./sip-response-codes), [digest](./digest-calculator), [timers](./sip-timers).
 - Números e rotas: [plano de discagem](./dialplan-tester), [E.164](./e164-normalizer).
 - Dimensionamento: [banda](./voip-bandwidth), [codecs](./codec-calculator), [Erlang B](./erlang-b), [MOS](./voip-quality).

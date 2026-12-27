@@ -3,7 +3,6 @@ title: icmpx
 kind: open_source
 category: networks
 year: 2025
-updated: 2026-12-21
 summary: Ping and traceroute in Python, with a terminal UI and a desktop UI.
 tags: [python, icmp, raw-sockets, tuitela, ardor]
 featured: true
@@ -18,6 +17,7 @@ gallery:
 repo: https://github.com/fabiohcsouza/icmpx
 pypi: https://pypi.org/project/icmpx/
 labs: [subnet-calculator, ip-converter]
+updated: 2026-12-26
 ---
 
 icmpx does ping and traceroute over ICMP in Python, on Linux, Windows and macOS. The goal is to use the same library

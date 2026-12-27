@@ -17,6 +17,8 @@ Várias mensagens em sequência, em qualquer destes formatos:
 
 Também abre um arquivo `.pcap` ou `.pcapng` direto, sem passar pelo sngrep. O arquivo é lido no navegador e vira o mesmo texto, que fica na caixa para você editar. SIP sobre TLS não aparece, porque está cifrado.
 
+O `.pcap` que o [Sonare](./sonare-call-quality) exporta de uma chamada encerrada também abre aqui. A ferramenta Trace dele desenha o mesmo ladder no desktop.
+
 ## Exemplo
 
 ```text

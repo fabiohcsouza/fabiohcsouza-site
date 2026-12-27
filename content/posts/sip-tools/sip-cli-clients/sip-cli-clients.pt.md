@@ -12,8 +12,8 @@ Quando só tenho um terminal, ou quero testar de dentro do servidor, uso um clie
 | sipexer | OPTIONS, REGISTER ou INVITE com a mensagem na tela, em UDP, TCP, TLS e WebSocket |
 | baresip | Softphone de terminal, para uma chamada com áudio de verdade |
 | pjsua | O cliente de referência do PJSIP, com tudo configurável por opção |
-| [simple-phone](https://github.com/oornnery/simple-phone) | Minha ferramenta: chamada de teste com relatório e exit code, para script |
-| [sipx](https://github.com/oornnery/sipx) | Minha biblioteca: montar requisições SIP em Python |
+| [simple-phone](https://github.com/fabiohcsouza/simple-phone) | Minha ferramenta: chamada de teste com relatório e exit code, para script |
+| [sipx](https://github.com/fabiohcsouza/sipx) | Minha biblioteca: montar requisições SIP em Python |
 
 ## Instalação
 
@@ -88,5 +88,5 @@ Uso quando preciso de uma requisição que nenhum cliente monta do jeito que que
 ## Referências
 
 - [sipsak](https://github.com/nils-ohlmeier/sipsak), [sipexer](https://github.com/miconda/sipexer), [baresip](https://github.com/baresip/baresip) e [pjsua](https://docs.pjsip.org/en/latest/pjsua/index.html)
-- [simple-phone, a linha de comando](https://github.com/oornnery/simple-phone/blob/main/docs/cli.md)
-- [sipx](https://github.com/oornnery/sipx)
+- [simple-phone, a linha de comando](https://github.com/fabiohcsouza/simple-phone/blob/main/docs/cli.md)
+- [sipx](https://github.com/fabiohcsouza/sipx)

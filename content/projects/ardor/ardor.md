@@ -21,7 +21,7 @@ gallery:
     alt: The charts example, with an area chart of visitors, a line chart of revenue and cost, a bar chart and horizontal bars of browser share.
   - image: assets/panel.png
     alt: The Panel example in the dark compact mode, with request, response, error and latency counters and a list of five servers on private addresses with their status.
-repo: https://github.com/oornnery/ardor
+repo: https://github.com/fabiohcsouza/ardor
 pypi: https://pypi.org/project/pyardor/
 ---
 

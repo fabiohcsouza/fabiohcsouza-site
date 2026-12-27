@@ -13,7 +13,7 @@ location:
 email: contact@fabiohcsouza.dev   # contato@ can be added later as an alias on the mail server
 avatar: img/avatar.png   # in static/assets/; replace with a real photo (same name, ~160px square)
 socials:
-  github: https://github.com/oornnery
+  github: https://github.com/fabiohcsouza
   linkedin: https://www.linkedin.com/in/fabiohcsouza
   whatsapp: https://wa.me/5511998407736
 city: São Paulo        # structured data (schema.org) and the footer

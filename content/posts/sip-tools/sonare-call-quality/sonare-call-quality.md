@@ -16,10 +16,10 @@ I use Sonare to place a test call and see which signaling and media reached the 
 
 ## Installation on Debian and Arch
 
-I start with the Linux AppImage from [Sonare Releases](https://github.com/oornnery/sonare/releases) when the version has one. To run from source, I use Python 3.14 and uv on either distribution.
+I start with the Linux AppImage from [Sonare Releases](https://github.com/fabiohcsouza/sonare/releases) when the version has one. To run from source, I use Python 3.14 and uv on either distribution.
 
 ```bash
-git clone https://github.com/oornnery/sonare.git
+git clone https://github.com/fabiohcsouza/sonare.git
 cd sonare
 uv sync --python 3.14
 uv run sonare
@@ -44,4 +44,4 @@ In **Scripts** I can run steps such as call, wait, send DTMF and check quality. 
 
 ## References
 
-- [Sonare installation](https://github.com/oornnery/sonare/blob/main/docs/installation.md) and [user guide](https://github.com/oornnery/sonare/blob/main/docs/user-guide/README.md)
+- [Sonare installation](https://github.com/fabiohcsouza/sonare/blob/main/docs/installation.md) and [user guide](https://github.com/fabiohcsouza/sonare/blob/main/docs/user-guide/README.md)

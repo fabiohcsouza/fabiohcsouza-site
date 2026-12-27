@@ -46,7 +46,7 @@ The article is his only if he answers these from his own experience. Nothing her
 
 - Python `argparse`: https://docs.python.org/3/library/argparse.html
 - uv tools: https://docs.astral.sh/uv/
-- Repository: https://github.com/oornnery/simple-phone
+- Repository: https://github.com/fabiohcsouza/simple-phone
 
 ## Risks: what not to publish
 

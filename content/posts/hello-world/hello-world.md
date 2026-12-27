@@ -21,4 +21,4 @@ print('Hello, world!')
 ```
 
 Hi, I'm Fabio Souza. These are my notes on VoIP, networks, automation, labs, development and AI. The code of this
-site is on [GitHub](https://github.com/oornnery/fabiohcsouza-site).
+site is on [GitHub](https://github.com/fabiohcsouza/fabiohcsouza-site).

@@ -7,7 +7,7 @@ summary: Async SIP client for Python, with an httpx-style API.
 tags: [python, sip, sdp, rtp, asyncio]
 featured: true
 priority: 80
-repo: https://github.com/oornnery/sipx
+repo: https://github.com/fabiohcsouza/sipx
 pypi: https://pypi.org/project/sipx/
 labs: [sip-message-parser, sip-uri-parser]
 cover: assets/code.png

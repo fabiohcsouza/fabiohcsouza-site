@@ -5,7 +5,7 @@ category: libraries
 updated: 2026-12-21
 summary: My Arch Linux with Hyprland, as GNU Stow packages.
 tags: [shell, linux, hyprland, stow, lua]
-repo: https://github.com/oornnery/dotfiles
+repo: https://github.com/fabiohcsouza/dotfiles
 ---
 
 The configuration of my machine: Arch Linux with Hyprland, zsh, Helix, Neovim, Zellij and Alacritty. The goal is to

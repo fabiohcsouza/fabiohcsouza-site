@@ -63,7 +63,7 @@ cover_alt: What the cover shows.
 gallery:                     # optional: screenshots on its page, zoomable
   - image: assets/ladder.png
     alt: What this one shows.
-repo: https://github.com/oornnery/sonare
+repo: https://github.com/fabiohcsouza/sonare
 site:                        # optional links: site, demo, docs, pypi, post (a blog post slug)
 labs: [sip-message-parser]   # optional: the browser tools it relates to; their posts are listed while published
 aliases: [old-slug]          # optional: /projects/old-slug redirects here

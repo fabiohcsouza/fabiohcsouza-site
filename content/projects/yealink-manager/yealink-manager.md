@@ -6,7 +6,7 @@ year: 2024
 updated: 2024-04-16
 summary: Python class that controls a Yealink desk phone over HTTP.
 tags: [python, httpx, yealink, voip]
-repo: https://github.com/oornnery/yealink-manager
+repo: https://github.com/fabiohcsouza/yealink-manager
 cover: assets/code.png
 cover_alt: A Python example with yealink-manager, selecting line 1 on a phone, reading its status, dialing 1234 and hanging up.
 ---

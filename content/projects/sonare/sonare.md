@@ -1,7 +1,7 @@
 ---
 title: Sonare
 kind: open_source
-repo: https://github.com/oornnery/sonare
+repo: https://github.com/fabiohcsouza/sonare
 category: voip
 state: active
 updated: 2026-12-22

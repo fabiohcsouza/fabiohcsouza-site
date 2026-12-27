@@ -45,7 +45,7 @@ The article is his only if he answers these from his own experience. Nothing her
 ## References to check
 
 - PyPI: https://pypi.org/project/pyardor/
-- Repository: https://github.com/oornnery/ardor
+- Repository: https://github.com/fabiohcsouza/ardor
 - PEP 750: https://peps.python.org/pep-0750/
 
 ## Risks: what not to publish

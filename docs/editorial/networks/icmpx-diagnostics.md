@@ -46,7 +46,7 @@ The article is his only if he answers these from his own experience. Nothing her
 
 - RFC 792 (ICMP), RFC 1071 (checksum), `raw(7)` and `icmp(7)`: https://man7.org/linux/man-pages/man7/raw.7.html
 - PyPI: https://pypi.org/project/icmpx/
-- Repository: https://github.com/oornnery/icmpx
+- Repository: https://github.com/fabiohcsouza/icmpx
 RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 
 ## Risks: what not to publish

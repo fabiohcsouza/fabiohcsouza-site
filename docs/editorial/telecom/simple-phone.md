@@ -45,7 +45,7 @@ The article is his only if he answers these from his own experience. Nothing her
 ## References to check
 
 - PyPI: https://pypi.org/project/simple-phone/
-- Repository: https://github.com/oornnery/simple-phone
+- Repository: https://github.com/fabiohcsouza/simple-phone
 - ITU-T G.107 for the MOS estimate
 
 ## Ladder sketch

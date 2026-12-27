@@ -19,7 +19,7 @@ gallery:
     alt: The pipeline example, a node editor with Number, Add, Negate, Multiply and Result boxes wired into a dataflow.
   - image: assets/stress.png
     alt: The stress example running a 100,000-row table, a log at 5,000 lines per second, charts and a Markdown panel, with the frame meter at the top.
-repo: https://github.com/oornnery/tuitela
+repo: https://github.com/fabiohcsouza/tuitela
 pypi: https://pypi.org/project/tuitela/
 ---
 

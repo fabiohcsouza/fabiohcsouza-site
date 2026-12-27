@@ -1,7 +1,7 @@
 # Deploy
 
 CI builds the image on every push to `main` and, once the checks pass, publishes it as
-`ghcr.io/oornnery/fabiohcsouza-site` (tags `latest` and `sha-<commit>`). The VPS doesn't build anything: it needs
+`ghcr.io/fabiohcsouza/fabiohcsouza-site` (tags `latest` and `sha-<commit>`). The VPS doesn't build anything: it needs
 this repository's `docker/compose.yml` and a `.env` at the repository root.
 
 | Service | Site | Listens on |

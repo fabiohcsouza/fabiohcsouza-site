@@ -14,7 +14,7 @@ gallery:
     alt: The subnet calculator, a tool inside a blog post, after typing 192.0.2.0/24, with the network, mask, broadcast and host range below the field.
   - image: assets/blog-post.png
     alt: A blog post with a captioned code block and its copy button, and the start of a SIP ladder diagram.
-repo: https://github.com/oornnery/fabiohcsouza-site
+repo: https://github.com/fabiohcsouza/fabiohcsouza-site
 site: https://fabiohcsouza.dev
 ---
 

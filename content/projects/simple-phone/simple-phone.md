@@ -8,7 +8,7 @@ summary: SIP phone for the terminal and for Python tests.
 tags: [python, sip, pjsip, rtp, asyncio]
 featured: true
 priority: 40
-repo: https://github.com/oornnery/simple-phone
+repo: https://github.com/fabiohcsouza/simple-phone
 pypi: https://pypi.org/project/simple-phone/
 labs: [voip-quality, sip-message-parser]
 cover: assets/code.png

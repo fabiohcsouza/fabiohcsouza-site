@@ -15,7 +15,7 @@ gallery:
     alt: The same ping page in the light theme, with the latency chart in orange.
   - image: assets/gui-settings.png
     alt: The settings page of the desktop UI, with timeout, payload size and ping interval, the hops and probes of traceroute and MTR, the theme and the keyboard shortcuts.
-repo: https://github.com/oornnery/icmpx
+repo: https://github.com/fabiohcsouza/icmpx
 pypi: https://pypi.org/project/icmpx/
 labs: [subnet-calculator, ip-converter]
 ---

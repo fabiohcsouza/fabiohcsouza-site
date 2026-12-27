@@ -8,7 +8,7 @@ x-logging: &logging { options: { max-size: 10m, max-file: "3" } }
 
 # sends the queued e-mails of one site: the site's image, settings and database
 x-worker: &worker
-  image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
+  image: ghcr.io/fabiohcsouza/fabiohcsouza-site:${TAG:-latest}
   command: [taskiq, worker, "app.interfaces.worker:worker_broker", --workers, "1"]
   env_file: ../.env
   healthcheck: { disable: true }  # the image's check asks for a web page
@@ -17,7 +17,7 @@ x-worker: &worker
 
 services:
   portfolio:
-    image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
+    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:${TAG:-latest}
     env_file: ../.env
     environment: { SITE: portfolio, REDIS_URL: &queue "redis://redis:6379/0" }
     ports: ["127.0.0.1:8001:8000"]
@@ -26,7 +26,7 @@ services:
     logging: *logging
 
   blog:
-    image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
+    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:${TAG:-latest}
     env_file: ../.env
     environment: { SITE: blog, REDIS_URL: *queue }
     ports: ["127.0.0.1:8002:8000"]
@@ -58,7 +58,7 @@ services:
   # Messages and subscribers, without a login: 127.0.0.1 only, reached through SSH (docs/deploy.md). Never add it to
   # the tunnel. No env_file (it needs no secret) and a network of its own, so the sites cannot reach it.
   admin:
-    image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
+    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:${TAG:-latest}
     command: [uvicorn, "app.interfaces.admin:create_admin", --factory, --host, 0.0.0.0, --port, "8000", --no-server-header, --no-access-log]
     environment:
       PORTFOLIO_DATABASE_URL: sqlite:////portfolio/app.sqlite

@@ -42,7 +42,7 @@ The article is his only if he answers these from his own experience. Nothing her
 
 ## References to check
 
-- Sonare: https://github.com/oornnery/sonare
+- Sonare: https://github.com/fabiohcsouza/sonare
 - simple-phone: https://pypi.org/project/simple-phone/
 - pyardor: https://pypi.org/project/pyardor/
 

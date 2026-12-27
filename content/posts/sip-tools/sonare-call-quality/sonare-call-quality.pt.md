@@ -8,10 +8,10 @@ Uso o Sonare para fazer uma chamada de teste e ver quais mensagens e qual mídia
 
 ## Instalação no Debian e no Arch
 
-Começo pelo AppImage do Linux em [Sonare Releases](https://github.com/oornnery/sonare/releases) quando a versão disponibiliza um. Para rodar a partir do código, uso Python 3.14 e uv nas duas distribuições.
+Começo pelo AppImage do Linux em [Sonare Releases](https://github.com/fabiohcsouza/sonare/releases) quando a versão disponibiliza um. Para rodar a partir do código, uso Python 3.14 e uv nas duas distribuições.
 
 ```bash
-git clone https://github.com/oornnery/sonare.git
+git clone https://github.com/fabiohcsouza/sonare.git
 cd sonare
 uv sync --python 3.14
 uv run sonare
@@ -37,4 +37,4 @@ Em **Scripts** posso rodar etapas como ligar, aguardar, enviar DTMF e checar a q
 
 ## Referências
 
-- [Instalação do Sonare](https://github.com/oornnery/sonare/blob/main/docs/installation.md) e [guia de uso em português](https://github.com/oornnery/sonare/blob/main/docs/pt-BR/user-guide/README.md)
+- [Instalação do Sonare](https://github.com/fabiohcsouza/sonare/blob/main/docs/installation.md) e [guia de uso em português](https://github.com/fabiohcsouza/sonare/blob/main/docs/pt-BR/user-guide/README.md)

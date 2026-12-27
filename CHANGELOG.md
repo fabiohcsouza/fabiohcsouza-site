@@ -50,6 +50,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
   now `app.interfaces.main:create_app`, for whoever starts it without `python -m app` or the Docker image.
 - The home shows the work first (featured projects, with the latest posts in a side column); the long text
   about me moved to About.
+- The GitHub owner is `fabiohcsouza`: the repository links and the image, now `ghcr.io/fabiohcsouza/fabiohcsouza-site`. On
+  the VPS, change `image:` in `docker/compose.yml` (or pull this version) before the next `docker compose pull`.
 - Design: new color tokens, type scale and layouts (`front`, `catalog`, `project`, `doc`), borders, boxes and
   badges removed, code highlight tokens with AA contrast; `docs/design.md` rewritten.
 - The blog menu is Home, Posts, Series, Tags, Archive and Portfolio; `/timeline` is labeled "Archive".

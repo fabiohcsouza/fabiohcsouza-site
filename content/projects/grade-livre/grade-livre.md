@@ -17,7 +17,7 @@ gallery:
   - image: assets/phone-review.png
     alt: The review page on a phone, listing card decks for Calculus I, data structures and economics.
 site: https://gradelivre.dev
-repo: https://github.com/oornnery/grade-livre
+repo: https://github.com/fabiohcsouza/grade-livre
 ---
 
 Grade Livre is a curation of open courses on YouTube, from USP, Unicamp, Univesp, UFMG, MIT, Stanford and others. The

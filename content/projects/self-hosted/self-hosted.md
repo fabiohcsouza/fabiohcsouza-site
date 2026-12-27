@@ -5,7 +5,7 @@ category: networks
 updated: 2026-03-10
 summary: The Docker Compose stacks of my home server.
 tags: [docker, compose, traefik, signoz, postgres]
-repo: https://github.com/oornnery/self-hosted
+repo: https://github.com/fabiohcsouza/self-hosted
 ---
 
 The services of my home server. The goal is to be able to rebuild everything from the repository.

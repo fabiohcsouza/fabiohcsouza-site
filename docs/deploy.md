@@ -120,8 +120,9 @@ and needs no backup.
 
 ## Admin
 
-A page to read, search and delete contact messages and subscribers. It has no login of its own: it listens on the VPS's
-`127.0.0.1` only, and SSH or Cloudflare Access is the lock. It starts with the sites, once both are healthy.
+A page to read, search and delete contact messages and subscribers. Dates are in São Paulo time, and the address of a
+message opens an answer in your mail program. It has no login of its own: it listens on the VPS's `127.0.0.1` only, and
+SSH or Cloudflare Access is the lock. It starts with the sites, once both are healthy.
 
 ### Through SSH
 

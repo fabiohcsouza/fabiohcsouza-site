@@ -2,17 +2,7 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Agent harnesses |
-| Working title (PT) | Harnesses de agentes |
-| Slug | `agent-harnesses` |
-| Category | `ai` (Artificial Intelligence) |
-| Tags | ai, agents, harness, claude-code, testing |
-| Series | `ai-agents`, part 2 |
-| Project | none |
-| Labs tools | none |
-| State | outline |
+Tags: ai, agents, harness, claude-code, testing
 
 ## Reader and outcome
 
@@ -20,9 +10,7 @@ A developer who works with coding or voice agents: after reading, they can say w
 
 ## Angle: questions for Fabio
 
-The article is his only if he answers these from his own experience. Nothing here is an answer.
-
-- Question: Which harness do you mean: the instructions, skills and hooks that configure a coding agent (your `agents` repo), or a test harness that drives calls (the one planned in `sipx`)? Possibly both, as two articles.
+- Question: Which harness do you mean: the instructions, skills and hooks that configure a coding agent (your `agents` repo), or a test harness that drives calls (the one `sipx` already has as `sipx run`)? Possibly both, as two articles.
 - Question: What does a hook or a rule in your setup prevent that a prompt cannot?
 - Question: How do you know a harness change improved something?
 
@@ -32,7 +20,7 @@ The article is his only if he answers these from his own experience. Nothing her
 1. A coding-agent harness: a short always-loaded base plus skills on demand, role agents, commands, hooks (formatting, safety gates, reminders), project templates.
 1. Verification as a part of the harness: tests, linters and checks that run before the agent says done.
 1. Context management: what is always loaded and what is loaded on demand.
-1. Failure examples from real use, with the rule each produced.: 
+1. Failure examples from real use, with the rule each produced.
 1. If the test-harness meaning: actors, scenarios and verdicts for calls, and what is built today and what is only planned.
 
 ## Material to collect

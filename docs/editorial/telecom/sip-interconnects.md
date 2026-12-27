@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | SIP interconnects with carriers |
-| Working title (PT) | Interconexões SIP com operadoras |
-| Slug | `sip-interconnects` |
-| Category | `voice` (Voice & SIP) |
-| Tags | sip-trunk, carrier, interconnect, interop |
-| Series | `carrier-interconnect`, part 1 |
-| Project | none |
-| Labs tools | `voip-bandwidth`, `sip-response-codes`, `codec-calculator` |
-| State | outline |
+Tags: sip-trunk, carrier, interconnect, interop
 
 ## Reader and outcome
 
 Someone preparing a trunk to a carrier: after reading, they have a checklist of what to agree on, what to test, and how to read the first failed call.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: What do you ask the carrier for before the first test call, and what do you wish you had asked?
 - Question: Which interop differences between carriers have cost you the most (number format, identity headers, codecs, DTMF)?
@@ -47,11 +35,8 @@ The article is his only if he answers these from his own experience. Nothing her
 
 - RFC 3261, RFC 3263, RFC 3325, RFC 3323, RFC 4028, RFC 7044 (History-Info), RFC 5806 (Diversion), ITU-T E.164
 - RFC 3362 (image/t38 media type) for fax
-RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 
 ## Ladder sketch
-
-A sketch of the flow to reproduce with a real capture, in the blog's `ladder` syntax (see the README). Replace it with what the lab shows.
 
 ```ladder
 UA PBX | Carrier
@@ -65,4 +50,3 @@ PBX -> Carrier: ACK
 ## Risks: what not to publish
 
 - Anything about a real carrier: name, IPs, contract, quirks, or an employer's setup. Describe patterns only.
-- Real IPs, hostnames, extensions or numbers from any production or employer system. Use only the lab, with documentation addresses.

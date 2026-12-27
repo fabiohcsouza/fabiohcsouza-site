@@ -38,7 +38,7 @@ Run `uv run task check` before saying a change is done (the Labs logic tests nee
 | `app/static/` | CSS, JavaScript, fonts and icons, served at `/assets`; `js/labs/` and `css/labs/` are the browser tools |
 | `docker/`, `.github/` | Dockerfile (dev/prod targets), compose files; CI that publishes the image to GHCR |
 | `docs/` | the documentation; `docs/editorial/` is the backlog of posts to write; `CHANGELOG.md` at the root |
-| `.env.example` | every setting, with the development values; production reads `.env` at the root |
+| `.env.example` | every setting, with the development values; production reads the `.env` beside its compose file |
 
 ## Rules
 

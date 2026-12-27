@@ -5,14 +5,14 @@ category: web
 summary: This site and the blog, in FastAPI.
 tags: [python, fastapi, jinja, sqlite, docker, cloudflare]
 cover: assets/home-light.png
-cover_alt: The portfolio home in the light theme, with my name and role, three lines about my work and the first project cards beside the latest posts.
+cover_alt: The portfolio home in the light theme, with my name and role, a short text about my work and the first project cards beside the latest posts.
 gallery:
   - image: assets/projects.png
     alt: The Projects catalog filtered to Libraries & Tools, with a search field, category filters and project cards.
   - image: assets/lab.png
     alt: The subnet calculator, a tool inside a blog post, after typing 192.0.2.0/24, with the network, mask, broadcast and host range below the field.
   - image: assets/blog-post.png
-    alt: A blog post with a captioned code block and its copy button, and the start of a SIP ladder diagram.
+    alt: The SIP call flow tool in a blog post, with the ladder of a call answered with 486 Busy Here and, below it, the details and the text of the INVITE.
 repo: https://github.com/fabiohcsouza/fabiohcsouza-site
 site: https://fabiohcsouza.dev
 updated: 2026-12-22

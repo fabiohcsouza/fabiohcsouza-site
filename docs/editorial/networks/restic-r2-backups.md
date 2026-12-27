@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Backups with Restic and Cloudflare R2 |
-| Working title (PT) | Backups com Restic e Cloudflare R2 |
-| Slug | `restic-r2-backups` |
-| Category | `automation` (Automation) |
-| Tags | restic, backup, cloudflare-r2, s3, systemd |
-| Series | `homelab-ops`, part 5 |
-| Project | `self-hosted` |
-| Labs tools | none |
-| State | outline |
+Tags: restic, backup, cloudflare-r2, s3, systemd
 
 ## Reader and outcome
 
 Someone who needs encrypted offsite backups: after reading, they have a repository on R2, a timer, a retention policy and a tested restore.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: What did you lose or nearly lose that made you do this?
 - Question: Have you restored from it? What did the restore teach you?
@@ -33,7 +21,7 @@ The article is his only if he answers these from his own experience. Nothing her
 1. First run: `restic init`, `restic backup`, `restic snapshots`.
 1. Consistent data: dump PostgreSQL, use the SQLite `.backup` command, stop or snapshot where needed.
 1. Retention: `restic forget --keep-daily N --keep-weekly N --prune` and what it frees.
-1. Scheduling with a systemd timer and alerting when it fails (link to the monitoring article).: 
+1. Scheduling with a systemd timer and alerting when it fails (link to the monitoring article).
 1. Verification: `restic check`, `restic check --read-data-subset`, and above all a restore to a scratch directory.
 
 ## Material to collect

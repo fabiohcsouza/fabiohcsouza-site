@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Building an Issabel lab in a VM |
-| Working title (PT) | Montando um laboratório Issabel em uma VM |
-| Slug | `issabel-lab-vm` |
-| Category | `voice` (Voice & SIP) |
-| Tags | issabel, asterisk, lab, virtualization |
-| Series | `issabel-lab`, part 1 |
-| Project | none |
-| Labs tools | `subnet-calculator` |
-| State | outline |
+Tags: issabel, asterisk, lab, virtualization
 
 ## Reader and outcome
 
 Someone who wants a safe PBX to break: after reading, they have a VM with Issabel, a fixed address, snapshots and one registered softphone.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Why a VM and not a container or a cloud server? What did you try before?
 - Question: Which hypervisor and which network mode (bridged, NAT, host-only) did you settle on, and what failed with the others (for example, SDP announcing the wrong address)?
@@ -49,11 +37,8 @@ The article is his only if he answers these from his own experience. Nothing her
 - Issabel project: https://www.issabel.com/
 - Asterisk documentation: https://docs.asterisk.org/
 - RFC 3261 §10 (registration) and §22 (digest authentication)
-RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 
 ## Ladder sketch
-
-A sketch of the flow to reproduce with a real capture, in the blog's `ladder` syntax (see the README). Replace it with what the lab shows.
 
 ```ladder
 UA Softphone | Issabel
@@ -65,5 +50,4 @@ Softphone <- Issabel: 200 OK
 
 ## Risks: what not to publish
 
-- Real IPs, hostnames, extensions or numbers from any production or employer system. Use only the lab, with documentation addresses.
 - The admin and extension passwords, even lab ones: show them as placeholders.

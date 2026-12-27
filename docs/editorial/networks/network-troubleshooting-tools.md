@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | My network troubleshooting toolbox |
-| Working title (PT) | Minha caixa de ferramentas para diagnóstico de rede |
-| Slug | `network-troubleshooting-tools` |
-| Category | `networks` (Networks) |
-| Tags | troubleshooting, tcpdump, wireshark, mtr, dns |
-| Series | `network-diagnostics`, part 1 |
-| Project | none |
-| Labs tools | `ip-converter`, `subnet-calculator` |
-| State | outline |
+Tags: troubleshooting, tcpdump, wireshark, mtr, dns
 
 ## Reader and outcome
 
 Someone chasing a network problem: after reading, they have a layered method and the command for each step.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Which tool solved the problem you were sure was something else?
 - Question: In which order do you go through the layers, and when do you skip steps?
@@ -48,5 +36,4 @@ The article is his only if he answers these from his own experience. Nothing her
 
 ## Risks: what not to publish
 
-- Addresses, hostnames, AS numbers or topologies of real networks (yours, an employer's, a customer's). Use `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `2001:db8::/32`, ASNs 64496-64511.
 - Captures with real payloads.

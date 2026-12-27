@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Building softphones with PJSIP and PJSUA2 |
-| Working title (PT) | Construindo softphones com PJSIP e PJSUA2 |
-| Slug | `pjsip-pjsua2-softphones` |
-| Category | `voice` (Voice & SIP) |
-| Tags | pjsip, pjsua2, python, softphone, swig |
-| Series | `building-sonare`, part 1 |
-| Project | `simple-phone` |
-| Labs tools | `sip-flow` |
-| State | outline |
+Tags: pjsip, pjsua2, python, softphone, swig
 
 ## Reader and outcome
 
 A developer who wants a SIP client in code: after reading, they know the PJSUA2 object model, its threading rules and the traps that crash a Python binding.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Why PJSIP rather than writing the stack (sipx) or using another library?
 - Question: Which crash or hang taught you the most about PJSUA2's threading and object lifetimes?
@@ -34,7 +22,7 @@ The article is his only if he answers these from his own experience. Nothing her
 1. Object lifetimes: who owns a `Call` or `Account`, deleting inside a callback, REFER/Replaces needing a new object.
 1. Media: the conference bridge, ports, codecs, device selection, recording, tone generation.
 1. Build and distribution: a static PJSIP build and a generated SWIG wrapper, license (GPL v2 or commercial from Teluu).
-1. How `simple-phone` wraps this (one engine thread, `submit()` returning futures, typed events).: 
+1. How `simple-phone` wraps this (one engine thread, `submit()` returning futures, typed events).
 
 ## Material to collect
 

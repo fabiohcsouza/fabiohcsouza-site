@@ -59,7 +59,7 @@
   --blue: light-dark(#0369a1, #7dd3fc);   --blue-ui: light-dark(#7cc4ec, #7dd3fc);
   --amber: light-dark(#a16207, #fcd34d);  --amber-ui: light-dark(#f59e0b, #fbbf24);
   --orange: var(--ember); --orange-ui: var(--ember-ui);
-  --red: light-dark(#b91c1c, #f87171);  /* the like heart, errors of the Labs tools */
+  --red: light-dark(#b91c1c, #f87171);  /* the like heart, failed SIP messages, deletions in a diff */
   --accent: var(--ember); --accent-ui: var(--ember-ui);
 }
 /* touch screens: icon buttons get a finger-sized area (44px); the icons stay the same size */

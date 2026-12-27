@@ -9,22 +9,18 @@ Content only the owner can supply or confirm; the redesign leaves these open.
 
 Screenshots (1440×900, light theme, fictitious data only):
 
-- ABR System: screenshots with fictitious data (see docs/content.md, project gallery).
 - store-pos: the sale screen with sample data. ponto: a terminal running `adjust --dry-run` on made-up data.
 - dotfiles: the theme picker and the launcher with a neutral wallpaper.
 - icmpx: a traceroute and an MTR against a lab path.
-- lohanapaz: new desktop and mobile captures. yealink-manager: an optional cover.
+- lohanapaz: new desktop and mobile captures.
 
 To confirm:
 
 - Education, certifications and jobs between 2018 and 2020 have no source and are left out of About.
-- Whether "I built this application" is right on the ABR System page; whether the third-party faces and the channel
-  label in the lohanapaz images are cleared; whether grade-livre's login and assistant are live.
-- The release year of ardor and sipx.
+- Whether the third-party faces and the channel label in the lohanapaz images are cleared.
 - Labs: the Ie/Bpl values for G.726, GSM-FR, iLBC and G.729 without VAD, the sentence about G.729 patents, the
   "how I use it" texts and the practical notes of the SIP table, and the Portuguese terms (post-dial delay, caller
   and callee, trunk).
-- Services: the IP PBX line (Asterisk and Issabel), SIPp, and whether telephony plus AI jobs are accepted.
 
 ## To do
 
@@ -36,42 +32,18 @@ To confirm:
 
 **What it was:** besides the e-mail, each contact was POSTed to a URL (n8n → WhatsApp, for example).
 
-**Why it is out:** not used yet, and it was the only reason to keep an HTTP client and a signing secret around.
+**Why it is out:** not used yet, and it would need a URL and a signing secret of its own.
 
-**Where it goes:** `app/infrastructure/mail.py`, called from `notify_owner` next to `send_email`.
-
-```python
-import hashlib, hmac, json
-import httpx
-
-async def fire_webhook(settings: Settings, event_id: str, event: str, data: dict) -> None:
-    """POST {"id","event","data"}; header X-Signature-SHA256 = hex HMAC-SHA256(body, WEBHOOK_SECRET)."""
-    if not settings.webhook_url:
-        return
-    body = json.dumps({"id": event_id, "event": event, "data": data}, ensure_ascii=False).encode()
-    signature = hmac.new(settings.webhook_secret.encode(), body, hashlib.sha256).hexdigest()
-    async with httpx.AsyncClient(timeout=15) as client:
-        res = await client.post(settings.webhook_url, content=body, headers={
-            "Content-Type": "application/json", "X-Signature-SHA256": signature})
-    if res.is_error:
-        raise ProviderError(f"webhook answered {res.status_code}")
-```
-
-What comes with it:
-
-- `app/infrastructure/config.py`: `webhook_url: str = ""` and `webhook_secret: str = ""`; in `_safe`, refuse a URL with a
-  secret shorter than 32 characters.
-- `app/modules/contact/tasks.py`: a task of its own, called with the lead's id, so a webhook failure doesn't stop the e-mail (and the
-  other way round).
-- The receiver must check the signature and drop ids it has already seen.
-- Privacy page: name whoever receives the data (the n8n host, WhatsApp).
+**Where it goes:** `app/infrastructure/mail.py` (a `POST` with `httpx`, signed with HMAC-SHA256), with `WEBHOOK_URL` and
+`WEBHOOK_SECRET` (32+ characters) in `config.py`, and a task of its own in `modules/contact/tasks.py`, so a failure
+doesn't stop the e-mail. The receiver checks the signature and drops ids already seen; the privacy page names it.
 
 ## Outbox
 
 **What there is:** the e-mails of the forms go through Redis with retries (`app/infrastructure/queue.py`).
 
-**What it would add:** the row is saved first and queued a moment later. If the site stops in between, or while Redis is
-away, the e-mail is never sent; the message is still in the database.
+**What it would add:** the row is saved first and queued a moment later, and the queue keeps trying while Redis is
+away. Only if the site stops before that is the e-mail never sent; the message is still in the database.
 
 **When to add it:** if the webhook above becomes important. A table `outbox(id, task, row_id, created_at)` written in the
 route's transaction, and a loop that queues its rows and deletes them.
@@ -81,11 +53,8 @@ route's transaction, and a loop that queues its rows and deletes them.
 Not built yet. The plan:
 
 - **Logs:** the app already writes to the container's output. Collect with Grafana Alloy or Promtail into Loki.
-  The access log holds the tunnel's address (127.0.0.1), not the visitor's; if that changes, so must the privacy
-  page.
 - **Metrics:** `node_exporter`, `cAdvisor` and a `blackbox_exporter` probe on `/healthz` need no code. For
   application metrics, `prometheus-client` and a `/metrics` route on the outer app (next to `/healthz`), on a port
   the tunnel doesn't publish.
-- **Google Analytics:** sets cookies and sends data to Google, so it needs a consent notice, CSP exceptions and a
-  rewrite of the privacy page ("no cross-site tracking" stops being true). Cloudflare Web Analytics is already wired
-  in and needs none of that.
+- **Google Analytics:** would need a consent notice, CSP exceptions and a new privacy page; Cloudflare Web Analytics,
+  already wired in, needs none of that.

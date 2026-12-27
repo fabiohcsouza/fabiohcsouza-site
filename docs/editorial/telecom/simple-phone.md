@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Using simple-phone to test calls |
-| Working title (PT) | Usando o simple-phone para testar chamadas |
-| Slug | `simple-phone` |
-| Category | `voice` (Voice & SIP) |
-| Tags | simple-phone, pjsip, testing, cli, python |
-| Series | `voip-test-tools`, part 2 |
-| Project | `simple-phone` |
-| Labs tools | `sip-message-parser`, `sip-flow` |
-| State | outline |
+Tags: simple-phone, pjsip, testing, cli, python
 
 ## Reader and outcome
 
 Someone who tests routes or PBXes: after reading, they can place a test call from the terminal or a Python script, get an exit code, a JSON report and a ladder.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Which real problem did simple-phone find or help prove for you, in the lab or without naming a client?
 - Question: Where does it not replace a human listening?
@@ -50,8 +38,6 @@ The article is his only if he answers these from his own experience. Nothing her
 
 ## Ladder sketch
 
-A sketch of the flow to reproduce with a real capture, in the blog's `ladder` syntax (see the README). Replace it with what the lab shows.
-
 ```ladder
 UA simple-phone | PBX
 simple-phone -> PBX: INVITE
@@ -64,5 +50,4 @@ note: exit 0 only if answered with audio
 
 ## Risks: what not to publish
 
-- Real IPs, hostnames, extensions or numbers from any production or employer system. Use only the lab, with documentation addresses.
 - Public demo credentials found in other projects: do not copy them.

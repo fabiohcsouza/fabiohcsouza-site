@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | DTMF and RFC 4733 |
-| Working title (PT) | DTMF e a RFC 4733 |
-| Slug | `dtmf-rfc4733` |
-| Category | `voice` (Voice & SIP) |
-| Tags | dtmf, rtp, rfc4733, ivr |
-| Series | `sip-from-the-wire`, part 5 |
-| Project | `simple-phone` |
-| Labs tools | `sdp-inspector`, `sip-message-parser` |
-| State | outline |
+Tags: dtmf, rtp, rfc4733, ivr
 
 ## Reader and outcome
 
 Someone whose IVR misses digits or hears double ones: after reading, they identify which of the three DTMF methods is in use and fix the mismatch.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Which DTMF failure did you chase longest (payload type mismatch, in-band over G.729, double digits)?
 - Question: How do you test DTMF end to end?
@@ -45,9 +33,7 @@ The article is his only if he answers these from his own experience. Nothing her
 
 - RFC 4733 §2 (payload format and events; check the section numbers), RFC 6086 (SIP INFO framework)
 - ITU-T Q.23 (DTMF frequencies)
-RFC pages: `https://www.rfc-editor.org/rfc/rfcNNNN`. Confirm section numbers against the text before citing them.
 
 ## Risks: what not to publish
 
-- Real IPs, hostnames, extensions or numbers from any production or employer system. Use only the lab, with documentation addresses.
 - IVR menus that disclose a real company's flow.

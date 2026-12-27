@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Cloudflare Tunnel: publishing a service with no open ports |
-| Working title (PT) | Cloudflare Tunnel: publicando um serviço sem portas abertas |
-| Slug | `cloudflare-tunnel` |
-| Category | `web` (Web & Systems) |
-| Tags | cloudflare, tunnel, cloudflared, security, docker |
-| Series | `homelab-ops`, part 4 |
-| Project | `fabiohcsouza` |
-| Labs tools | none |
-| State | outline |
+Tags: cloudflare, tunnel, cloudflared, security, docker
 
 ## Reader and outcome
 
 Someone who wants a service reachable without port forwarding: after reading, they can create a tunnel, route a hostname to a local service and know what it does and does not protect.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Which of your sites run behind a tunnel, and why that over port forwarding or a VPS reverse proxy?
 - Question: What broke the first time (DNS, origin certificate, the wrong service URL in a container network)?
@@ -29,11 +17,11 @@ The article is his only if he answers these from his own experience. Nothing her
 ## Outline
 
 1. How it works: `cloudflared` opens outbound connections to Cloudflare, so the origin needs no inbound port.
-1. Locally managed versus remotely managed tunnels, ingress rules, a catch-all `http_status:404` rule.: 
+1. Locally managed versus remotely managed tunnels, ingress rules, a catch-all `http_status:404` rule.
 1. Running it in Docker next to the app: service names as origins, the tunnel token as a secret.
 1. Hostnames and DNS: the CNAME created for the tunnel.
 1. What it does not do: the app is still public (rate limiting, strict headers, Turnstile on forms, a security middleware), and the origin must trust only the tunnel.
-1. Access policies for private services, and how this differs from a VPN.: 
+1. Access policies for private services, and how this differs from a VPN.
 1. Failure handling: replicas, logs, health checks.
 
 ## Material to collect

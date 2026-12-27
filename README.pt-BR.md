@@ -21,13 +21,11 @@ Meu portfólio e posts do blog.
 </p>
 <p>
   <img src="docs/screenshots/blog-home-dark.png" alt="A home do blog, com a newsletter e as categorias" width="49%">
-  <img src="docs/screenshots/blog-post-light.png" alt="Um post com bloco de código e diagrama de ladder SIP" width="49%">
+  <img src="docs/screenshots/blog-post-light.png" alt="A ferramenta de fluxo de chamada SIP em um post" width="49%">
 </p>
 <p>
   <img src="docs/screenshots/home-mobile.png" alt="A home no celular" width="24%">
 </p>
-
-Os prints do blog usam os posts de exemplo de `tests/sample/`.
 
 ## O que tem nos sites
 
@@ -41,13 +39,12 @@ Os prints do blog usam os posts de exemplo de `tests/sample/`.
 | --- | --- |
 | `/`, `/posts` | os posts mais recentes; todos os posts, com filtro por mês |
 | `/category/<chave>`, `/tags`, `/timeline` | por categoria, por tag, e o arquivo por ano |
-| `/posts/<slug>` | um post: sumário, código com botão de copiar, diagramas de ladder SIP, posts relacionados, curtidas; a série `sip-tools` reúne dezessete ferramentas interativas e doze guias para diagnosticar problemas de SIP, VoIP e redes |
+| `/posts/<slug>` | um post: sumário, código com botão de copiar, diagramas de ladder SIP, posts relacionados, curtidas; a série `sip-tools` reúne ferramentas interativas e guias para diagnosticar problemas de SIP, VoIP e redes |
 | `/subscribe`, `/rss.xml`, `/atom.xml` | newsletter e feeds |
 
 Os dois sites servem também `/sitemap.xml` (com hreflang e imagens), `/robots.txt` e imagens de compartilhamento
 geradas (`/og.png`, `/og/<tipo>/<slug>.png`). O português fica em `/pt/`. Os nomes em português `/projetos`, `/sobre`,
-`/servicos` e `/contato`, e o slug antigo de um projeto (`/projects/ba-manager`), redirecionam para a página atual; os endereços antigos
-`/labs` do portfólio redirecionam para os posts das ferramentas depois que eles são publicados.
+`/servicos` e `/contato`, e o slug antigo de um projeto (`/projects/ba-manager`), redirecionam para a página atual.
 
 Python 3.14 e FastAPI geram todas as páginas no servidor com Jinja2. Páginas, projetos e posts
 são pastas de Markdown em `content/`. O SQLite guarda as mensagens de contato e a newsletter, e os e-mails saem por SMTP.
@@ -89,7 +86,7 @@ português fica em `/pt/`. Para mudar uma configuração, ponha essa linha num `
 | Tarefa | O que faz |
 | --- | --- |
 | `dev` | roda os dois sites com reload |
-| `check` | tudo o que o CI confere: `lint`, `types`, `sec`, `templates`, `test` (os testes de lógica das ferramentas precisam do Node.js) |
+| `check` | o que o CI roda, menos o `audit`: `lint`, `types`, `sec`, `templates`, `test` (os testes de lógica das ferramentas precisam do Node.js) |
 | `lint`, `types`, `sec`, `templates`, `test` | Ruff, ty, Bandit, djLint e pytest, um por vez |
 | `audit` | vulnerabilidades conhecidas nos pacotes instalados |
 | `i18n` | junta os textos da interface no catálogo em português |
@@ -99,30 +96,14 @@ português fica em `/pt/`. Para mudar uma configuração, ponha essa linha num `
 
 ## Estrutura
 
-O código segue as camadas do [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate), com uma pasta por
-funcionalidade ([arquitetura](docs/architecture.md#layers)).
-
-```
-app/interfaces/      o que inicia: os sites (main.py), o admin, o worker de e-mail
-app/wiring/          as listas com o nome de cada funcionalidade: rotas por site, tarefas, telas do admin
-app/modules/         uma pasta por funcionalidade: contact, newsletter, blog, portfolio, seo; common/ é o que elas dividem
-app/infrastructure/  configuração, banco, fila de e-mail, SMTP, segurança (middleware, limites, Turnstile), i18n
-app/content/         lê o content/: páginas, projetos, posts, Markdown (com os diagramas ladder)
-app/migrations/      mudanças nas tabelas
-app/templates/       templates Jinja (labs/tools/ tem os formulários das ferramentas); app/locales/ o catálogo em português
-content/             páginas, projetos e posts, uma pasta cada, imagens no assets/; site.yml
-app/static/          CSS, JavaScript (js/labs/ tem os scripts das ferramentas), fontes, ícones
-docker/              Dockerfile, compose.yml (produção), compose.dev.yml
-.env.example         todas as configurações, com os valores de desenvolvimento
-tests/               pytest, com posts de exemplo em tests/sample/; tests/js/ tem os testes de lógica das ferramentas (Node)
-docs/                a documentação; docs/editorial/ é o backlog de posts a escrever
-```
+Uma pasta por funcionalidade, nas camadas do [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate);
+a [arquitetura](docs/architecture.md#layers) diz onde fica cada coisa.
 
 ## Documentação
 
 - [Content](docs/content.md): como escrever páginas, projetos e posts (ferramentas do navegador incluídas), com imagens
 - [Deploy](docs/deploy.md): produção, um site ou os dois, atualizações, backup
-- [Development](docs/development.md): testes (Node para as ferramentas), tradução, imagens, depuração
+- [Development](docs/development.md): testes (Node para as ferramentas), tradução, banco de dados, depuração
 - [Architecture](docs/architecture.md): como uma requisição é atendida e onde fica cada parte do código
 - [Rules](docs/business-rules.md): contato, newsletter, retenção de dados, limites
 - [Privacy](docs/privacy.md): o registro da LGPD, pedidos de titulares, incidentes

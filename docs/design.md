@@ -21,28 +21,24 @@ variant (dots, underlines, focus).
 
 | Color | Means | Where |
 | --- | --- | --- |
-| ember (`--accent`) | current / action | current nav item and filter, focus ring, hovers of links and titles, "open to work" dot, table of contents, text selection |
+| ember (`--accent`) | current / action | current nav item and filter, focus ring, hovers of links and titles, the "Need help with something?" dot, table of contents, text selection |
 | green | the site is up | the wordmark LED (like the link light of network gear), sent messages |
 | blue | information | language note, 503 pages |
-| amber | attention | form errors, 4xx pages |
-| red | errors of a browser tool, the like heart | |
+| amber | attention | form and browser tool errors, 4xx pages |
+| red | failure, liked | the like heart, failed messages in the SIP flow and the ladder, deletions in a diff |
 
 Rules: color is never a block background; at most one color per element; the smallest text is `--faint`
 (5.1:1 light, 6.0:1 dark). Ember text is 4.96:1 on the light background, 8.8:1 on the dark one.
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `--bg` | `#fafafa` | `#09090b` | page |
-| `--fg` | `#18181b` | `#fafafa` | titles, strong text |
-| `--text` | `#3f3f46` | `#d4d4d8` | body |
-| `--muted` | `#52525b` | `#a1a1aa` | secondary text, quiet links |
-| `--faint` | `#6b6b74` | `#8e8e98` | meta, labels |
-| `--line` / `--line-strong` | `#e4e4e7` / `#d4d4d8` | `#27272a` / `#3f3f46` | footer rule / underlines |
-| `--code-bg` | `#f4f4f5` | `#18181b` | code, image placeholders |
-| `--ember` / `-ui` | `#c2410c` / `#ea580c` | `#fb923c` / `#f97316` | also `--accent` / `--accent-ui` |
-| `--green` / `-ui` | `#047857` / `#10b981` | `#34d399` | |
-| `--blue` / `-ui` | `#0369a1` / `#7cc4ec` | `#7dd3fc` | |
-| `--amber` / `-ui` | `#a16207` / `#f59e0b` | `#fcd34d` / `#fbbf24` | |
+| Token | Use |
+| --- | --- |
+| `--bg`, `--fg`, `--text` | page; titles and strong text; body |
+| `--muted`, `--faint` | secondary text and quiet links; meta and labels |
+| `--line`, `--line-strong` | footer rule; underlines |
+| `--code-bg` | code, image placeholders |
+| `--ember`, `--ember-ui` | also `--accent`, `--accent-ui` |
+
+The values are in `tokens.css`.
 
 Each token is written once with `light-dark(light, dark)`. The scheme follows the system; the sun/moon toggle sets
 `data-theme` and a cookie on the parent domain, so the portfolio and the blog share the choice.
@@ -57,7 +53,8 @@ Each token is written once with `light-dark(light, dark)`. The scheme follows th
 | dates, tags, project links, labels | Geist Mono | 12–13 |
 
 Fonts are self-hosted (Fontsource, latin subset, OFL): no request leaves the domain. Two tokens pick the pairing:
-`--font-heading` and `--font-body`. Labels are sentence case, never uppercase.
+`--font-heading` and `--font-body`. Small mono labels (form and tool fields, table heads, the table of contents heading)
+are uppercase; the rest is sentence case.
 
 ## Space and layout
 
@@ -71,6 +68,7 @@ Fonts are self-hosted (Fontsource, latin subset, OFL): no request leaves the dom
 | Layout (`main_class`) | Pages | Rule |
 | --- | --- | --- |
 | `front` | portfolio home | intro across; then projects (7fr) and the side column (3fr: latest posts) from lg; the side column sticks when the screen is at least 820px tall; without posts the projects take the whole width |
+| `contact-layout` | /contact | the text and the form side by side from 900px |
 | `catalog` | /projects | search and category filters; one section per category, its cards and rows in one grid |
 | `project` | /projects/<slug> | head at the measure; the cover up to the frame; text + a side column (tags, related tools and posts) from lg |
 | `doc` | about, privacy | one column, the width of the frame, each h2 above its text; on About the photo sits beside the name, lead and place |
@@ -78,7 +76,8 @@ Fonts are self-hosted (Fontsource, latin subset, OFL): no request leaves the dom
 | `page` | the blog's lists, the newsletter, errors (the default) | one column, the width of the frame |
 
 - Menus: the portfolio shows Home, Projects, Blog, About, Contact; the blog shows Home, Posts, Tags,
-  Archive (the `/timeline` page) and a link to the Portfolio. Privacy is in the footer. RSS, language and theme close each header.
+  Archive (the `/timeline` page) and a link to the Portfolio. Privacy is in the footer. Language and theme close each header,
+  with RSS before them on the blog.
 - Header below 800px (the widest nav, the blog in Portuguese, needs it): wordmark and a menu button; the links, then
   RSS / language / theme, open below (Esc or a tap outside closes). Without JavaScript everything stays visible.
 
@@ -87,9 +86,9 @@ Fonts are self-hosted (Fontsource, latin subset, OFL): no request leaves the dom
 | Component | Rule |
 | --- | --- |
 | **Wordmark** | green LED + `~/` + domain + `_`. On load the LED pulses a dotted ring twice and the caret (ember) blinks four times, then both rest; hover or focus lights `~/` and pulses the LED until the pointer leaves. On the first page of a visit the name is typed key by key (`wordmark.js`, once per tab session, skipped with reduced motion). The footer copy is still |
-| **Project card** (`ui.project_card`) | a project with a cover: the image (whole, inside a 16:10 box, never cropped; hairline edge so a white screenshot does not melt into the page) → name → summary → category · Work · year and its links → tags. The title's link covers the card; links and tags stay clickable. Lazy except the first row of the home |
-| **Project row** (`ui.project_row`) | a project without a cover (libraries, tools): meta on top, name, summary, tags and links; rows flow in columns like the cards |
-| **Project links** (`ui.project_links`) | site, demo, docs, repo, PyPI, post, in that order, as mono text labels, each with its icon (`ui.out_link`). Links that leave the site open in a new tab |
+| **Project card** (`ui.project_card`) | a project with a cover: the image (whole, inside a 16:10 box, never cropped; hairline edge so a white screenshot does not melt into the page) → name → summary → category · Work · year and its links (without `post`) → tags. The title's link covers the card; links and tags stay clickable. Lazy except the first row of the home |
+| **Project row** (`ui.project_row`) | a project without a cover (libraries, tools): meta on top, name, summary, tags and links; rows flow in columns like the cards; no `post` link |
+| **Project links** (`ui.project_links`) | site, demo, docs, repo, PyPI, post, in that order, as mono text labels, each with its icon (`ui.out_link`); cards and rows leave out `post`. Links that leave the site open in a new tab |
 | **Work** | professional or client work is marked by the word "Work" in the meta line, not a badge |
 | **Item** (posts, tools) | meta → title [series] → summary → tags + links; rows are kept apart by space |
 | **Section head** | title left, link right (`All →`) |
@@ -103,7 +102,7 @@ Fonts are self-hosted (Fontsource, latin subset, OFL): no request leaves the dom
 | **Forms** | underlined fields, mono labels, ember focus ring, amber error under the field that says how to fix it, "Sending…" state, honeypot; once sent, the message takes the focus. The contact form is on /contact |
 | **Tags** | mono, `#tag`. Blog tags open the Tags page; project tags open the Projects search |
 | **Icons** | Lucide, stroke 1.75, in icon buttons (theme, language, menu, close), the search field, the back link, and before the label of a link that leaves the page: project links, the contact links of the home, About and Contact, the footer's Elsewhere column; icon-only controls carry `aria-label` and `title` |
-| **Status dot** | the "open to work" line (home, About) and the code on error pages pulse twice with the LED's ring |
+| **Status dot** | the "Need help with something?" line (home, About) and the code on error pages pulse twice with the LED's ring |
 
 Templates: one component per file in `app/templates/ui/`, called as `ui.<name>(…)` from any template.
 
@@ -137,19 +136,16 @@ scroll inside their wrap at the post's measure.
 | `.lab-note`, `.lab-warn`, `.lab-ok`, `.lab-error` | a note, an amber warning, a green result, an amber error with `role="alert"` |
 | `.lab-privacy` | the line under the tool saying it runs in the browser |
 
-Colors come from the tokens; red is for the errors of a tool (see Color).
+Colors come from the tokens (see Color).
 
 ## Share images and icons
 
-- **Open Graph:** 1200×630, drawn by `app/modules/seo/og.py` in the dark theme from the site's own fonts: the site's card at
-  `/og.png` (name and role; the blog: its name and tagline) and one per project and post at
-  `/og/<kind>/<slug>.png` (label, title, summary, domain; a project's cover as an image on the right). They come
-  in the language of the page. A post with `image: assets/cover.png` (1200×630) is shared with that image instead.
+- **Open Graph:** generated cards, see [architecture](architecture.md#images).
 - **Favicon:** `~/` on a dark tile with the status LED; one file per status (`favicon.svg`, `-warn`, `-error`, `-maint`).
   `touch-icon.png` (180×180, square: iOS rounds it) is `favicon.svg` rendered for the iOS home screen, at `/apple-touch-icon.png`.
 
 ## Copy
 
-Direct and specific, first person, short sentences: say what, with what. No stock phrases ("from design to
+Direct and specific, first person, short sentences, each one adds a fact: say what, with what. No stock phrases ("from design to
 production", "passionate about…") and no punchlines built to sound clever. Portuguese is written, not translated
 word for word.

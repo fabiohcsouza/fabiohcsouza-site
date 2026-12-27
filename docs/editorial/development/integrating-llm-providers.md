@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Integrating LLM providers |
-| Working title (PT) | Integrando provedores de LLM |
-| Slug | `integrating-llm-providers` |
-| Category | `ai` (Artificial Intelligence) |
-| Tags | llm, api, litellm, streaming, tools |
-| Series | `ai-agents`, part 3 |
-| Project | `self-hosted` |
-| Labs tools | none |
-| State | outline |
+Tags: llm, api, litellm, streaming, tools
 
 ## Reader and outcome
 
 A developer who calls more than one model API: after reading, they can design a provider layer with streaming, retries, limits and cost tracking.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Which providers do you use and why more than one?
 - Question: Direct SDKs or a gateway (your self-hosted stack runs a LiteLLM gateway with local models behind it)? What did the gateway cost and save?

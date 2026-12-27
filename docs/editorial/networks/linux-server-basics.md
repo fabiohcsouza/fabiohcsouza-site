@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Linux and server administration: my first-hour checklist |
-| Working title (PT) | Linux e administração de servidores: o checklist da primeira hora |
-| Slug | `linux-server-basics` |
-| Category | `web` (Web & Systems) |
-| Tags | linux, sysadmin, ssh, systemd, hardening |
-| Series | `homelab-ops`, part 1 |
-| Project | none |
-| Labs tools | none |
-| State | outline |
+Tags: linux, sysadmin, ssh, systemd, hardening
 
 ## Reader and outcome
 
 Someone with a fresh server: after reading, they have a repeatable list for access, updates, firewall, services and logs.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: What do you do on a new server in the first hour, in order, and why in that order?
 - Question: Which mistake locked you out or exposed something?
@@ -33,8 +21,8 @@ The article is his only if he answers these from his own experience. Nothing her
 1. Firewall: a default-deny policy with nftables or ufw, listing real listeners first with `ss -tulpn`.
 1. Services: systemd units, `systemctl status`, `journalctl -u`, resource limits, timers instead of cron where it helps.
 1. Observability on the box: `df -h`, `df -i`, `free`, `top`/`htop`, `iostat`, log rotation.
-1. Backups and recovery as a first-hour item (link to the Restic article).: 
-1. What you leave for later and why.: 
+1. Backups and recovery as a first-hour item (link to the Restic article).
+1. What you leave for later and why.
 
 ## Material to collect
 

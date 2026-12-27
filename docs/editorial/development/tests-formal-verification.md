@@ -2,26 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Tests and formal verification (scope to be defined) |
-| Working title (PT) | Testes e verificação formal (escopo a definir) |
-| Slug | `tests-formal-verification` |
-| Category | `automation` (Automation) |
-| Tags | testing, formal-verification, python |
-| Series | none |
-| Project | none |
-| Labs tools | none |
-| State | outline |
-| Blocked by | needs Fabio: scope |
+Tags: testing, formal-verification, python
 
 ## Reader and outcome
 
 To be defined once Fabio says what he means by formal verification in his own work.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: What do you want to write about: test strategy (unit, integration, property-based), or verifying a model or a protocol with a formal tool, or both?
 - Question: Which formal methods have you used for real (a model checker, a proof assistant, type-level guarantees, property tests)? Say none if none.

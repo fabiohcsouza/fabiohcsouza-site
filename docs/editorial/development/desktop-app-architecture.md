@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Architecture of a Python desktop app |
-| Working title (PT) | Arquitetura de um aplicativo desktop em Python |
-| Slug | `desktop-app-architecture` |
-| Category | `web` (Web & Systems) |
-| Tags | architecture, python, desktop, threads, sqlite |
-| Series | `building-sonare`, part 3 |
-| Project | `sonare` |
-| Labs tools | none |
-| State | outline |
+Tags: architecture, python, desktop, threads, sqlite
 
 ## Reader and outcome
 
 A developer building a desktop app with a background engine: after reading, they can split engine, state and UI, move events between threads safely and record decisions as ADRs.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: Which structure mistakes did you make before the current split?
 - Question: Why a timer that drains a queue instead of callbacks into the UI?
@@ -44,7 +32,7 @@ The article is his only if he answers these from his own experience. Nothing her
 
 ## References to check
 
-- Sonare: https://github.com/fabiohcsouza/sonare
+- Sonare: https://github.com/fabiohcsouza/sonare, website https://fabiohcsouza.github.io/sonare/
 - Python `threading`, `queue` and `asyncio` documentation: https://docs.python.org/3/
 - BeeWare Briefcase: https://briefcase.readthedocs.io/
 

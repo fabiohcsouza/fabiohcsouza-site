@@ -1,14 +1,14 @@
 ---
 title: fabiohcsouza.dev
 summary: Este site e o blog, em FastAPI.
-cover_alt: A home do portfólio no tema claro, com meu nome e cargo, três linhas sobre meu trabalho e os primeiros cards de projeto ao lado dos posts mais recentes.
+cover_alt: A home do portfólio no tema claro, com meu nome e cargo, um texto curto sobre meu trabalho e os primeiros cards de projeto ao lado dos posts mais recentes.
 gallery:
   - image: assets/projects.png
     alt: O catálogo de Projetos filtrado por Bibliotecas e Ferramentas, com campo de busca, filtros de categoria e cards de projeto.
   - image: assets/lab.png
     alt: A calculadora de sub-redes, uma ferramenta dentro de um post do blog, depois de digitar 192.0.2.0/24, com rede, máscara, broadcast e faixa de hosts abaixo do campo.
   - image: assets/blog-post.png
-    alt: Um post do blog com um bloco de código com legenda e botão de copiar, e o início de um diagrama de ladder SIP.
+    alt: A ferramenta de fluxo de chamada SIP em um post do blog, com o ladder de uma chamada respondida com 486 Busy Here e, abaixo, os dados e o texto do INVITE.
 ---
 
 Este site e o blog. O objetivo é ter o portfólio e o blog no mesmo código, em português e inglês. O código é aberto.

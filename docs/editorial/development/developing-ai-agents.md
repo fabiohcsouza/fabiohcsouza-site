@@ -2,25 +2,13 @@
 
 [Back to the backlog](../README.md)
 
-| Field | Value |
-| --- | --- |
-| Working title (EN) | Developing AI agents |
-| Working title (PT) | Desenvolvendo agentes de IA |
-| Slug | `developing-ai-agents` |
-| Category | `ai` (Artificial Intelligence) |
-| Tags | ai, agents, llm, tools, python |
-| Series | `ai-agents`, part 1 |
-| Project | none |
-| Labs tools | none |
-| State | outline |
+Tags: ai, agents, llm, tools, python
 
 ## Reader and outcome
 
 A developer building an agent: after reading, they can build a loop with tools, state and limits, and know where it fails.
 
 ## Angle: questions for Fabio
-
-The article is his only if he answers these from his own experience. Nothing here is an answer.
 
 - Question: What agent did you build (a voice agent for calls, a coding agent setup, something else)? simple-phone has a `voice_agent` example and the `sipx` workspace sketches an LLM app, but nothing says which is yours to write about.
 - Question: Which failure mode cost you the most time (loops, tool errors, cost, latency)?

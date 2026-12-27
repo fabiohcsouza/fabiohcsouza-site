@@ -1,8 +1,9 @@
 # Deploy
 
 CI builds the image on every push to `main` and, once the checks pass, publishes it as
-`ghcr.io/fabiohcsouza/fabiohcsouza-site` (tags `latest` and `sha-<commit>`). The VPS doesn't build anything: it needs
-this repository's `docker/compose.yml` and a `.env` at the repository root.
+`ghcr.io/fabiohcsouza/fabiohcsouza-site` (tags `latest` and `sha-` plus the 7-character commit). The VPS doesn't build
+anything: it needs one folder with this repository's `docker/compose.yml` and a `.env` beside it. In
+[Sencho](https://docs.sencho.io/features/editor) that folder is the stack; in a shell, run the commands below in it.
 
 | Service | Site | Listens on |
 | --- | --- | --- |
@@ -10,7 +11,7 @@ this repository's `docker/compose.yml` and a `.env` at the repository root.
 | `blog` | blog.fabiohcsouza.dev | `127.0.0.1:8002` |
 | `portfolio-worker`, `blog-worker` | send the e-mails each site queued | none |
 | `redis` | the mail queue | none |
-| `admin` | messages and subscribers, only when started by name | `127.0.0.1:8004` |
+| `admin` | messages and subscribers | `127.0.0.1:8004` |
 
 Each site has its own SQLite database in a Docker volume. The Cloudflare Tunnel on the VPS is the way in to the sites;
 the [admin](#admin) goes on it only behind Cloudflare Access.
@@ -38,17 +39,14 @@ right, Gmail and Outlook junk them. Check before the first `send-post --send`.
 
 ## 3. Settings
 
-On the VPS, with this repository's `docker/` folder (or just its two files):
-
-```bash
-cp .env.example .env
-```
+Copy the repository's `.env.example` to that folder as `.env` (in Sencho, paste it into the stack's `.env`), readable only
+by you:
 
 ```bash
 chmod 600 .env
 ```
 
-`.env.example` holds the development values. Fill in the production ones: `PORTFOLIO_URL` and `BLOG_URL` (https),
+It holds the development values. Fill in the production ones: `PORTFOLIO_URL` and `BLOG_URL` (https),
 `CLIENT_IP_HEADER=cf-connecting-ip`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`,
 `OWNER_EMAIL`, the Turnstile keys and, for the blog, `SECRET_KEY`
 (`python -c "import secrets; print(secrets.token_urlsafe(32))"`; keep it: a new one breaks the links already sent).
@@ -61,92 +59,76 @@ the VPS pulls it without logging in.
 
 ## 4. Start
 
-**Portfolio only** (the blog comes later): keep `BLOG=false` in `.env`, so the portfolio doesn't link to it.
+**Both sites**, with the admin: set `BLOG=true` in `.env`, then **Save & Deploy** in Sencho, or
 
 ```bash
-docker compose -f docker/compose.yml up -d portfolio
+docker compose up -d
 ```
 
-**Blog only**:
+`docker compose ps` shows `portfolio`, `blog` and `admin` as `healthy`; Redis and the workers just run.
+
+**One site only**: name its services. It needs its worker and Redis, or no e-mail goes out. Without the blog, keep
+`BLOG=false` in `.env`, so the portfolio doesn't link to it.
 
 ```bash
-docker compose -f docker/compose.yml up -d blog
+docker compose up -d portfolio portfolio-worker redis
 ```
 
-Its links to the portfolio point to fabiohcsouza.dev, so they work only once the portfolio is up.
+```bash
+docker compose up -d blog blog-worker redis
+```
 
 **Without the newsletter**: `NEWSLETTER=false` in `.env` hides the subscribe form; turn it on later and restart.
-
-**Both**: set `BLOG=true` in `.env`, then
-
-```bash
-docker compose -f docker/compose.yml up -d
-```
-
-Moving from one site to both is the same command after `BLOG=true`; the portfolio restarts with the new setting.
-Check with `docker compose -f docker/compose.yml ps`: each service `healthy`. To take one site down:
-`docker compose -f docker/compose.yml stop blog`.
 
 Then, on the real domain: the pages open in both languages, `/nope` shows the 404 page, and a contact (or a
 newsletter subscription) reaches the inbox.
 
 ## Updates
 
-Push to `main`. When CI is green, on the VPS (after a `git pull` if `docker/compose.yml` changed):
+Push to `main`. When CI is green, press **Update** in Sencho, or
 
 ```bash
-docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
+docker compose pull && docker compose up -d
 ```
 
-This leaves the admin out: if it is running, update it with the command that [starts it](#through-ssh).
+If `docker/compose.yml` changed, copy it first (in Sencho: paste it and choose **Save Only**). With one site, update from
+the shell and name its services in both commands: **Update** starts the whole stack.
 
 Each site brings its own database to the last migration when it starts. Before an update that has a new file in
 `app/migrations/versions/`, take a [backup](#backup-and-restore).
 
-Back to an earlier version: `TAG=sha-<commit> docker compose -f docker/compose.yml up -d`. If a migration came in
-between, restore the backup too: the earlier version doesn't know the newer database.
+Back to an earlier version: in the compose file, change `latest` to `sha-<7 characters>` in the `image:` lines and start
+again. If a migration came in between, restore the backup too: the earlier version doesn't know the newer database.
 
 ## Mail queue
 
-`up -d` also starts `redis` and a worker per site. Together they use about 370 MB of memory, nearly all of it the workers'
+`redis` and the two workers together use about 370 MB of memory, nearly all of it the workers'
 (Redis: 7 MB). What no worker took yet is the `lag` of the site's queue (`mail.portfolio` or `mail.blog`):
 
 ```bash
-docker compose -f docker/compose.yml exec redis redis-cli xinfo groups mail.portfolio
+docker compose exec redis redis-cli xinfo groups mail.portfolio
 ```
 
 The e-mails the mail server refused are tried again every 5 minutes for about an hour. They wait in `mail.<site>.retry`:
 
 ```bash
-docker compose -f docker/compose.yml exec redis redis-cli --scan --pattern "mail.*.retry:data:*"
+docker compose exec redis redis-cli --scan --pattern "mail.*.retry:data:*"
 ```
 
-The workers' logs say why: `docker compose -f docker/compose.yml logs portfolio-worker`. The queue has no personal data
+The workers' logs say why: `docker compose logs portfolio-worker`. The queue has no personal data
 and needs no backup.
 
 ## Admin
 
 A page to read, search and delete contact messages and subscribers. It has no login of its own: it listens on the VPS's
-`127.0.0.1` only, and SSH or Cloudflare Access is the lock. Start both sites once before it.
+`127.0.0.1` only, and SSH or Cloudflare Access is the lock. It starts with the sites, once both are healthy.
 
 ### Through SSH
-
-On the VPS:
-
-```bash
-docker compose -f docker/compose.yml pull admin && docker compose -f docker/compose.yml up -d admin
-```
 
 On your computer, then open http://localhost:8004:
 
 ```bash
 ssh -N -L 8004:127.0.0.1:8004 <user>@<vps>
-```
-
-When you finish, on the VPS:
-
-```bash
-docker compose -f docker/compose.yml stop admin
 ```
 
 ### On a domain, behind Cloudflare Access
@@ -160,8 +142,7 @@ In this order, so that the admin is never open to everyone. In the Cloudflare da
    `http://localhost:8004`, with **Protect with Access** on. The tunnel then checks the login of every request itself, and
    refuses what did not come through Access.
 
-Start the admin as [above](#through-ssh). It answers only to `localhost` and to `ADMIN_HOST`, in `docker/compose.yml`:
-change it there for another domain.
+The admin answers only to `localhost` and to `ADMIN_HOST`, in the compose file: change it there for another domain.
 
 Check in a private window: the Cloudflare login must come before the admin.
 
@@ -170,11 +151,11 @@ Deleting a message in the admin doesn't delete the e-mail that went to your mail
 ## Daily use
 
 ```bash
-alias portfolio="docker compose -f docker/compose.yml exec portfolio python -m app"
+alias portfolio="docker compose exec portfolio python -m app"
 ```
 
 ```bash
-alias blog="docker compose -f docker/compose.yml exec blog python -m app"
+alias blog="docker compose exec blog python -m app"
 ```
 
 | Task | Command |
@@ -185,7 +166,7 @@ alias blog="docker compose -f docker/compose.yml exec blog python -m app"
 | Subscribers | `blog subscribers` |
 | Someone asks for their data, or to be deleted | `portfolio export <email>` and `blog export <email>`; `forget` deletes. See [privacy](privacy.md#routines) |
 | Maintenance page | `MAINTENANCE=true` in `.env`, then `up -d` |
-| Logs | `docker compose -f docker/compose.yml logs -f` |
+| Logs | `docker compose logs -f` |
 
 ## Backup and restore
 
@@ -196,14 +177,14 @@ SQLite writes in WAL mode, so a file copied while the app writes can be broken. 
 consistent copy (the backup then picks up `backup.sqlite`):
 
 ```bash
-docker compose -f docker/compose.yml exec -T portfolio python -c "import sqlite3; sqlite3.connect('/data/app.sqlite').backup(sqlite3.connect('/data/backup.sqlite'))"
+docker compose exec -T portfolio python -c "import sqlite3; sqlite3.connect('/data/app.sqlite').backup(sqlite3.connect('/data/backup.sqlite'))"
 ```
 
 ```bash
-docker compose -f docker/compose.yml exec -T blog python -c "import sqlite3; sqlite3.connect('/data/app.sqlite').backup(sqlite3.connect('/data/backup.sqlite'))"
+docker compose exec -T blog python -c "import sqlite3; sqlite3.connect('/data/app.sqlite').backup(sqlite3.connect('/data/backup.sqlite'))"
 ```
 
-To restore: stop the site, put the copy back as `app.sqlite` in its volume, start it.
+To restore: stop the site, its worker and the admin, put the copy back as `app.sqlite` in its volume, start them.
 
 Keep the copies for 30 days at most: the privacy page promises deletion, and an old copy keeps whoever was deleted
 since. After a restore, run `purge` and repeat the `forget` requests made after the copy was taken.

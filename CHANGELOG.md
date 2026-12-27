@@ -49,6 +49,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 - Code layout after [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate): `interfaces/`, `modules/`
   (one folder per feature), `infrastructure/` and `wiring/` ([layers](docs/architecture.md#layers)). The app's address is
   now `app.interfaces.main:create_app`, for whoever starts it without `python -m app` or the Docker image.
+- `docker/compose.yml` is one plain file to paste into Sencho, or to run from its folder: it reads the `.env` beside it
+  (it was at the repository root) and starts the admin with the sites. The log limits and the `TAG` variable are gone.
 - The home shows the work first (featured projects, with the latest posts in a side column); the long text
   about me moved to About.
 - The GitHub owner is `fabiohcsouza`: the repository links and the image, now `ghcr.io/fabiohcsouza/fabiohcsouza-site`. On

@@ -1,81 +1,92 @@
-# Production: docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
-# The image comes from GitHub (CI publishes it on every push to main). Settings: .env at the repository root.
-# The Cloudflare Tunnel on the VPS points fabiohcsouza.dev to localhost:8001 and blog.fabiohcsouza.dev to localhost:8002.
+# Production. In Sencho, "Update" downloads the new image and restarts what changed; in a shell, in the folder of this
+# file: docker compose pull && docker compose up -d
+# The image comes from GitHub (CI publishes it on every push to main). Settings: .env, beside this file.
+# The Cloudflare Tunnel on the VPS points fabiohcsouza.dev to localhost:8001, blog.fabiohcsouza.dev to localhost:8002
+# and, only behind Zero Trust, admin.fabiohcsouza.dev to localhost:8004 (8003 is Grade Livre).
+# Keep this name: the volumes with the databases are named after it (fabiohcsouza-site_portfolio-data).
 name: fabiohcsouza-site
 
-# the logs rotate (Docker keeps them forever by default): 3 files of 10 MB per service
-x-logging: &logging { options: { max-size: 10m, max-file: "3" } }
-
-# sends the queued e-mails of one site: the site's image, settings and database
-x-worker: &worker
-  image: ghcr.io/fabiohcsouza/fabiohcsouza-site:${TAG:-latest}
-  command: [taskiq, worker, "app.interfaces.worker:worker_broker", --workers, "1"]
-  env_file: ../.env
-  healthcheck: { disable: true }  # the image's check asks for a web page
-  restart: unless-stopped
-  logging: *logging
-
 services:
+  # The two sites: the same image, SITE says which one the container serves. Each updates its own database when it starts.
   portfolio:
-    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:${TAG:-latest}
-    env_file: ../.env
-    environment: { SITE: portfolio, REDIS_URL: &queue "redis://redis:6379/0" }
-    ports: ["127.0.0.1:8001:8000"]
-    volumes: [portfolio-data:/data]
+    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:latest
+    env_file:
+      - .env
+    environment:
+      SITE: portfolio
+      REDIS_URL: redis://redis:6379/0  # where the e-mails wait to be sent
+    ports: ["127.0.0.1:8001:8000"]  # 127.0.0.1: only this machine (the tunnel) gets in
+    volumes: [portfolio-data:/data]  # contact messages
     restart: unless-stopped
-    logging: *logging
 
   blog:
-    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:${TAG:-latest}
-    env_file: ../.env
-    environment: { SITE: blog, REDIS_URL: *queue }
+    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:latest
+    env_file:
+      - .env
+    environment:
+      SITE: blog
+      REDIS_URL: redis://redis:6379/0
     ports: ["127.0.0.1:8002:8000"]
-    volumes: [blog-data:/data]
+    volumes: [blog-data:/data]  # newsletter subscribers and likes
     restart: unless-stopped
-    logging: *logging
 
-  portfolio-worker:
-    <<: *worker
-    environment: { SITE: portfolio, REDIS_URL: *queue }
-    volumes: [portfolio-data:/data]
-    depends_on: { portfolio: { condition: service_healthy } }  # the site applies the migrations
-
-  blog-worker:
-    <<: *worker
-    environment: { SITE: blog, REDIS_URL: *queue }
-    volumes: [blog-data:/data]
-    depends_on: { blog: { condition: service_healthy } }
-
-  # The queue. No port is published, only the containers above reach it, and it holds row ids, no personal data: so it
-  # has no password.
+  # The e-mail queue: the site leaves the e-mail here and answers the visitor at once. No port is published and it holds
+  # only the number of each message, no name or text, so it has no password.
   redis:
     image: redis:8-alpine
-    command: [redis-server, --appendonly, "yes"]  # written to disk every second: what waits survives a restart
+    command: [redis-server, --appendonly, "yes"]  # written to disk: what waits survives a restart
     volumes: [redis-data:/data]
     restart: unless-stopped
-    logging: *logging
 
-  # Messages and subscribers, without a login of its own: 127.0.0.1 only, reached through SSH, or through the tunnel once
-  # Cloudflare Access asks for the login (docs/deploy.md). No env_file (it needs no secret) and a network of its own, so
-  # the sites cannot reach it.
+  # Take the e-mails from the queue and send them. When the mail server fails, they try again for about an hour.
+  # One per site, because each reads its own site's database.
+  portfolio-worker:
+    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:latest
+    command: [taskiq, worker, "app.interfaces.worker:worker_broker", --workers, "1"]
+    env_file:
+      - .env
+    environment:
+      SITE: portfolio
+      REDIS_URL: redis://redis:6379/0
+    volumes: [portfolio-data:/data]
+    healthcheck: { disable: true }  # the image's check opens a web page, and a worker has none
+    depends_on: { portfolio: { condition: service_healthy } }  # the site updates the database first
+    restart: unless-stopped
+
+  blog-worker:
+    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:latest
+    command: [taskiq, worker, "app.interfaces.worker:worker_broker", --workers, "1"]
+    env_file:
+      - .env
+    environment:
+      SITE: blog
+      REDIS_URL: redis://redis:6379/0
+    volumes: [blog-data:/data]
+    healthcheck: { disable: true }
+    depends_on: { blog: { condition: service_healthy } }
+    restart: unless-stopped
+
+  # Contact messages and subscribers, to read and delete. It has no login of its own: Zero Trust does it. Create the
+  # Access application before the route in the tunnel, or anyone can read the messages.
+  # No .env here: it needs no password, so it gets none.
   admin:
-    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:${TAG:-latest}
+    image: ghcr.io/fabiohcsouza/fabiohcsouza-site:latest
     command: [uvicorn, "app.interfaces.admin:create_admin", --factory, --host, 0.0.0.0, --port, "8000", --no-server-header, --no-access-log]
     environment:
+      ADMIN_HOST: admin.fabiohcsouza.dev  # the address it answers to, besides localhost; any other gets a 400
+      FORWARDED_ALLOW_IPS: "*"  # believes the tunnel when it says the visitor came by https, so the links are right
       PORTFOLIO_DATABASE_URL: sqlite:////portfolio/app.sqlite
       BLOG_DATABASE_URL: sqlite:////blog/app.sqlite
-      ADMIN_HOST: admin.fabiohcsouza.dev  # its domain behind Access; besides it, only localhost answers
-      FORWARDED_ALLOW_IPS: "*"  # the tunnel says the visitor came by https: the links follow. Only this machine gets here
     ports: ["127.0.0.1:8004:8000"]
-    networks: [admin]
-    volumes: [portfolio-data:/portfolio, blog-data:/blog]
-    profiles: [admin]  # only when asked for by name
+    networks: [admin]  # a network of its own: the sites cannot reach it
+    volumes: [portfolio-data:/portfolio, blog-data:/blog]  # the databases of the two sites
+    depends_on: { portfolio: { condition: service_healthy }, blog: { condition: service_healthy } }
     restart: unless-stopped
-    logging: *logging
 
 networks:
   admin:
 
+# The data. Never "docker compose down -v" here: it deletes them.
 volumes:
   portfolio-data:
   blog-data:

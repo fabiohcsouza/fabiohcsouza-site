@@ -36,7 +36,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 - Docs: `CHANGELOG.md`, `docs/editorial/` (the backlog of posts to write) and new screenshots.
 - Admin: contact messages and newsletter subscribers, to read, search and delete, in a container of its own reached
   through SSH, or on a domain behind Cloudflare Access with the new setting `ADMIN_HOST` (`docker/compose.yml`, service
-  `admin`, port 8004; [deploy](docs/deploy.md#admin)).
+  `admin`, port 8004; [deploy](docs/deploy.md#admin)). Dates are in São Paulo time, the list shows the start of each
+  message, and its address opens an answer.
 - Mail queue: the e-mails of the contact form and of the newsletter's confirmation go through Redis to a Taskiq worker
   per site, which tries again for about an hour when the mail server fails (`app/infrastructure/queue.py`). New services
   in `docker/compose.yml`: `redis`, `portfolio-worker` and `blog-worker`; new setting: `REDIS_URL`.

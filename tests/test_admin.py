@@ -41,6 +41,18 @@ def test_admin_reads_each_table_from_its_own_database(admin):
     assert "&lt;script&gt;alert(1)" in details and "<script>alert(1)" not in details
 
 
+def test_admin_shows_dates_in_the_owners_time_and_a_link_to_answer(admin, urls):
+    with Session(connect(urls["portfolio_database_url"])) as s:
+        s.add(Lead(created_at="2026-12-27T01:30:00Z", subject="Preço & prazo?", name="Eva", email="eva+site@example.com", message="Oi"))
+        s.commit()
+    for page in ("list", "details/2"):
+        text = admin.get(f"/admin/lead/{page}").text
+        assert "26/12/2026 22:30" in text
+        assert 'href="mailto:eva%2Bsite@example.com?subject=Re%3A%20Pre%C3%A7o%20%26%20prazo%3F"' in text
+    assert "&lt;script&gt;alert(1)" in (messages := admin.get("/admin/lead/list").text) and "<script>alert(1)" not in messages
+    assert admin.get("/admin/subscriber/details/1").status_code == 200  # not confirmed: no date to show
+
+
 def test_admin_deletes_a_subscriber_with_its_deliveries(admin, urls):
     assert admin.delete("/admin/subscriber/delete?pks=1").status_code == 200
     with Session(connect(urls["blog_database_url"])) as s:

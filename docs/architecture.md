@@ -29,6 +29,28 @@ Left out of the boilerplate, because the site has no use for it: user accounts, 
 are already in memory and answer with an ETag) and PostgreSQL. Added to it: `content/`, and templates, static files and
 translations in folders of their own, since the features share them.
 
+## Containers
+
+```mermaid
+flowchart TB
+  visitor([visitor]) --> tunnel[Cloudflare Tunnel]
+  owner([owner]) -->|SSH or Cloudflare Access| admin
+  tunnel --> portfolio["portfolio :8001"] & blog["blog :8002"]
+
+  portfolio --> pdata[(portfolio-data)]
+  blog --> bdata[(blog-data)]
+  admin["admin :8004"] --> pdata & bdata
+  portfolio & blog -->|row id| redis[[redis]]
+
+  pdata & redis --> pworker[portfolio-worker]
+  bdata & redis --> bworker[blog-worker]
+  pworker & bworker --> smtp[SMTP server]
+```
+
+All but `redis` run the same image; the command each one starts with decides what it is: a site, a worker (e-mail only, no
+port) or the admin. A worker reads its own site's database, so each site has one. The queue is in
+[Data and e-mail](#data-and-e-mail), the compose file in [Deploy](deploy.md).
+
 ## A request
 
 ```

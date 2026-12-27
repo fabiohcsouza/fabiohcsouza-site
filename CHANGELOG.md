@@ -65,6 +65,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
   findings, exports), with new screenshots, and the page links the related browser tools; the page and the post link to
   its website (https://fabiohcsouza.github.io/sonare/); the SIP guides say where Sonare does the same job.
 - sipx: the project page and its picture describe version 5.
+- dotfiles: the project page describes the docs, the Infra and Cloudflare guides among them, the latest
+  release v0.0.6 and the MIT license, with the screenshots of the guides.
 
 ### Removed
 

@@ -1,6 +1,7 @@
 ---
 title: Sonare
 kind: open_source
+site: https://fabiohcsouza.github.io/sonare/
 repo: https://github.com/fabiohcsouza/sonare
 pypi: https://pypi.org/project/sonare/
 category: voip

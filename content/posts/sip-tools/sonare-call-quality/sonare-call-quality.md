@@ -17,7 +17,7 @@ I use Sonare to place a test call and see which signaling and media reached the 
 
 ## Installation
 
-The [latest release](https://github.com/fabiohcsouza/sonare/releases/latest) has an `.msi` and a portable `.zip` for Windows, a `.dmg` for macOS on Apple silicon and an `.AppImage` for Linux. They are not signed, so Windows and macOS warn on the first run. The [installation guide](https://github.com/fabiohcsouza/sonare/blob/master/docs/installation.md) shows where to allow it.
+The [latest release](https://github.com/fabiohcsouza/sonare/releases/latest) has an `.msi` and a portable `.zip` for Windows, a `.dmg` for macOS on Apple silicon and an `.AppImage` for Linux. They are not signed, so Windows and macOS warn on the first run. The [installation guide](https://fabiohcsouza.github.io/sonare/installation/) shows where to allow it.
 
 With [uv](https://docs.astral.sh/uv/) I run it straight from PyPI:
 
@@ -86,4 +86,4 @@ After a few runs, the home page shows whether the final SIP codes or the MOS cha
 
 ## References
 
-- [Sonare installation](https://github.com/fabiohcsouza/sonare/blob/master/docs/installation.md) and [user guide](https://github.com/fabiohcsouza/sonare/blob/master/docs/user-guide/README.md)
+- [Sonare installation](https://fabiohcsouza.github.io/sonare/installation/) and [user guide](https://fabiohcsouza.github.io/sonare/user-guide/)

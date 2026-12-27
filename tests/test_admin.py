@@ -31,7 +31,7 @@ def urls(tmp_path) -> dict[str, str]:
 
 @pytest.fixture
 def admin(urls) -> TestClient:
-    return TestClient(create_admin(AdminSettings(**urls)), base_url="http://localhost:8003")
+    return TestClient(create_admin(AdminSettings(**urls)), base_url="http://localhost:8004")
 
 
 def test_admin_reads_each_table_from_its_own_database(admin):
@@ -52,9 +52,17 @@ def test_admin_only_reads_and_deletes(admin, path):
     assert admin.get(f"/admin/{path}").status_code == 403
 
 
-def test_admin_answers_only_on_localhost(admin):
+def test_admin_answers_only_on_localhost_by_default(admin):
     assert admin.get("/admin/lead/list", headers={"host": "evil.example"}).status_code == 400
     assert admin.get("/healthz", headers={"host": "127.0.0.1:8000"}).status_code == 200
+
+
+def test_admin_answers_on_its_domain_and_never_in_a_frame(urls):
+    admin = TestClient(create_admin(AdminSettings(**urls, admin_host="admin.example.com")), base_url="https://admin.example.com")
+    page = admin.get("/admin/lead/list")
+    assert "ana@example.com" in page.text and "http://admin.example.com" not in page.text
+    assert page.headers["x-frame-options"] == "DENY"
+    assert admin.get("/admin/lead/list", headers={"host": "evil.example"}).status_code == 400
 
 
 def test_the_sites_do_not_serve_the_admin(portfolio, blog):

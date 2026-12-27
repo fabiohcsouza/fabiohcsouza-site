@@ -25,7 +25,7 @@ Run `uv run task check` before saying a change is done (the Labs logic tests nee
 
 | Path | What |
 | --- | --- |
-| `app/interfaces/` | what starts: `main` (`create_app`: the Guard middleware, one sub-app per site, the daily purge), `admin` (SQLAdmin: its own app and container, on localhost only, no login; never mount it on the sites), `worker` (sends the queued e-mails), `privacy` (export, delete, purge) |
+| `app/interfaces/` | what starts: `main` (`create_app`: the Guard middleware, one sub-app per site, the daily purge), `admin` (SQLAdmin: its own app and container, on localhost or behind Cloudflare Access, no login of its own; never mount it on the sites), `worker` (sends the queued e-mails), `privacy` (export, delete, purge) |
 | `app/wiring/` | imports and names only: `sites` (routers per site), `tasks`, `admin` (views) |
 | `app/modules/<feature>/` | `contact`, `newsletter`, `blog`, `portfolio`, `seo`: each has only the files it needs among `routes`, `models`, `crud`, `tasks`, `admin` |
 | `app/modules/common/` | what the features share: `deps` (settings, database, content, `render_page`, `Submit`: validation, rate limit and Turnstile for forms), `pages` (`Pages`: one `router.add(...)` gives the route, the sitemap entry, the menu link and the page test), `forms`, `web` (Page, render), `schema` (JSON-LD), `errors`, `admin` |

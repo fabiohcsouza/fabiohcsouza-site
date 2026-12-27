@@ -93,7 +93,7 @@ português fica em `/pt/`. Para mudar uma configuração, ponha essa linha num `
 | `lint`, `types`, `sec`, `templates`, `test` | Ruff, ty, Bandit, djLint e pytest, um por vez |
 | `audit` | vulnerabilidades conhecidas nos pacotes instalados |
 | `i18n` | junta os textos da interface no catálogo em português |
-| `admin` | o admin do banco local, em http://localhost:8003 |
+| `admin` | o admin do banco local, em http://localhost:8004 |
 | `worker` | envia os e-mails da fila, quando `REDIS_URL` está definida ([desenvolvimento](docs/development.md#mail-queue)) |
 | `migration "o que mudou"` | escreve a migration de uma mudança no `models.py` de uma funcionalidade |
 

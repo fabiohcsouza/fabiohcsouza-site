@@ -39,6 +39,10 @@ A series is a post of its own: its index is `content/posts/<series>/<series>.md`
 
 Standalone articles: [`zabbix-grafana`](networks/zabbix-grafana.md), [`fastapi-ssr`](development/fastapi-ssr.md), [`tests-formal-verification`](development/tests-formal-verification.md).
 
+## LLM posts in development
+
+[LLMs in practice](development/llm-harness-series.md) tracks the hand-written harness series, model selection, memory, compaction, caching, libraries and tool-using interfaces.
+
 ## Suggested order for the first nine
 
 The order follows what an article depends on. The first five are the parts of `sip-from-the-wire`, in reading order.

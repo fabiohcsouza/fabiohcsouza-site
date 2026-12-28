@@ -7,6 +7,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 
 ### Added
 
+- Blog: `order:` in a post's front matter sorts the posts of the same day, higher first; the parts of a series
+  still follow `part:`.
+- Blog: the series on LLMs and agent harnesses, as drafts (shown only in development).
 - Blog: a post may have a `cover` (an image in its `assets/`, with `cover_alt` per language) shown under the
   title; every part of the series `sip-tools` has one, a code block drawn in the site's dark theme.
 - Blog: browser tools (SIP URI parser, SIP message parser, SIP flow, SIP response codes, SDP inspector, codec

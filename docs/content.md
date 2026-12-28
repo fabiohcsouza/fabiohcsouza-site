@@ -166,6 +166,9 @@ labs: [sip-flow]             # optional: the tools of other posts it uses; linke
 
 - `category` groups the post at `/category/<key>` and in the share card; a post without one is only in the lists.
   The home of the blog lists the categories that have posts.
+- Lists show the newest `created` date first. Use `order:` when several posts share a date: larger numbers come first.
+  Posts without it use zero. In development, drafts come first when both fields tie. The series still uses `part:`
+  in ascending order, independently of the list.
 - A series index lives at `content/posts/<series>/<series>.md`. Put each part in
   `content/posts/<series>/<slug>/<slug>.md` with its translation and assets beside it. Older parts in standalone
   folders can still name the index with `series:`. The post URL stays `/posts/<slug>`. Each part

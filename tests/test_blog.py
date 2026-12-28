@@ -331,14 +331,35 @@ def test_newsletter_can_be_turned_off(settings, engine):
 
 # ---- categories, series, related posts
 
-def test_category_pages(blog):
+def test_feed_order_and_series_order_are_independent(blog):
+    html = blog.get("/pt/posts").text
+    links = re.findall(r'class="title" href="/pt/posts/([^"]+)"', html)
+    assert links[:2] == ["harness-untrusted-context", "harness-mcp-tools"]
+    assert links.index("first-llm-call") < links.index("llm-harness") < links.index("sip-tools")
+    assert 'class="title" href="/pt/posts/harness-untrusted-context"' in blog.get("/pt/").text
+    series = re.findall(r'class="title" href="/pt/posts/([^"]+)"', blog.get("/pt/posts/llm-harness").text)
+    assert series[:2] == ["first-llm-call", "harness-from-scratch"]
+
+
+def test_category_pages(blog, settings):
+    from fastapi.testclient import TestClient
+
+    from app.interfaces.main import create_app
+
     html = blog.get("/category/web").text
     assert "<h1>Web &amp; Systems</h1>" in html and "/posts/link-or-button" in html and "/posts/file-paths-with-pathlib" not in html
     assert 'href="/category/web" aria-current="page"' in html
-    assert blog.get("/category/ai").status_code == 404  # a category without posts
+    ai = blog.get("/category/ai")
+    assert ai.status_code == 200 and "/posts/first-llm-call" in ai.text
     assert blog.get("/category/nope").status_code == 404
     sitemap = blog.get("/sitemap.xml").text
-    assert "/category/web</loc>" in sitemap and "/category/ai</loc>" not in sitemap
+    assert "/category/web</loc>" in sitemap and "/category/ai</loc>" in sitemap
+    production = TestClient(
+        create_app(settings.model_copy(update={"environment": "production"})),
+        base_url=B_ORIGIN.replace("http", "https"),
+    )
+    assert production.get("/category/ai").status_code == 404
+    assert "/category/ai</loc>" not in production.get("/sitemap.xml").text
     assert 'href="/category/voice"' in blog.get("/posts/reading-a-sip-ladder-488").text  # quiet link on the post
     assert 'href="/category/web"' in blog.get("/posts").text  # the filter works without JavaScript
 

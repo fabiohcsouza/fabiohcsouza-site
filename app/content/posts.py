@@ -5,7 +5,8 @@
                           is written in Portuguese only and this file has the whole front matter
     <series>/<slug>/     folder of a series part, with the same files as a standalone post
 
-Front matter: title, summary, goal, created, updated (the last edit), status (`published` goes live; `draft`, the
+Front matter: title, summary, goal, created, order (higher first on the same day), updated (the last edit), status
+(`published` goes live; `draft`, the
 default, shows only in development), tags, read, repo,
 cover + cover_alt (an image under the title), image (the share image, 1200x630, a file in the folder),
 type (`project` also lists it under Projects > Open Source), series + part (this post is part <part> of the post
@@ -48,6 +49,7 @@ class Front(BaseModel):
     model_config = ConfigDict(extra="ignore", frozen=True)
     title: str = Field(min_length=1, max_length=200)
     created: dt.date
+    order: int = Field(default=0, ge=0)  # higher posts come first on the same day
     updated: dt.date | None = None
     status: Literal["published", "draft"] = "draft"
     type: str = "post"
@@ -91,6 +93,7 @@ class Post:
     folder: Path
     series: Post | None = field(default=None, repr=False, compare=False)  # the series index this post is a part of
     order: int = 0
+    feed_order: int = 0
     image: str | None = None
     cover: Picture | None = None
     thumbnail: Picture | None = None
@@ -208,7 +211,8 @@ def load(root: Path, include_drafts: bool = False) -> Posts:
             status=front.status, type=front.type, tags=sorted({tag(t) for t in front.tags} - {"projects"}),
             read=front.read or max(1, round(versions[source].words / 220)), repo=front.repo, versions=versions, folder=folder,
             cover=cover if front.cover else None, thumbnail=markdown.picture(folder, "posts", "assets/thumbnail.png", {}),
-            order=front.part, image=front.image and f"{markdown.media(folder, 'posts')[1]}/{front.image.removeprefix('assets/')}",
+            order=front.part, feed_order=front.order,
+            image=front.image and f"{markdown.media(folder, 'posts')[1]}/{front.image.removeprefix('assets/')}",
             source=source, project=front.project, category=front.category, labs=front.labs, tool=tool,
             tool_css=bool(tool) and (ASSETS / "css" / "labs" / f"{tool}.css").is_file(),
         )
@@ -228,7 +232,7 @@ def load(root: Path, include_drafts: bool = False) -> Posts:
             index.parts.append(p)
     for p in by_slug.values():
         p.parts.sort(key=lambda x: x.order)
-    newest = sorted(visible, key=lambda p: (p.created, p.slug), reverse=True)
+    newest = sorted(visible, key=lambda p: (p.created, p.feed_order, not p.published, p.slug), reverse=True)
     posts = [p for p in newest if p.type != "project"]
     project_posts = [p for p in newest if p.type == "project"]
 

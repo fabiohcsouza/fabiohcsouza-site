@@ -33,7 +33,7 @@ My portfolio and blog posts.
 | --- | --- |
 | `/` | the work first: featured projects (a card for each with a cover, a row for the rest), the latest posts beside them (with `BLOG=true`) |
 | `/projects`, `/projects/<slug>` | the catalog, with search and category filters; each project has its cover, gallery and a lightbox |
-| `/about`, `/contact`, `/privacy` | who I am, contact, privacy |
+| `/about`, `/contact`, `/privacy`, `/terms` | who I am, contact, privacy, terms of use |
 
 | Blog | |
 | --- | --- |

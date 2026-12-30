@@ -1,6 +1,6 @@
 ---
 title: Privacidade
-lead: "O que o site guarda sobre você e como pedir para apagar."
+lead: "O que o site e os meus bots guardam sobre você e como pedir para apagar."
 ---
 
 Eu sou o Fabio Souza e decido o que acontece com esses dados. Para qualquer assunto desta página, escreva para
@@ -24,6 +24,21 @@ legítimo interesse em manter o site no ar.
 
 **Curtidas.** Só o total de cada post, sem saber quem curtiu.
 
+## Apps e bots
+
+Tenho bots no WhatsApp, como o work-radar, que usam a WhatsApp Cloud API da Meta. Hoje só respondem ao meu número:
+mensagem de outro número é ignorada e não fica salva.
+
+Cada bot guarda as mensagens recebidas e enviadas, o histórico da conversa e as notas que pediram para ele lembrar,
+num banco SQLite no meu servidor. O número de WhatsApp com quem ele fala fica na configuração. Fica tudo ali até você
+pedir para apagar. Base legal: meu legítimo interesse em responder a quem escreve.
+
+Para responder, o bot manda a mensagem, o histórico recente e, quando preciso, as notas salvas para um serviço de IA:
+o Google Gemini, ou o OpenRouter, que repassa para a Anthropic. As mensagens também passam pela Meta, dona do WhatsApp. O que essas empresas guardam segue as políticas delas.
+
+Para apagar os seus dados, escreva para [contact@fabiohcsouza.dev](mailto:contact@fabiohcsouza.dev) com o número do
+WhatsApp. Respondo em até 15 dias e apago os dados desse número do banco do bot.
+
 ## No seu navegador
 
 Um cookie, `theme`, guarda por um ano a escolha de tema claro ou escuro. O navegador também guarda quais posts você
@@ -40,6 +55,8 @@ SDP ou um endereço IP, é processado no seu aparelho e não é enviado ao servi
 | --- | --- | --- | --- |
 | Contabo | o servidor: o banco, a minha caixa de e-mail e o site | hospedagem | Alemanha |
 | Cloudflare | toda visita passa por ela, com o seu IP | entregar o site, barrar robôs, contar visitas | Estados Unidos |
+| Meta | as mensagens enviadas e recebidas pelos bots do WhatsApp | entregar as mensagens | Estados Unidos |
+| OpenRouter, Anthropic, Google | a mensagem, o histórico recente e as notas salvas | escrever as respostas dos bots | Estados Unidos |
 
 Ou seja, os dados saem do Brasil. Não são vendidos nem repassados para mais ninguém.
 
@@ -50,4 +67,4 @@ lugar, saber com quem foram compartilhados e retirar um consentimento que deu. E
 [contact@fabiohcsouza.dev](mailto:contact@fabiohcsouza.dev) e eu respondo em até 15 dias. Você também pode
 reclamar à ANPD, a autoridade brasileira de proteção de dados.
 
-Atualizada em 21 de dezembro de 2026.
+Atualizada em 30 de dezembro de 2026.

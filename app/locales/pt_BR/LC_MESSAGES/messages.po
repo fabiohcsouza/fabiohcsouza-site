@@ -113,7 +113,7 @@ msgid "About"
 msgstr "Sobre"
 
 #: app/modules/common/schema.py:93 app/modules/common/schema.py:94
-#: app/modules/portfolio/routes.py:58 app/static/assets/js/labs/sip-flow.js:671
+#: app/modules/portfolio/routes.py:59 app/static/assets/js/labs/sip-flow.js:671
 #: app/templates/portfolio/contact.html:2
 #: app/templates/portfolio/contact.html:8 app/templates/portfolio/home.html:21
 msgid "Contact"
@@ -133,6 +133,10 @@ msgstr "Blog"
 #: app/modules/portfolio/routes.py:57
 msgid "Privacy"
 msgstr "Privacidade"
+
+#: app/modules/portfolio/routes.py:58
+msgid "Terms"
+msgstr "Termos"
 
 #: app/modules/seo/routes.py:124 app/templates/blog/post.html:34
 msgid "Project"

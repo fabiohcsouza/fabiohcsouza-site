@@ -5,15 +5,19 @@ default language; the Portuguese version sits next to it, and the images in the 
 
 ```
 content/
-  site.yml                    name, role, intro, e-mail, socials, city
+  site.yml                    name, role, intro, e-mail, socials, public URLs, city
   pages/about/                about.md, about.pt.md
   pages/privacy/              privacy.md, privacy.pt.md
+  pages/terms/                terms.md, terms.pt.md
   projects/<slug>/            <slug>.md, <slug>.pt.md, assets/
   posts/<slug>/               <slug>.md, <slug>.pt.md, assets/
 ```
 
 The folder name is the slug: the address of the page (`/projects/sipx`, `/posts/link-or-button`).
 Use `a-z`, `0-9` and `-`. A broken front matter stops the app at start.
+
+Under `urls`, `site.yml` also keeps the addresses given to outside services; no page reads them. Meta asks for
+`privacy`, `terms` and `data_deletion` to set up the WhatsApp app.
 
 Writing rules: [design](design.md#copy).
 
@@ -212,7 +216,7 @@ can answer and the material to collect. Move an outline to `content/posts/` only
 
 ## Pages
 
-`content/pages/about/about.md` and `privacy/privacy.md`, with their `.pt.md`. The front
+`content/pages/about/about.md`, `privacy/privacy.md` and `terms/terms.md`, with their `.pt.md`. The front
 matter holds the short texts the template shows (`title`, `lead`; About also `short`, the line in the blog's side
 column, and `open_to`); the Markdown below it is the body, one `##` heading per block. In their text, `(/contact)`
 links to the portfolio and `(blog:/posts)` to the blog, right in both languages.

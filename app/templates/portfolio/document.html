@@ -1,5 +1,5 @@
 {% extends "layout/base.html" %}
-{% set fields, html = c.page("privacy", p.lang, p.url) %}
+{% set fields, html = c.page(p.path.lstrip("/"), p.lang, p.url) %}
 {% set title = fields.title %}
 {% set description = fields.lead %}
 {% set main_class = "doc prose" %}

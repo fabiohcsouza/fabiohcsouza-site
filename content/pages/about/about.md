@@ -1,7 +1,7 @@
 ---
 title: Hey, I'm Fabio Souza
-lead: "I'm a voice engineer and software developer. I've worked in telecom since 2018 and I'm currently at net2phone Brazil, part of IDT Corporation."
-short: "I'm a voice engineer and software developer. I've worked in telecom since 2018 and I'm currently at net2phone Brazil, part of IDT Corporation."
+lead: "I'm a network/VoIP engineer and software developer. I've worked in telecom since 2018 and I'm currently at net2phone Brazil, part of IDT Corporation."
+short: "I'm a network/VoIP engineer and software developer. I've worked in telecom since 2018 and I'm currently at net2phone Brazil, part of IDT Corporation."
 open_to: "Need help with something? [Talk to me](/contact)."
 ---
 

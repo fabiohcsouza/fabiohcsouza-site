@@ -33,7 +33,7 @@ Meu portfólio e posts do blog.
 | --- | --- |
 | `/` | o trabalho primeiro: projetos em destaque (card para quem tem capa, linha para os outros), os posts mais recentes ao lado (com `BLOG=true`) |
 | `/projects`, `/projects/<slug>` | o catálogo, com busca e filtros por categoria; cada projeto tem capa, galeria e lightbox |
-| `/about`, `/contact`, `/privacy` | quem sou, contato, privacidade |
+| `/about`, `/contact`, `/privacy`, `/terms` | quem sou, contato, privacidade, termos de uso |
 
 | Blog | |
 | --- | --- |

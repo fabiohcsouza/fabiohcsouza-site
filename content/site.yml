@@ -2,10 +2,10 @@
 name: Fabio Souza
 role:                   # the home, footer, page descriptions and structured data
   en: Network & VoIP Engineer, Software Developer
-  pt: Network & VoIP Engineer, Software Developer
+  pt: Engenheiro de Redes/VoIP e Desenvolvedor de Software
 intro:                  # the home, under the name: one or two lines
-  en: "I'm a voice engineer and software developer. I've worked in telecom since 2018 and I'm currently at net2phone Brazil, part of IDT Corporation."
-  pt: "Sou engenheiro de voz e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
+  en: "I'm a network/VoIP engineer and software developer. I've worked in telecom since 2018 and I'm currently at net2phone Brazil, part of IDT Corporation."
+  pt: "Sou engenheiro de redes/VoIP e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
 company: net2phone Brazil (IDT Corporation)
 location:
   en: São Paulo, Brazil
@@ -16,6 +16,10 @@ socials:
   github: https://github.com/fabiohcsouza
   linkedin: https://www.linkedin.com/in/fabiohcsouza
   whatsapp: https://wa.me/5511998407736
+urls:                   # public addresses given to outside services, English only (docs/content.md)
+  privacy: https://fabiohcsouza.dev/privacy
+  terms: https://fabiohcsouza.dev/terms
+  data_deletion: https://fabiohcsouza.dev/privacy#apps-and-bots
 city: São Paulo        # structured data (schema.org) and the footer
 country: BR
 knows_about:            # schema.org structured data (knowsAbout): the specific things, no generic ones

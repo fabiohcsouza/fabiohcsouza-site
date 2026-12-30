@@ -1,7 +1,7 @@
 """content/: the source of both sites, read once at start (reload in dev).
 
     content/site.yml                    owner: name, e-mail, socials (data, not prose)
-    content/pages/<name>/<name>.md      a page (about, privacy) in English: front matter fields + Markdown body
+    content/pages/<name>/<name>.md      a page (about, privacy, terms) in English: front matter fields + Markdown body
     content/pages/<name>/<name>.pt.md   the same page in Portuguese; images in content/pages/<name>/assets/
     content/projects/                   the portfolio's projects (app.content.projects)
     content/posts/                      the blog's posts, the browser tools among them (app.content.posts)

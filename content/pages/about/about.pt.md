@@ -1,7 +1,7 @@
 ---
 title: Oi, eu sou o Fabio Souza
-lead: "Sou engenheiro de voz e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
-short: "Sou engenheiro de voz e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
+lead: "Sou engenheiro de redes/VoIP e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
+short: "Sou engenheiro de redes/VoIP e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
 open_to: "Precisando de ajuda com algo? [Fale comigo](/contact)."
 ---
 

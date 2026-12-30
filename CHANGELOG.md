@@ -10,6 +10,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 - Terms of use at `/terms`, in both languages, for the sites and the WhatsApp bots, and an "Apps and bots" section
   on the privacy page saying what a bot keeps and how to ask for it to be deleted (`/privacy#apps-and-bots`,
   `/pt/privacy#apps-e-bots`).
+- `content/site.yml` keeps the public addresses given to Meta (`urls`), and the deploy guide says how the WhatsApp
+  webhook is routed; the site does not serve it.
 - Blog: `order:` in a post's front matter sorts the posts of the same day, higher first; the parts of a series
   still follow `part:`.
 - Blog: the series on LLMs and agent harnesses, as drafts (shown only in development).

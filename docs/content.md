@@ -5,7 +5,7 @@ default language; the Portuguese version sits next to it, and the images in the 
 
 ```
 content/
-  site.yml                    name, role, intro, e-mail, socials, city
+  site.yml                    name, role, intro, e-mail, socials, public URLs, city
   pages/about/                about.md, about.pt.md
   pages/privacy/              privacy.md, privacy.pt.md
   pages/terms/                terms.md, terms.pt.md
@@ -15,6 +15,10 @@ content/
 
 The folder name is the slug: the address of the page (`/projects/sipx`, `/posts/link-or-button`).
 Use `a-z`, `0-9` and `-`. A broken front matter stops the app at start.
+
+Under `urls`, `site.yml` also keeps the addresses given to outside services; no page reads them. Meta asks for
+`privacy`, `terms` and `data_deletion` to set up the WhatsApp app. `webhook` is reserved for the WhatsApp bot and
+is not served by this site ([deploy](deploy.md#1-cloudflare)).
 
 Writing rules: [design](design.md#copy).
 

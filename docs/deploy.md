@@ -20,10 +20,6 @@ the [admin](#admin) goes on it only behind Cloudflare Access. How the containers
 
 - **Tunnel**, public hostnames: `fabiohcsouza.dev` and `www.fabiohcsouza.dev` to `http://localhost:8001`;
   `blog.fabiohcsouza.dev` to `http://localhost:8002`. The app redirects `www`.
-- **Webhook**, `fabiohcsouza.dev/webhook`, for the WhatsApp bot (work-radar). The site has no handler for it. Add a
-  route on the tunnel for `fabiohcsouza.dev` with path `^/webhook$`, above the site's, to a free port on the VPS
-  (`8005` here; `8001` there is the portfolio). While the bot runs on my machine, forward that port to it with
-  `ssh -N -R 8005:127.0.0.1:8001 <user>@<vps>`. Once it runs on the VPS, it listens on `8005` and the route stays.
 - **Turnstile** (anti-bot on the forms): add a widget for both hostnames, *Managed* mode. Its two keys go in `.env`.
 - **Rate limit** (Security > WAF): 100 requests in 10 s per IP, block for 10 s, on the three hostnames.
 - **Web Analytics** (optional, no cookies): add the hostnames with manual setup; the snippet's token goes in `.env`.

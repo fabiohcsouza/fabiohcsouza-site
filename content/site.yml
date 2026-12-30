@@ -20,7 +20,6 @@ urls:                   # public addresses given to outside services, English on
   privacy: https://fabiohcsouza.dev/privacy
   terms: https://fabiohcsouza.dev/terms
   data_deletion: https://fabiohcsouza.dev/privacy#apps-and-bots
-  webhook: https://fabiohcsouza.dev/webhook   # not served by this site (docs/deploy.md)
 city: São Paulo        # structured data (schema.org) and the footer
 country: BR
 knows_about:            # schema.org structured data (knowsAbout): the specific things, no generic ones

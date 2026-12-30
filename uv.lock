@@ -475,7 +475,7 @@ wheels = [
 
 [[package]]
 name = "fabiohcsouza-site"
-version = "1.21.46"
+version = "1.21.47"
 source = { virtual = "." }
 dependencies = [
     { name = "alembic" },

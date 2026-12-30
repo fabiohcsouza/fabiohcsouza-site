@@ -17,8 +17,7 @@ The folder name is the slug: the address of the page (`/projects/sipx`, `/posts/
 Use `a-z`, `0-9` and `-`. A broken front matter stops the app at start.
 
 Under `urls`, `site.yml` also keeps the addresses given to outside services; no page reads them. Meta asks for
-`privacy`, `terms` and `data_deletion` to set up the WhatsApp app. `webhook` is reserved for the WhatsApp bot and
-is not served by this site ([deploy](deploy.md#1-cloudflare)).
+`privacy`, `terms` and `data_deletion` to set up the WhatsApp app.
 
 Writing rules: [design](design.md#copy).
 

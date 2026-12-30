@@ -166,3 +166,8 @@ def test_export_then_forget_a_person(engine, settings, capsys):
     with Session(engine) as s:
         assert [x.email for x in s.exec(select(Lead))] == ["other@x.dev"]
         assert not s.exec(select(Subscriber)).all() and not s.exec(select(Delivery)).all()
+
+
+def test_privacy_keeps_the_addresses_given_to_meta(portfolio):
+    assert 'id="apps-and-bots"' in portfolio.get("/privacy").text
+    assert 'id="apps-e-bots"' in portfolio.get("/pt/privacy").text

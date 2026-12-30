@@ -54,7 +54,8 @@ router.add("/projects/{slug}", "portfolio/project.html", endpoint=project_page, 
            lastmod=lambda c, slug: c.project_page(slug).updated)
 router.link(N_("Blog"), "/", site="blog", footer=False)  # shown only with BLOG=true (Page.shows)
 router.add("/about", "portfolio/about.html", menu=N_("About"))
-router.add("/privacy", "portfolio/privacy.html", menu=N_("Privacy"), header=False)
+router.add("/privacy", "portfolio/document.html", menu=N_("Privacy"), header=False)
+router.add("/terms", "portfolio/document.html", menu=N_("Terms"), header=False)
 router.add("/contact", "portfolio/contact.html", endpoint=contact_page, menu=N_("Contact"))
 
 for old, new in {"/projetos": "/projects", "/sobre": "/about", "/servicos": "/contact", "/contato": "/contact"}.items():

@@ -11,9 +11,9 @@ gallery:
     alt: O editor visual de automações com uma regra de três nós, um gatilho quando o BA sai do SLA, um filtro para BAs com chamado no Jira e uma ação que comenta nesse chamado.
 ---
 
-O ABR System é uma aplicação interna para os BAs (boletins de alteração) de interconexão da
-[ABR Telecom](https://www.abrtelecom.com.br/servicos/outras-solucoes/ba%27s-de-interconexao). O objetivo é uma equipe
-de operação tratar num lugar só os BAs que abriu e os que recebeu, com os prazos à vista.
+O Sistema ABR é uma aplicação interna para os BAs (boletins de alteração/anormalidade) de interconexão da [ABR
+Telecom](https://www.abrtelecom.com.br/servicos/outras-solucoes/ba%27s-de-interconexao). O objetivo é uma equipe de
+operação tratar num lugar só os BAs que abriu e os que recebeu, acompanhando os prazos.
 
 ## O que entrega
 
@@ -26,11 +26,10 @@ de operação tratar num lugar só os BAs que abriu e os que recebeu, com os pra
 ## Arquitetura
 
 O backend é em Python, com FastAPI, SQLModel e Alembic. Ele lê os BAs pelo web service SOAP da ABR, guarda uma cópia
-local e registra cada mudança como evento. As páginas são renderizadas no servidor; Preact com TypeScript entra só
-nos gráficos, nos diálogos e no editor de automações.
+local e registra cada mudança como evento. As páginas são renderizadas no servidor; Preact com TypeScript entra só nos
+gráficos, nos diálogos e no editor de automações.
 
 ## Desafios
 
-Testar sem encostar em BA de verdade: no desenvolvimento a aplicação roda offline contra versões simuladas da ABR, do
-Jira e do Slack. Uma regra de automação roda uma vez por evento, e uma ação que falha é repetida um número limitado de
-vezes.
+Testar sem mexer em BA de verdade: no desenvolvimento a aplicação roda offline contra versões simuladas da ABR, do Jira
+e do Slack.

@@ -10,7 +10,7 @@ FS.on(function () {
     if (v.typeMismatch) return FS.t("Enter a valid email.");
     if (v.tooShort) return FS.t("Write at least {n} characters.").replace("{n}", el.minLength);
     if (v.tooLong) return FS.t("Use at most {n} characters.").replace("{n}", el.maxLength);
-    if (v.patternMismatch) return FS.t("Use digits only, at least 8.");
+    if (v.patternMismatch) return FS.t("Use at least 8 digits.");
     return "";
   }
 
@@ -72,7 +72,7 @@ FS.on(function () {
         if (res.status === 403 && window.turnstile) window.turnstile.reset(); // a token works once: get a new one
         if (res.status === 429) say(FS.t("Too many tries. Wait a minute and try again."));
         else if (res.status === 422) say(FS.t("Check the fields and try again."));
-        else say(FS.t("Something went wrong. Try again or send an e-mail."));
+        else say(FS.t("Something went wrong. Try again or send an email."));
       }, function () {
         button.disabled = false;
         say(FS.t("No connection. Try again."));

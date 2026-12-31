@@ -20,38 +20,25 @@ gallery:
   - image: assets/wallpapers.jpg
     alt: "The Wallpapers tab: the picture under the cursor and the colors found in it."
 repo: https://github.com/fabiohcsouza/dotfiles
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
-The configuration of my machine: Arch Linux with Hyprland, zsh, Helix, Neovim, Zellij and Alacritty. The goal is to
-set up a new machine with one command.
+The configuration of my machine: Arch Linux with Hyprland, zsh, Helix, Neovim, Zellij and Alacritty. The goal is to set
+up a new machine with one command.
 
 ## What it delivers
 
-- `install.sh` installs the packages, creates the links, applies the theme and starts the services
-- `dots` for day-to-day use: pull, apply, see the status and open the documentation
-- `theme <name>` recolors the terminal, shell, editors and desktop from 24 palettes
-- The Windows side and the configuration of my AI agents
-
-## Docs
-
-11 guides in `docs/`, with screenshots: desktop, shell, terminal, editors, themes, scripts, AI, WSL, infra, Noctalia
-and Cloudflare. On the desktop, the menus panel searches them (`Super+F1`).
-
-The Infra guide covers this machine, the VPS, Cloudflare and the vault. The Cloudflare guide covers the domains, the
-tunnel, the Worker, R2 and how a project goes live.
-
-## Releases
-
-The latest release is v0.0.6, on GitHub, with notes on what changed and how to upgrade. The code is under the MIT
-license.
+- A script that installs the packages, creates the links, applies the theme and starts the services
+- One command for the day to day: pull updates, apply changes, check status and open the documentation
+- Theme switching that recolors the terminal, shell, editors and desktop from over 20 palettes
+- The Windows setup and the configuration of my AI agents
+- Guides with screenshots, searchable from the desktop menu
 
 ## Architecture
 
-Each folder at the root is a GNU Stow package linked into `$HOME`, with no framework around it. On WSL the same
-packages go in without the desktop.
+Each folder at the root is a GNU Stow package linked into the home directory, with no framework around it. On WSL the
+same packages go in without the desktop. Each step of the setup can run again, or alone.
 
 ## Challenges
 
-Stow links file by file, so what programs write at runtime does not land in the repository. Each step of
-`install.sh` can run again and on its own.
+Stow links file by file, so what programs write at runtime does not land in the repository.

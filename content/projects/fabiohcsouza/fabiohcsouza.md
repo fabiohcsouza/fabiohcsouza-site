@@ -15,26 +15,28 @@ gallery:
     alt: The SIP call flow tool in a blog post, with the ladder of a call answered with 486 Busy Here and, below it, the details and the text of the INVITE.
 repo: https://github.com/fabiohcsouza/fabiohcsouza-site
 site: https://fabiohcsouza.dev
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 This site and the blog. The goal is to have the portfolio and the blog in the same code, in Portuguese and English.
-The code is open.
 
 ## What it delivers
 
 - A portfolio with projects and a gallery of screenshots
 - A blog with categories, series and tools that run in the browser
-- A contact form and a newsletter with e-mail confirmation
+- A contact form and a newsletter with email confirmation
 
 ## Architecture
 
-FastAPI with Jinja2, with the pages rendered on the server. The content is Markdown with front matter validated by
-Pydantic. The data lives in SQLite, and a Taskiq worker sends the e-mails from a queue in Redis. CSS and JavaScript
-are plain files, with no build step. It runs in Docker on a VPS, behind a Cloudflare Tunnel.
+FastAPI and Jinja2, with the pages rendered on the server. The content is Markdown with front matter validated by
+Pydantic. The data lives in SQLite, and a Taskiq worker sends the emails from a queue in Redis. CSS and JavaScript are
+plain files, with no build step. It runs in Docker on a VPS, behind a Cloudflare Tunnel.
 
 ## Challenges
 
-Two sites and two languages without duplicating a route: the `Host` header picks the site and the `/pt` prefix the
-language. A page is declared in one line, which creates the route, the sitemap entry, the menu link and the test.
-There is no inline script or style, so the Content-Security-Policy allows only the site itself.
+Two sites and two languages without duplicating a route: the Host header picks the site and the `/pt` prefix picks the
+language.
+
+Keeping the route, the sitemap, the menu and the test in step: one line declares a page.
+
+A strict Content-Security-Policy: there is no inline script or style.

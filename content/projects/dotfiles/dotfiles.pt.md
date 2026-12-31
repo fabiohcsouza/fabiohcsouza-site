@@ -17,34 +17,22 @@ gallery:
     alt: "A aba Wallpapers: a imagem sob o cursor e as cores encontradas nela."
 ---
 
-A configuração da minha máquina: Arch Linux com Hyprland, zsh, Helix, Neovim, Zellij e Alacritty. O objetivo é
-montar uma máquina nova com um comando.
+A configuração da minha máquina: Arch Linux com Hyprland, zsh, Helix, Neovim, Zellij e Alacritty. O objetivo é montar
+uma máquina nova com um comando.
 
 ## O que entrega
 
-- `install.sh` instala os pacotes, cria os links, aplica o tema e sobe os serviços
-- `dots` para o dia a dia: puxar, aplicar, ver o status e abrir a documentação
-- `theme <nome>` recolore terminal, shell, editores e desktop a partir de 24 paletas
-- O lado do Windows e a configuração dos meus agentes de IA
-
-## Documentação
-
-11 guias em `docs/`, com telas: desktop, shell, terminal, editores, temas, scripts, IA, WSL, infra, Noctalia e
-Cloudflare. No desktop, o painel de menus pesquisa essas páginas (`Super+F1`).
-
-O guia de infra cobre esta máquina, a VPS, a Cloudflare e o vault. O da Cloudflare cobre os domínios, o túnel, o
-Worker, o R2 e como um projeto vai para o ar.
-
-## Releases
-
-A última release é a v0.0.6, no GitHub, com notas do que mudou e de como atualizar. O código está sob a licença MIT.
+- Um script que instala os pacotes, cria os links, aplica o tema e sobe os serviços
+- Um comando para o dia a dia: puxar atualizações, aplicar mudanças, ver o status e abrir a documentação
+- Troca de tema que recolore terminal, shell, editores e desktop com mais de 20 paletas
+- Configuração do Windows e dos meus agentes de IA
+- Guias com screenshots, pesquisáveis pelo menu do desktop
 
 ## Arquitetura
 
-Cada pasta da raiz é um pacote do GNU Stow ligado no `$HOME`, sem framework em volta. No WSL os mesmos pacotes entram
-sem o desktop.
+Cada pasta da raiz é um pacote do GNU Stow linkado na home, sem framework por cima. No WSL os mesmos pacotes entram sem
+o desktop. Cada etapa da instalação pode rodar de novo, ou sozinha.
 
 ## Desafios
 
-O Stow liga arquivo por arquivo, para o que os programas gravam em tempo de execução não cair no repositório. Cada
-etapa do `install.sh` pode rodar de novo e também sozinha.
+O Stow cria links arquivo por arquivo, para que o que os programas gravam durante o uso não acabe no repositório.

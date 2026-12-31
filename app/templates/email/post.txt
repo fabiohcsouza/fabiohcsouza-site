@@ -5,5 +5,5 @@ Subject: {{ title }}
 {{ _("Read it:") }} {{ url }}
 
 --
-{% trans %}You get this because you subscribed to new posts on {{ blog }}.{% endtrans %}
+{% trans %}You're getting this because you subscribed to new posts on {{ blog }}.{% endtrans %}
 {{ _("Unsubscribe:") }} {{ unsub }}

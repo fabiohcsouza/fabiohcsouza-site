@@ -19,29 +19,30 @@ gallery:
   - image: assets/stress.png
     alt: The stress example running a 100,000-row table, a log at 5,000 lines per second, charts and a Markdown panel, with the frame meter at the top.
 repo: https://github.com/fabiohcsouza/tuitela
+docs: https://fabiohcsouza.github.io/tuitela/
 pypi: https://pypi.org/project/tuitela/
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
-tuitela is a Python library for terminal interfaces. The goal is to write a terminal app with a model, an `update`
-and a `view`, on the standard library alone.
+tuitela is a Python library for terminal interfaces. The goal is to write a terminal app separating model, state updates
+and interface, on the standard library alone. The terminal UI of [icmpx](/projects/icmpx) is made with tuitela.
 
 ## What it delivers
 
-- Layout, forms, lists, tables and trees, Markdown, charts, canvas, images and diagrams
+- Layout, forms, lists, tables and trees
+- Markdown, charts, canvas, images and diagrams
 - A modal editor in the style of Vim and a node editor
-- Dialogs, background jobs with progress and cancel, mouse and 13 themes
-- A `Tester` that runs the app without a terminal and a gallery with 64 pages: `uvx tuitela`
+- Dialogs, background jobs with progress and cancel, mouse and themes
+- Automated tests without a terminal and an interactive component gallery
 
 ## Architecture
 
-The state is a frozen dataclass. A key, a click, a timer or a finished job becomes a message, `update` returns the
-next model and `view` draws the model as a tree of widgets.
+The state is immutable. A key, a click, a timer or a finished job becomes a message that produces the next model, which
+is then drawn as a tree of widgets.
 
 ## Challenges
 
-Only the terminal cells that changed are written, and lists and tables draw only the visible rows. A widget such as
-`Input(m.draft)` takes its state straight from the model: the App finds where that state lives and writes the value
-back, with no binding code.
+Updating the model without binding code: a widget takes its state straight from the model, and the library finds where
+that state lives and writes the value back.
 
-The terminal UI of [icmpx](/projects/icmpx) is made with tuitela.
+Drawing fast: only the cells that changed are written, and lists and tables draw only the visible rows.

@@ -32,7 +32,7 @@ A developer building a desktop app with a background engine: after reading, they
 
 ## References to check
 
-- Sonare: https://github.com/fabiohcsouza/sonare, website https://fabiohcsouza.github.io/sonare/
+- Sonare: https://github.com/fabiohcsouza/sonare, website https://sonare.fabiohcsouza.dev/
 - Python `threading`, `queue` and `asyncio` documentation: https://docs.python.org/3/
 - BeeWare Briefcase: https://briefcase.readthedocs.io/
 

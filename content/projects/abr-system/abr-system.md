@@ -19,14 +19,14 @@ gallery:
     alt: The visual automation editor with a rule of three nodes, a trigger when a ticket leaves the SLA, a filter for tickets with a linked Jira issue and an action that comments on that issue.
 ---
 
-ABR System is an internal application for the interconnection BAs (change tickets) of
-[ABR Telecom](https://www.abrtelecom.com.br/servicos/outras-solucoes/ba%27s-de-interconexao). The goal is for an
-operations team to handle in one place the BAs it opened and the ones it received, with the deadlines in view.
+ABR System is an internal application for the interconnection BAs (change & abnormality tickets) of [ABR
+Telecom](https://www.abrtelecom.com.br/servicos/outras-solucoes/ba%27s-de-interconexao). The goal is for an operations
+team to handle in one place the BAs it opened and the ones it received, with the deadlines in view.
 
 ## What it delivers
 
 - Open, change, reopen and close BAs, one at a time or in bulk
-- Integration with Jira, e-mail and Slack
+- Integration with Jira, email and Slack
 - SLA tracking with escalation
 - Automations drawn in a visual editor, with a trigger, conditions and actions
 - A dashboard with charts, permissions per resource and an audit log
@@ -34,10 +34,9 @@ operations team to handle in one place the BAs it opened and the ones it receive
 ## Architecture
 
 The backend is Python, with FastAPI, SQLModel and Alembic. It reads the BAs through ABR's SOAP web service, keeps a
-local copy and records each change as an event. Pages are rendered on the server; Preact with TypeScript is used only
-in the charts, the dialogs and the automation editor.
+local copy and records each change as an event. Pages are rendered on the server; Preact with TypeScript is used only in
+the charts, the dialogs and the automation editor.
 
 ## Challenges
 
-Testing without touching a real BA: in development the application runs offline against simulated ABR, Jira and
-Slack. An automation rule runs once per event, and an action that fails is retried a limited number of times.
+Testing without touching a real BA: in development the application runs offline against simulated ABR, Jira and Slack.

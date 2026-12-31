@@ -11,25 +11,25 @@ gallery:
     alt: A página de revisão no celular, com baralhos de Cálculo I, estruturas de dados e economia.
 ---
 
-A Grade Livre é uma curadoria de cursos abertos no YouTube, de USP, Unicamp, Univesp, UFMG, MIT, Stanford e outros.
-O objetivo é pôr em ordem cursos que ficam espalhados em canais e playlists. O site só indexa; os vídeos continuam no
-YouTube e são dos autores.
+A Grade Livre é uma curadoria de cursos abertos no YouTube, de USP, Unicamp, Univesp, UFMG, MIT, Stanford e outros. O
+objetivo é organizar cursos que ficam espalhados em canais e playlists. O site só indexa; os vídeos continuam no YouTube
+e são dos autores.
 
-São 2.826 materiais, 46 trilhas e 442 cards de revisão.
+São mais de 2.800 materiais, mais de 40 trilhas e mais de 400 cards de revisão.
 
 ## O que entrega
 
 - Busca no catálogo inteiro, com filtros
-- Trilhas de estudo com progresso, em que cada etapa aponta para um curso
+- Trilhas de estudo com progresso
 - Mapa de disciplinas na ordem de estudo
 - Revisão com repetição espaçada e baralhos para o Anki
 
 ## Arquitetura
 
-O catálogo é YAML validado com JSON Schema, um arquivo por material. O Astro gera uma página estática para cada
-trilha, disciplina e material, e o FastAPI serve o resultado. Busca, filtros e mapa rodam no navegador.
+O catálogo é YAML validado com JSON Schema, um arquivo por material. O Astro gera uma página estática para cada trilha,
+disciplina e material, e o FastAPI serve o resultado. Busca, filtros e mapa rodam no navegador.
 
 ## Desafios
 
-O catálogo depende de vídeos que outras pessoas podem apagar, então o CI confere os links toda semana. Se o YAML
-estiver inválido, o build mantém o último site bom.
+O catálogo depende de vídeos que outras pessoas podem apagar, então o CI confere os links toda semana. Se o YAML estiver
+inválido, o build mantém a última versão válida.

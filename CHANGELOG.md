@@ -52,6 +52,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 
 ### Changed
 
+- Projects: shorter texts, without commands or version numbers, and a link to the published docs on the pages of
+  Ardor, icmpx, simple-phone, sipx and tuitela. Sonare links to its own domain.
+- About: "What I do" and "What I build" are one section, rewritten, without the link to this repository.
+- Privacy, terms, e-mails and interface texts reworded in both languages; dated 31 December 2026.
 - The home and the About page say network and VoIP engineer, not voice engineer.
 - Code layout after [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate): `interfaces/`, `modules/`
   (one folder per feature), `infrastructure/` and `wiring/` ([layers](docs/architecture.md#layers)). The app's address is
@@ -81,6 +85,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 
 ### Removed
 
+- Projects: the `self-hosted` and Store POS pages.
 - The Services and Series pages (`/services` goes to Contact).
 - The fixed `og-portfolio.png` and `og-blog.png` images (replaced by generated cards).
 - Old templates (`portfolio/_about.html`, `ui/project_item.html`) and the project screenshots of the previous design.

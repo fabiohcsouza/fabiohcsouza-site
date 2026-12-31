@@ -20,12 +20,12 @@ fizer isso.
 ## Sem garantia
 
 Tudo é oferecido como está e pode sair do ar, mudar ou acabar sem aviso. O que eu escrevo e o que as ferramentas
-mostram pode ter erros, e as respostas dos bots são escritas por IA: confira antes de agir com base nisso. Não me
+mostram podem ter erros. As respostas dos bots são escritas por IA. Confira antes de agir com base nisso. Não me
 responsabilizo por danos causados pelo uso dos sites, das ferramentas ou dos bots, até onde a lei permite.
 
 ## Privacidade e contato
 
 O que faço com os dados está na [página de privacidade](/privacy). Posso mudar esta página, e a data abaixo mostra
-quando. Dúvidas: escreva para [contact@fabiohcsouza.dev](mailto:contact@fabiohcsouza.dev).
+a última atualização. Dúvidas: escreva para [contact@fabiohcsouza.dev](mailto:contact@fabiohcsouza.dev).
 
-Atualizados em 30 de dezembro de 2026.
+Atualizados em 31 de dezembro de 2026.

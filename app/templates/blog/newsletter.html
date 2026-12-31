@@ -3,24 +3,24 @@
     mail scanners open every link, so only the POST confirms or unsubscribes (app.modules.newsletter.routes). -#}
 {% extends "layout/base.html" %}
 {% set title = _("Newsletter") %}
-{% set description = _("Get new posts by e-mail.") %}
+{% set description = _("Get new posts by email.") %}
 {% set noindex = state not in ("form", "sent") %}
 {% block main %}
     <h1>{{ _("Newsletter") }}</h1>
 {% if state in ("form", "sent") %}
-    <p class="lead">{{ _("Get new posts by e-mail.") }}</p>
+    <p class="lead">{{ _("Get new posts by email.") }}</p>
 {% if state == "sent" %}
-    <p class="thanks shown" role="status">{{ _("Open the link in the e-mail I just sent to confirm your subscription.") }}</p>
+    <p class="thanks shown" role="status">{{ _("Open the link in the email I just sent to confirm your subscription.") }}</p>
 {% endif %}
 {{ ui.newsletter(p) }}
-    <p class="muted">{% trans rss=p.url("/rss.xml"), privacy=p.url("/privacy", site="portfolio") %}You confirm by e-mail first, and every e-mail has a link to unsubscribe. Prefer a feed reader? Use the <a href="{{ rss }}">RSS feed</a>. What is kept: <a href="{{ privacy }}">privacy</a>.{% endtrans %}</p>
+    <p class="muted">{% trans rss=p.url("/rss.xml"), privacy=p.url("/privacy", site="portfolio") %}You confirm by email first, and every email has a link to unsubscribe. Prefer a feed reader? Use the <a href="{{ rss }}">RSS feed</a>. What is kept: <a href="{{ privacy }}">privacy</a>.{% endtrans %}</p>
 {% elif state in ("confirm", "unsubscribe") %}
-    <p class="lead">{{ _("Confirm your subscription?") if state == "confirm" else _("Stop getting new posts by e-mail?") }}</p>
+    <p class="lead">{{ _("Confirm your subscription?") if state == "confirm" else _("Stop getting new posts by email?") }}</p>
     <form method="post" action="{{ p.url(('/subscribe/confirm' if state == 'confirm' else '/unsubscribe') ~ '?id=' ~ id ~ '&t=' ~ t) }}">
       <button type="submit">{{ _("Yes, subscribe me") if state == "confirm" else _("Yes, unsubscribe me") }}</button>
     </form>
 {% elif state == "confirmed" %}
-    <p class="lead">{{ _("Subscribed. New posts will arrive by e-mail.") }}</p>
+    <p class="lead">{{ _("Subscribed. New posts will arrive by email.") }}</p>
 {% elif state == "unsubscribed" %}
     <p class="lead">{{ _("Unsubscribed. Your address was deleted.") }}</p>
 {% else %}

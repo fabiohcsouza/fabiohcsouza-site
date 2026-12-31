@@ -8,7 +8,7 @@ Uso o Sonare para fazer uma chamada de teste e ver quais mensagens e qual mídia
 
 ## Instalação
 
-A [última release](https://github.com/fabiohcsouza/sonare/releases/latest) tem `.msi` e `.zip` portátil para Windows, `.dmg` para macOS com chip Apple e `.AppImage` para Linux. Eles não são assinados, então o Windows e o macOS avisam na primeira execução. O [guia de instalação](https://fabiohcsouza.github.io/sonare/pt-BR/installation/) mostra onde liberar.
+A [última release](https://github.com/fabiohcsouza/sonare/releases/latest) tem `.msi` e `.zip` portátil para Windows, `.dmg` para macOS com chip Apple e `.AppImage` para Linux. Eles não são assinados, então o Windows e o macOS avisam na primeira execução. O [guia de instalação](https://sonare.fabiohcsouza.dev/pt-BR/installation/) mostra onde liberar.
 
 Com o [uv](https://docs.astral.sh/uv/), rodo direto do PyPI:
 
@@ -77,4 +77,4 @@ Depois de algumas execuções, a tela inicial mostra se os códigos SIP finais o
 
 ## Referências
 
-- [Instalação do Sonare](https://fabiohcsouza.github.io/sonare/pt-BR/installation/) e [guia de uso](https://fabiohcsouza.github.io/sonare/pt-BR/user-guide/)
+- [Instalação do Sonare](https://sonare.fabiohcsouza.dev/pt-BR/installation/) e [guia de uso](https://sonare.fabiohcsouza.dev/pt-BR/user-guide/)

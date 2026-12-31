@@ -8,32 +8,34 @@ tags: [python, sip, sdp, rtp, asyncio, cli]
 featured: true
 priority: 80
 repo: https://github.com/fabiohcsouza/sipx
+docs: https://fabiohcsouza.github.io/sipx/
 pypi: https://pypi.org/project/sipx/
 labs: [sip-message-parser, sip-uri-parser]
 cover: assets/code.png
 cover_alt: A Python example with sipx, calling 700 as extension 1001, sending the DTMF digits 42# and printing the status and the setup time of the call.
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
-sipx is a SIP library for Python with a command line on top. The goal is to send SIP from a script in a few lines and
-to write SIP tests as Python code. It has no runtime dependencies.
+sipx is a SIP library for Python with a command line on top. The goal is to send SIP from a script in a few lines and to
+write SIP tests as Python code. It has no runtime dependencies.
 
 ## What it delivers
 
-- `AsyncUserAgent`, client and server on the same socket: registration, calls, transfer, messages, presence and BLF
+- Client and server on the same socket: registration, calls, transfer, messages, presence and BLF
 - RTP with G.711, RTCP and DTMF, and a report of each call
 - Digest authentication, over UDP, TCP and TLS
-- On the command line, `sipx call` with the ladder of the call, `sipx answer`, and `sipx send`, which sends a SIP message from a file exactly as written
-- SIP tests in Python with `sipx run`, and `sipx bench`, a terminal editor to write and run them
+- Command-line interface to place calls with the SIP ladder, answer calls and send a SIP message from a file exactly as
+  written
+- Running SIP tests written in Python and a terminal editor to write and run them
 
 ## Architecture
 
-The protocol core does no I/O: messages, SDP, transactions, dialogs, authentication and RTP. Around it are the UDP, TCP
-and TLS transports and the asyncio agent. The core is tested without a network, and a lab with Asterisk and SIPp in
-Docker runs the examples.
+The protocol core does no I/O: messages, SDP, transactions, dialogs, authentication and RTP. Around it are the
+transports and the asyncio agent. The core is tested without a network, and a lab with Asterisk and SIPp in Docker runs
+the examples.
 
 ## Challenges
 
 Following RFC 3261 and its extensions where a real network needs it: UDP retransmission with T1/T2 backoff, the
-automatic ACK of a non-2xx response, rport and PRACK. G.711 is written in Python because `audioop` left the standard
-library in 3.13. Version 5 is a rewrite, and its API is not the one of version 4.
+automatic ACK of a non-2xx response, rport and PRACK. G.711 is written in Python because the audio module left the
+standard library.

@@ -17,19 +17,19 @@ gallery:
     alt: The review page on a phone, listing card decks for Calculus I, data structures and economics.
 site: https://gradelivre.dev
 repo: https://github.com/fabiohcsouza/grade-livre
-updated: 2026-12-23
+updated: 2026-12-27
 ---
 
 Grade Livre is a curation of open courses on YouTube, from USP, Unicamp, Univesp, UFMG, MIT, Stanford and others. The
-goal is to put in order courses that are scattered across channels and playlists. The site only indexes; the videos
-stay on YouTube and belong to their authors. The interface is in Portuguese.
+goal is to organize courses that are scattered across channels and playlists. The site only indexes; the videos stay on
+YouTube and belong to their authors. The interface is in Portuguese.
 
-It has 2,826 materials, 46 tracks and 442 review cards.
+It has over 2,800 materials, over 40 tracks and over 400 review cards.
 
 ## What it delivers
 
 - Search across the whole catalog, with filters
-- Study tracks with progress, where each step points to a course
+- Study tracks with progress
 - A map of subjects in study order
 - Review with spaced repetition and decks for Anki
 
@@ -40,5 +40,5 @@ subject and material, and FastAPI serves the result. Search, filters and the map
 
 ## Challenges
 
-The catalog depends on videos other people can delete, so CI checks the links every week. If the YAML is invalid,
-the build keeps the last good site.
+The catalog depends on videos other people can delete, so CI checks the links every week. If the YAML is invalid, the
+build keeps the last good site.

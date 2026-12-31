@@ -30,7 +30,7 @@ Someone who builds or tests telephony: after reading, they see how the softphone
 
 ## References to check
 
-- Sonare: https://github.com/fabiohcsouza/sonare, website https://fabiohcsouza.github.io/sonare/
+- Sonare: https://github.com/fabiohcsouza/sonare, website https://sonare.fabiohcsouza.dev/
 - simple-phone: https://pypi.org/project/simple-phone/
 - pyardor: https://pypi.org/project/pyardor/
 

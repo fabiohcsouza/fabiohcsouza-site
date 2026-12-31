@@ -8,35 +8,34 @@ tags: [python, sip, pjsip, rtp, asyncio]
 featured: true
 priority: 40
 repo: https://github.com/fabiohcsouza/simple-phone
+docs: https://fabiohcsouza.github.io/simple-phone/
 pypi: https://pypi.org/project/simple-phone/
 labs: [voip-quality, sip-message-parser]
 cover: assets/code.png
 cover_alt: A Python example with simple-phone, calling 1002, sending the DTMF digits 1234# and printing the SIP flow of the call and its MOS.
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
-simple-phone places and answers SIP calls from the terminal or from Python code. The goal is to test a PBX, a SIP
-trunk or a route in a script or a CI job: the call has to be answered, have audio and exit non-zero when it does not.
+simple-phone places and answers SIP calls from the terminal or from Python code. The goal is to test a PBX, a SIP trunk
+or a route in a script or a CI job: the call has to be answered, have audio and exit non-zero when it does not.
+[Sonare](/projects/sonare) uses simple-phone as its SIP engine.
 
 ## What it delivers
 
-- A command line with `call`, `answer`, `options`, `message` and `doctor`
-- A Python API with asyncio (`AsyncPhone`) and without `await` (`Phone`)
+- Command-line interface to place and answer calls, send SIP OPTIONS and messages, and run diagnostics
+- Python API in both asynchronous (asyncio) and synchronous modes
 - A report for each call: SIP trace, RTP loss, jitter and RTT, received DTMF and an estimated MOS
 - Hold, transfer, conference, BLF, recording and answering machine detection
-- PJSIP 2.18 compiled into the wheel, for Linux, Windows and macOS
+- Wheels for Linux, Windows and macOS
 
 ## Architecture
 
-PJSUA2 runs on a single engine thread. Commands reach it as futures and events go back to the asyncio loop. PJSIP is
-built statically, wrapped with SWIG and shipped as wheels by cibuildwheel. The tests place real calls on 127.0.0.1
-and against an Asterisk in Docker.
+Commands reach the engine as futures and events go back to the asyncio loop. cibuildwheel builds PJSIP statically, with
+SWIG bindings, into each wheel. The tests place real calls on localhost and against an Asterisk in Docker.
 
 ## Challenges
 
-PJSIP requires a single thread and crashes the process if a call's lifecycle is not respected, so the rules are
-written down in the architecture document. PJSUA2 does not expose the BLF NOTIFYs: the SIP trace comes from PJSIP's
-log and is parsed in Python. The MOS comes from the E-model (G.107) with the network numbers, without looking at the
-audio.
+PJSIP requires a single thread and crashes the process if a call's lifecycle is not respected, so only the engine thread
+calls PJSUA2.
 
-[Sonare](/projects/sonare) uses simple-phone as its SIP engine.
+PJSUA2 does not expose BLF state: a PJSIP module of my own captures the SIP messages, and Python reads the NOTIFYs.

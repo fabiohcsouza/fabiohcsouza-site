@@ -9,21 +9,21 @@ gallery:
     alt: A tela de configurações da interface de desktop, com timeout, tamanho do payload e intervalo do ping, os hops e os probes do traceroute e do MTR, o tema e os atalhos de teclado.
 ---
 
-O icmpx faz ping e traceroute por ICMP em Python, no Linux, no Windows e no macOS. O objetivo é usar a mesma
-biblioteca num script, no terminal e numa janela.
+O icmpx faz ping e traceroute por ICMP em Python, no Linux, no Windows e no macOS. O objetivo é usar a mesma biblioteca
+num script, no terminal e numa janela.
 
 ## O que entrega
 
-- `icmpx.ping`, `icmpx.traceroute` e `icmpx.probe` para scripts, e um `Client` que mantém o socket aberto
-- Linha de comando: `uvx icmpx@latest ping 1.1.1.1`
+- API em Python para ping, traceroute e sondagem em scripts, com reaproveitamento de socket
+- Linha de comando para ping e traceroute
 - Interface de terminal e de desktop com Ping, Multi-ping, Traceroute e MTR
 
 ## Arquitetura
 
-A biblioteca devolve `Reply`, `Hop` e `Stats`. A interface de terminal é feita com o [tuitela](/projects/tuitela) e a
-de desktop com o [Ardor](/projects/ardor), as duas em cima da mesma biblioteca.
+A biblioteca devolve resultados estruturados de respostas, saltos e estatísticas. A interface de terminal é feita com o
+[tuitela](/projects/tuitela) e a de desktop com o [Ardor](/projects/ardor).
 
 ## Desafios
 
 Cada sistema abre ICMP de um jeito. O Windows usa a API de ICMP do sistema e o macOS o socket sem privilégio. No Linux
-ele tenta o socket de ping sem privilégio e cai para o raw socket, que precisa de root ou `CAP_NET_RAW`.
+ele tenta o socket de ping sem privilégio e recorre ao raw socket.

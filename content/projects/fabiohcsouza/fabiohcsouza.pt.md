@@ -11,22 +11,24 @@ gallery:
     alt: A ferramenta de fluxo de chamada SIP em um post do blog, com o ladder de uma chamada respondida com 486 Busy Here e, abaixo, os dados e o texto do INVITE.
 ---
 
-Este site e o blog. O objetivo é ter o portfólio e o blog no mesmo código, em português e inglês. O código é aberto.
+Este site e o blog. O objetivo é ter o portfólio e o blog no mesmo código, em português e inglês.
 
 ## O que entrega
 
-- Portfólio com projetos e galeria de telas
+- Portfólio com projetos e galeria de screenshots
 - Blog com categorias, séries e ferramentas que rodam no navegador
 - Formulário de contato e newsletter com confirmação por e-mail
 
 ## Arquitetura
 
-FastAPI com Jinja2, com as páginas renderizadas no servidor. O conteúdo é Markdown com front matter validado pelo
+FastAPI e Jinja2, com as páginas renderizadas no servidor. O conteúdo é Markdown com front matter validado pelo
 Pydantic. Os dados ficam em SQLite, e um worker do Taskiq envia os e-mails de uma fila no Redis. CSS e JavaScript são
-arquivos simples, sem etapa de build. Roda em Docker numa VPS, atrás de um Cloudflare Tunnel.
+puros, sem etapa de build. Roda em Docker numa VPS, atrás de um Cloudflare Tunnel.
 
 ## Desafios
 
-Dois sites e dois idiomas sem duplicar rota: o cabeçalho `Host` escolhe o site e o prefixo `/pt` o idioma. Uma página
-é declarada numa linha, que cria a rota, a entrada do sitemap, o link do menu e o teste. Não há script nem estilo
-inline, então a Content-Security-Policy só libera o próprio site.
+Dois sites e dois idiomas sem duplicar rota: o cabeçalho Host escolhe o site e o prefixo `/pt` escolhe o idioma.
+
+Manter rota, sitemap, menu e teste em dia: uma página é declarada numa linha só.
+
+Uma CSP estrita: não há script nem estilo inline.

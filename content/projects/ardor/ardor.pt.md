@@ -15,26 +15,23 @@ gallery:
     alt: O exemplo Panel no modo escuro compacto, com contadores de requisições, respostas OK, erros e latência e uma lista de cinco servidores em endereços privados com o status de cada um.
 ---
 
-O Ardor é uma biblioteca Python para apps desktop. O objetivo é escrever o app inteiro em Python, como um `State` e
-uma função `view`, sem JavaScript. No PyPI o pacote se chama `pyardor`.
+O Ardor é uma biblioteca Python para apps desktop. O objetivo é escrever o app inteiro em Python, descrevendo estado e
+interface, sem JavaScript. No PyPI o pacote se chama pyardor. O [Sonare](/projects/sonare) usa o Ardor.
 
 ## O que entrega
 
-- Componentes de layout, campos, overlays, DataTable com linhas virtuais e gráficos em SVG
+- Componentes de layout, campos, overlays, tabela de dados com linhas virtuais e gráficos em SVG
 - Chat, editor de blocos e de Markdown, whiteboard, editor de fluxo, Kanban, Gantt e calendários
-- Várias páginas e janelas sobre o mesmo estado, menu nativo e temas com os nomes do shadcn
-- `--dev` com hot reload que mantém o estado, `--web` para abrir no navegador e um `Tester` que dirige o app sem janela
+- Várias páginas e janelas sobre o mesmo estado, menu nativo e temas com os mesmos nomes do shadcn
+- Hot reload que mantém o estado, execução no navegador e testes automatizados sem abrir janela
 
 ## Arquitetura
 
-O `State` é um dataclass congelado: cada evento altera um rascunho, que é congelado de novo. Depois de cada evento a
-view roda inteira, o Python compara a árvore nova com a anterior e só os patches vão para a janela, em JSON. A janela
-é do pywebview e o renderer é JavaScript puro, sem framework.
+O estado é imutável: cada evento altera um draft, que volta a ser imutável. Depois de cada evento a view roda inteira, o
+Python compara a árvore nova com a anterior e só os patches vão para a janela, em JSON. A janela é do pywebview e o
+renderer é JavaScript puro, sem framework. Select, Combobox, menus e a paleta de comandos são meus.
 
 ## Desafios
 
-Refazer o diff da view inteira precisava ser rápido o bastante para dispensar reatividade por campo: mediu 0,6 ms com
-uns 300 nós e 7 ms com uns 3.000. Select, Combobox, menus e a paleta de comandos são JavaScript meu, em cima do
-`<dialog>` e do `popover` nativos. O escape de HTML usa t-strings (PEP 750), o que exige Python 3.14.
-
-O [Sonare](/projects/sonare) é construído sobre o Ardor.
+Refazer o diff da view inteira precisava ser rápido o bastante para dispensar reatividade por campo: ficou em 0,6 ms com
+uns 300 nós e em 7 ms com uns 3.000.

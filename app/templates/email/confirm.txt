@@ -4,4 +4,4 @@ Subject: {{ _("Confirm your subscription") }}
 
 {{ link }}
 
-{{ _("If it wasn't you, ignore this e-mail. Nothing else will arrive.") }}
+{{ _("If it wasn't you, ignore this email. Nothing else will arrive.") }}

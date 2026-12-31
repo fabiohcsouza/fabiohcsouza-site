@@ -52,6 +52,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 
 ### Changed
 
+- Privacy, terms, e-mails and interface texts reworded in both languages; dated 31 December 2026.
 - The home and the About page say network and VoIP engineer, not voice engineer.
 - Code layout after [FastAPI-boilerplate](https://github.com/benavlabs/FastAPI-boilerplate): `interfaces/`, `modules/`
   (one folder per feature), `infrastructure/` and `wiring/` ([layers](docs/architecture.md#layers)). The app's address is

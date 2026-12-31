@@ -184,8 +184,8 @@ msgid "Use at most {n} characters."
 msgstr "Use no máximo {n} caracteres."
 
 #: app/static/assets/js/forms.js:13
-msgid "Use digits only, at least 8."
-msgstr "Use só números, pelo menos 8."
+msgid "Use at least 8 digits."
+msgstr "Use pelo menos 8 dígitos."
 
 #: app/static/assets/js/forms.js:60
 msgid "Sending…"
@@ -200,7 +200,7 @@ msgid "Check the fields and try again."
 msgstr "Confira os campos e tente de novo."
 
 #: app/static/assets/js/forms.js:75
-msgid "Something went wrong. Try again or send an e-mail."
+msgid "Something went wrong. Try again or send an email."
 msgstr "Algo deu errado. Tente de novo ou mande um e-mail."
 
 #: app/static/assets/js/forms.js:78
@@ -2272,7 +2272,7 @@ msgstr "Mais →"
 
 #: app/templates/blog/home.html:25 app/templates/blog/newsletter.html:6
 #: app/templates/blog/newsletter.html:11 app/templates/blog/post.html:91
-msgid "Get new posts by e-mail."
+msgid "Get new posts by email."
 msgstr "Receba novos posts por e-mail."
 
 #: app/templates/blog/home.html:31 app/templates/portfolio/projects.html:18
@@ -2280,12 +2280,12 @@ msgid "Categories"
 msgstr "Categorias"
 
 #: app/templates/blog/newsletter.html:13 app/templates/ui/newsletter.html:7
-msgid "Open the link in the e-mail I just sent to confirm your subscription."
+msgid "Open the link in the email I just sent to confirm your subscription."
 msgstr "Abra o link no e-mail que acabei de mandar para confirmar a inscrição."
 
 #: app/templates/blog/newsletter.html:16
 #, python-format
-msgid "You confirm by e-mail first, and every e-mail has a link to unsubscribe. Prefer a feed reader? Use the <a href=\"%(rss)s\">RSS feed</a>. What is kept: <a href=\"%(privacy)s\">privacy</a>."
+msgid "You confirm by email first, and every email has a link to unsubscribe. Prefer a feed reader? Use the <a href=\"%(rss)s\">RSS feed</a>. What is kept: <a href=\"%(privacy)s\">privacy</a>."
 msgstr "Você confirma por e-mail antes, e todo e-mail tem um link para cancelar. Prefere um leitor de feeds? Use o <a href=\"%(rss)s\">RSS</a>. O que fica guardado: <a href=\"%(privacy)s\">privacidade</a>."
 
 #: app/templates/blog/newsletter.html:18
@@ -2293,7 +2293,7 @@ msgid "Confirm your subscription?"
 msgstr "Confirmar a inscrição?"
 
 #: app/templates/blog/newsletter.html:18
-msgid "Stop getting new posts by e-mail?"
+msgid "Stop getting new posts by email?"
 msgstr "Parar de receber posts novos por e-mail?"
 
 #: app/templates/blog/newsletter.html:20
@@ -2305,7 +2305,7 @@ msgid "Yes, unsubscribe me"
 msgstr "Sim, cancelar"
 
 #: app/templates/blog/newsletter.html:23
-msgid "Subscribed. New posts will arrive by e-mail."
+msgid "Subscribed. New posts will arrive by email."
 msgstr "Inscrição confirmada. Os próximos posts chegam por e-mail."
 
 #: app/templates/blog/newsletter.html:25
@@ -2314,7 +2314,7 @@ msgstr "Inscrição cancelada. Seu endereço foi apagado."
 
 #: app/templates/blog/newsletter.html:27
 msgid "This link doesn't work. It may be incomplete, or the address was already removed."
-msgstr "Este link não funciona. Ele pode estar incompleto, ou o endereço já foi removido."
+msgstr "Este link não funciona. Ele pode estar incompleto, ou o endereço já foi apagado."
 
 #: app/templates/blog/newsletter.html:28
 msgid "Subscribe again"
@@ -2335,7 +2335,7 @@ msgstr "min de leitura"
 
 #: app/templates/blog/post.html:47
 msgid "This post is only available in Portuguese for now."
-msgstr "Este post só existe em português por enquanto."
+msgstr "Este post ainda está só em português."
 
 #: app/templates/blog/post.html:47
 msgid "This post is only available in English for now."
@@ -2405,7 +2405,7 @@ msgstr "Posts sobre %(tag)s."
 
 #: app/templates/blog/tags.html:9
 msgid "Posts by topic: VoIP, networks, automation, development and AI."
-msgstr "Os posts por assunto: VoIP, redes, automação, desenvolvimento e IA."
+msgstr "Posts por assunto: VoIP, redes, automação, desenvolvimento e IA."
 
 #: app/templates/blog/tags.html:17
 msgid "Filter by tag"
@@ -2420,7 +2420,7 @@ msgid "All tags"
 msgstr "Todas as tags"
 
 #: app/templates/blog/timeline.html:3
-msgid "The blog's posts by year and month."
+msgid "Blog posts by year and month."
 msgstr "Os posts do blog por ano e mês."
 
 #: app/templates/blog/timeline.html:7
@@ -2437,7 +2437,7 @@ msgid "Someone, probably you, asked for new posts from %(blog)s at this address.
 msgstr "Alguém, provavelmente você, pediu para receber os posts novos de %(blog)s neste endereço. Para confirmar, abra o link e aperte o botão:"
 
 #: app/templates/email/confirm.txt:7
-msgid "If it wasn't you, ignore this e-mail. Nothing else will arrive."
+msgid "If it wasn't you, ignore this email. Nothing else will arrive."
 msgstr "Se não foi você, ignore este e-mail. Nada mais vai chegar."
 
 #: app/templates/email/post.txt:5
@@ -2446,8 +2446,8 @@ msgstr "Leia:"
 
 #: app/templates/email/post.txt:8
 #, python-format
-msgid "You get this because you subscribed to new posts on %(blog)s."
-msgstr "Você recebe isto porque se inscreveu para receber os posts novos de %(blog)s."
+msgid "You're getting this because you subscribed to new posts on %(blog)s."
+msgstr "Você recebeu este e-mail porque se inscreveu nos posts novos de %(blog)s."
 
 #: app/templates/email/post.txt:9
 msgid "Unsubscribe:"
@@ -2523,7 +2523,7 @@ msgstr "A requisição falhou."
 
 #: app/templates/error.html:15
 msgid "This request couldn't be completed. Check the address and try again."
-msgstr "Não foi possível concluir este pedido. Confira o endereço e tente de novo."
+msgstr "Não foi possível concluir esta requisição. Confira o endereço e tente de novo."
 
 #: app/templates/error.html:22
 msgid "← Back to home"
@@ -4036,7 +4036,7 @@ msgstr "Pular para o conteúdo"
 
 #: app/templates/layout/footer.html:16 app/templates/layout/footer.html:17
 msgid "Elsewhere"
-msgstr "Em outros lugares"
+msgstr "Onde me encontrar"
 
 #: app/templates/layout/footer.html:20 app/templates/ui/contact.html:6
 #: app/templates/ui/links.html:4 app/templates/ui/newsletter.html:4
@@ -4066,10 +4066,10 @@ msgstr "Menu"
 #: app/templates/portfolio/contact.html:3
 #: app/templates/portfolio/contact.html:9
 msgid "Tell me what you need."
-msgstr "Conte o que você precisa."
+msgstr "Conte do que você precisa."
 
 #: app/templates/portfolio/contact.html:11 app/templates/ui/contact.html:11
-msgid "Message received. I'll reply to the e-mail you gave."
+msgid "Message received. I'll reply to the email address you gave."
 msgstr "Mensagem recebida. Respondo no e-mail que você informou."
 
 #: app/templates/portfolio/contact.html:13

@@ -1,3 +1,4 @@
+import atexit
 import shutil
 import tempfile
 from pathlib import Path
@@ -16,6 +17,7 @@ Settings.model_config["env_file"] = None
 
 # the real content/ plus the sample posts of tests/sample/: production ships no posts until there are real ones
 CONTENT = Path(tempfile.mkdtemp(prefix="content-"))
+atexit.register(shutil.rmtree, CONTENT, ignore_errors=True)  # one copy per run, gone with it
 shutil.copytree(ROOT / "content", CONTENT, dirs_exist_ok=True)
 shutil.copytree(Path(__file__).parent / "sample", CONTENT, dirs_exist_ok=True)
 
